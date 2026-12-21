@@ -94,7 +94,11 @@
       "status": "none"
     },
     "razormos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.1.2",
+      "sha256": "1689d4b2512dca20d2381ac7ebe96c18835bef3af163ea34df3ca696acf33f32",
+      "file": "razormos-0.1.2.zip",
+      "clients": "Claude Code, Codex"
     },
     "reversemos": {
       "status": "none"

@@ -16,6 +16,11 @@
       "name": "antimos",
       "source": "./plugins/antimos",
       "description": "An editorial ghostwriter for distinctive writing, images and websites."
+    },
+    {
+      "name": "razormos",
+      "source": "./plugins/razormos",
+      "description": "Simplify code and skill instructions while preserving required behaviour."
     }
   ]
 }
