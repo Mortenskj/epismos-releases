@@ -1,0 +1,6 @@
+interface:
+  display_name: "antiMOS"
+  short_description: "Ghostwrite distinctive text, image directions and sites."
+  default_prompt: "Use $antimos to edit the interchangeable choices in this work."
+policy:
+  allow_implicit_invocation: true

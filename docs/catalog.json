@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "plugins": {
+    "searchmos": {
+      "status": "none"
+    },
+    "askmos": {
+      "status": "none"
+    },
+    "epismos": {
+      "status": "none"
+    },
+    "expertmos": {
+      "status": "none"
+    },
+    "innomos": {
+      "status": "none"
+    },
+    "promptmos": {
+      "status": "none"
+    },
+    "modelmos": {
+      "status": "none"
+    },
+    "loopmos": {
+      "status": "none"
+    },
+    "workmos": {
+      "status": "none"
+    },
+    "logmos": {
+      "status": "none"
+    },
+    "picmos": {
+      "status": "none"
+    },
+    "animos": {
+      "status": "none"
+    },
+    "petmos": {
+      "status": "none"
+    },
+    "vidmos": {
+      "status": "none"
+    },
+    "soundmos": {
+      "status": "none"
+    },
+    "designmos": {
+      "status": "none"
+    },
+    "uimos": {
+      "status": "none"
+    },
+    "bookmos": {
+      "status": "none"
+    },
+    "poetmos": {
+      "status": "none"
+    },
+    "antimos": {
+      "status": "stable",
+      "version": "0.1.4",
+      "sha256": "01a8b61bbcb89c0f71029dfcadd0ee546dace89890979a42a05345060f8b6cfb",
+      "file": "antimos-0.1.4.zip",
+      "clients": "Claude Code, Codex"
+    },
+    "conductmos": {
+      "status": "none"
+    },
+    "jobmos": {
+      "status": "none"
+    },
+    "forgemos": {
+      "status": "none"
+    },
+    "cookmos": {
+      "status": "none"
+    },
+    "instructmos": {
+      "status": "stable",
+      "version": "1.5.4",
+      "sha256": "f330a22a213ba1697c24251d95eeae9d141b922c80896e7741d0111284fad27f",
+      "file": "instructmos-1.5.4.zip",
+      "clients": "Claude Code, Codex, Gemini CLI"
+    },
+    "plugmos": {
+      "status": "none"
+    },
+    "skillmos": {
+      "status": "none"
+    },
+    "vibemos": {
+      "status": "none"
+    },
+    "razormos": {
+      "status": "none"
+    },
+    "reversemos": {
+      "status": "none"
+    },
+    "webmos": {
+      "status": "none"
+    },
+    "prismmos": {
+      "status": "none"
+    },
+    "ubmamos": {
+      "status": "none"
+    },
+    "harnessmos": {
+      "status": "none"
+    },
+    "skeletmos": {
+      "status": "none"
+    },
+    "guardmos": {
+      "status": "none"
+    },
+    "statusmos": {
+      "status": "none"
+    },
+    "reviewmos": {
+      "status": "none"
+    }
+  }
+}

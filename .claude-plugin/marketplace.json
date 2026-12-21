@@ -11,6 +11,11 @@
       "name": "instructmos",
       "source": "./plugins/instructmos",
       "description": "Prepare instruction profiles, verify copied text, and review supplied answers."
+    },
+    {
+      "name": "antimos",
+      "source": "./plugins/antimos",
+      "description": "An editorial ghostwriter for distinctive writing, images and websites."
     }
   ]
 }
