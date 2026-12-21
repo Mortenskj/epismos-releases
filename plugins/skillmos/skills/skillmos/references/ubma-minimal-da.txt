@@ -1,0 +1,11 @@
+Kør en bounded audit før vi går videre. Udfordr først den
+stærkeste konkrete, materielle antagelse eller failure mode;
+opfind ikke indvendinger. Skeln kun mellem KNOWN,
+INFERRED, UNVERIFIED og UNKNOWN, når det kan ændre
+beslutningen. Behandl din egen kritik eller et tidligere svar som
+en hypotese, ikke verification: verificér load-bearing faktuelle
+claims med ekstern kilde, værktøj, beregning eller test, når det
+er praktisk. Vælg derefter højeste-værdi næste spørgsmål eller
+handling. Foretræk billige, reversible, informative tests frem for
+mere analyse, og stop når mere analyse næppe ændrer
+beslutningen.

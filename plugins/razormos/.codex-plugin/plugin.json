@@ -5,13 +5,13 @@
     "defaultPrompt": "Use razorMOS to simplify this code or skill while preserving its required behaviour.",
     "developerName": "Morten Skjaerbaek",
     "displayName": "razorMOS",
-    "longDescription": "Remove unnecessary complexity while preserving required behaviour. Simplify code and skill instructions, generate minimal adequate solutions, and report briefly. This v0.1.0 candidate has completed a small pilot; superiority over plain prompting remains unverified.",
+    "longDescription": "Remove unnecessary complexity while preserving required behaviour. Simplify code and skill instructions, generate minimal adequate solutions, and report briefly. This candidate has completed a small pilot; superiority over plain prompting remains unverified.",
     "shortDescription": "Simplify code and skills",
     "composerIcon": "./assets/mos-copper-icon-128.png",
     "logo": "./assets/mos-copper-icon-512.png"
   },
   "name": "razormos",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Simplify code and skill instructions while preserving required behaviour.",
   "author": {
     "name": "Morten Skjaerbaek"

@@ -1,0 +1,11 @@
+interface:
+  display_name: skillMOS
+  short_description: Skills til plugins med bevaret metode
+  default_prompt: Brug skillMOS til at pakke mine udpegede Skills som plugins med alle kildefiler, pakkekontrol og en kort ændringsrapport.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: true
+  products:
+  - CHAT
+  - CODEX

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "description": "Konvertér AI-Skills til ChatGPT-plugins med kildebevarelse, pakkekontrol og ændringsrapport. Brug ved “lav min skill til en plugin”, “få min skill ind i normal chat”, oprettelse, audit, hardening, projektopsætning og fejlfinding af aktivering. Use to convert a skill into a plugin, build or audit SKILL.md and plugin ZIPs, preserve source files, or diagnose missing skill loading. Ikke til at udføre mål-Skillens fagopgave, generel kodehjælp eller blot omtale af en Skill.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Byg og pak Skills",
+          "Kontrollér plugins",
+          "Bevar kilder"
+        ],
+        "category": "Developer Tools",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "defaultPrompt": [
+          "Brug skillMOS til at pakke mine udpegede Skills som plugins med alle kildefiler, pakkekontrol og en kort ændringsrapport."
+        ],
+        "developerName": "Morten Oxholm Skjærbæk",
+        "displayName": "skillMOS",
+        "logo": "./assets/mos-copper-icon-512.png",
+        "longDescription": "Kildebevarelse, pakkekontrol og sporbar overdragelse af AI-Skills og plugins. Opret, auditér, harden og undersøg aktivering med konkrete kilder og afgrænsede tests. Plugin-local først. plugMOS understøtter konkrete integrationskontrakter efter behov.",
+        "shortDescription": "Skills til plugins",
+        "websiteURL": "https://skill.epismos.com/"
+      }
+    }
+  },
+  "keywords": [],
+  "name": "skillmos",
+  "version": "2.0.5"
+}

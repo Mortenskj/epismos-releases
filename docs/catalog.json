@@ -88,16 +88,20 @@
       "status": "none"
     },
     "skillmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "2.0.5",
+      "sha256": "baa9044eff3d45675fcef3b55d8bba7c16006a4efe667f59d568f81fa5e71a28",
+      "file": "skillmos-2.0.5.zip",
+      "clients": "Claude Code, Codex"
     },
     "vibemos": {
       "status": "none"
     },
     "razormos": {
       "status": "stable",
-      "version": "0.1.2",
-      "sha256": "1689d4b2512dca20d2381ac7ebe96c18835bef3af163ea34df3ca696acf33f32",
-      "file": "razormos-0.1.2.zip",
+      "version": "0.1.3",
+      "sha256": "b56474acd43fa358ad3d1d9de959b35d8bb3fa53f01b47f0e701ad28632c770d",
+      "file": "razormos-0.1.3.zip",
       "clients": "Claude Code, Codex"
     },
     "reversemos": {

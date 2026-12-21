@@ -21,6 +21,11 @@
       "name": "razormos",
       "source": "./plugins/razormos",
       "description": "Simplify code and skill instructions while preserving required behaviour."
+    },
+    {
+      "name": "skillmos",
+      "source": "./plugins/skillmos",
+      "description": "Konvertér AI-Skills til ChatGPT-plugins med kildebevarelse, pakkekontrol og ændringsrapport. Brug ved “lav min skill til en plugin”, “få min skill ind i normal chat”, oprettelse, audit, hardening, projektopsætning og fejlfinding af aktivering. Use to convert a skill into a plugin, build or audit SKILL.md and plugin ZIPs, preserve source files, or diagnose missing skill loading. Ikke til at udføre mål-Skillens fagopgave, generel kodehjælp eller blot omtale af en Skill."
     }
   ]
 }

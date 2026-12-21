@@ -1,0 +1,27 @@
+{
+  "method": "ubmaMOS / Universal Bounded Meta-Audit",
+  "owner": "Morten Oxholm Skjærbæk",
+  "framework": "1.0 frozen",
+  "publication": "1.1.1",
+  "retrieved_via": "episMOS.epismos_get_contract(operation=audit,audit_level=full)",
+  "read_date": "2026-10-07",
+  "canonical_pdf_sha256": "5eaea420f83f4a0c38c2623a5087d8782fb6effc4a41426f533f4821602616b7",
+  "delivered_full_projection_sha256": "aec7e4d44e0d1efe71722f25363fce21e80740a6f73a820d6658659ca61bbf27",
+  "transport": "Danish runtimes transcribed from page-labelled delivered source, pages 3 and 5. PDF ligatures normalized to plain letters; section spacing normalized. These files are not the canonical PDF bytes.",
+  "source_check": "PASS: Full and Minimal normalized word sequences equal to retained publication projection; canonical PDF SHA matches live episMOS contract. No semantic edit. Mechanical normalization is whitespace + fi/ff/fl PDF ligatures.",
+  "files": {
+    "ubma-minimal-da.txt": {
+      "sha256": "0a55f7e90c497ff89f41c7de66856d4abffb19e43df968c654373eb52e1f6018",
+      "words": 86
+    },
+    "ubma-full-da.txt": {
+      "sha256": "70dfce2ffe27765e50024a7730dc5af340af1e83ae5b2ffeb0addb9156600916",
+      "words": 633
+    }
+  },
+  "secondary_source": {
+    "file": "prismMOS_0.2.4_UPDATE_EVIDENCE.zip",
+    "embedded": "prismMOS_0.2.4_full.zip/skills/prismmos/references/methods/epismos/references/ubmaMOS.full.txt",
+    "projection_sha256": "70d72b9db1a525a425ecd63710f12d113268ceadfcda71b5fccafc1a18a56cc7"
+  }
+}

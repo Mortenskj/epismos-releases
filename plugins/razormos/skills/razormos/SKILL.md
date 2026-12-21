@@ -9,7 +9,7 @@ description: >-
 
 # razorMOS
 
-Version 0.1.2 · candidate under episMOS.
+Version 0.1.3 · candidate under episMOS.
 Product owner: Morten Oxholm Skjærbæk.
 
 Remove unnecessary complexity, preserve the required outcome, and report briefly.

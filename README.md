@@ -16,7 +16,11 @@ antiMOS is an editorial ghostwriter for distinctive writing, images and websites
 
 ## razorMOS plugin
 
-razorMOS simplifies code and skill instructions while preserving required behaviour. It is packaged for Claude Code and Codex. See the [plugin README](plugins/razormos/) for installation commands, or download the ZIP from the [razorMOS 0.1.2 release](https://github.com/Mortenskj/epismos-releases/releases/tag/razormos-v0.1.2).
+razorMOS simplifies code and skill instructions while preserving required behaviour. It is packaged for Claude Code and Codex. See the [plugin README](plugins/razormos/) for installation commands, or download the ZIP from the [razorMOS 0.1.3 release](https://github.com/Mortenskj/epismos-releases/releases/tag/razormos-v0.1.3).
+
+## skillMOS plugin
+
+skillMOS converts a skill into a plugin, builds or audits SKILL.md and plugin ZIPs, preserves source files, and helps diagnose why a skill does not load. It includes the plugMOS module, and its instructions are written in Danish. It is packaged for Claude Code and Codex. See the [plugin README](plugins/skillmos/) for installation commands, or download the ZIP from the [skillMOS 2.0.5 release](https://github.com/Mortenskj/epismos-releases/releases/tag/skillmos-v2.0.5).
 
 ## Plugin catalogue
 

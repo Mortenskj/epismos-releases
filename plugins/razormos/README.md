@@ -1,4 +1,4 @@
-# razorMOS 0.1.2
+# razorMOS 0.1.3
 
 Simplify code and skill instructions while preserving required behaviour.
 
