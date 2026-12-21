@@ -18,6 +18,8 @@ antiMOS is an editorial ghostwriter for distinctive writing, images and websites
 
 `docs/catalog.json` lists every tool in the episMOS field guide with its release status. The guide reads it to show which plugins have a public package and to build the download address from the plugin id and version. An entry is marked `stable` only after its release holds `<id>-<version>.zip` and the matching `.sha256` file.
 
+Each tool has a small release page under `docs/plugins/<id>/` (instructMOS: `docs/plugins/instructmos/download.html`). The page reads the catalogue through `docs/plugins/dispatch.js`, shows the status, version and SHA-256, and offers the ZIP only for a `stable` entry.
+
 ## Publish a web release
 
 1. Put the tested offline HTML in `docs/instructmos/index.html` and push to `main`. GitHub Pages updates its copy.
