@@ -1,3 +1,5 @@
 docs/instructmos/index.html -text
 plugins/instructmos/** -text
 plugins/antimos/** -text
+plugins/razormos/** -text
+plugins/skillmos/** -text

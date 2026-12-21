@@ -1,0 +1,11 @@
+interface:
+  display_name: plugMOS
+  short_description: Integrationer, plugin-local først
+  default_prompt: Brug plugMOS til min konkrete integrationsopgave med plugin-local først og bevar eksisterende kontrakter og tilladelser.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: true
+  products:
+  - CHAT
+  - CODEX

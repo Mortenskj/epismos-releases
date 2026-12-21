@@ -1,0 +1,28 @@
+{
+  "interface": {
+    "capabilities": [
+      "Byg og pak Skills",
+      "Kontroll\u00e9r plugins",
+      "Bevar kilder"
+    ],
+    "category": "Developer Tools",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "defaultPrompt": [
+      "Brug skillMOS til at pakke mine udpegede Skills som plugins med alle kildefiler, pakkekontrol og en kort \u00e6ndringsrapport."
+    ],
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "displayName": "skillMOS",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "longDescription": "Kildebevarelse, pakkekontrol og sporbar overdragelse af AI-Skills og plugins. Opret, audit\u00e9r, harden og unders\u00f8g aktivering med konkrete kilder og afgr\u00e6nsede tests. Plugin-local f\u00f8rst. plugMOS underst\u00f8tter konkrete integrationskontrakter efter behov.",
+    "shortDescription": "Skills til plugins",
+    "websiteURL": "https://skill.epismos.com/"
+  },
+  "name": "skillmos",
+  "version": "2.0.5",
+  "description": "Konvert\u00e9r AI-Skills til ChatGPT-plugins med kildebevarelse, pakkekontrol og \u00e6ndringsrapport. Brug ved \u201clav min skill til en plugin\u201d, \u201cf\u00e5 min skill ind i normal chat\u201d, oprettelse, audit, hardening, projektops\u00e6tning og fejlfinding af aktivering. Use to convert a skill into a plugin, build or audit SKILL.md and plugin ZIPs, preserve source files, or diagnose missing skill loading. Ikke til at udf\u00f8re m\u00e5l-Skillens fagopgave, generel kodehj\u00e6lp eller blot omtale af en Skill.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "skillmos",
+  "version": "2.0.5",
+  "description": "Konvertér AI-Skills til ChatGPT-plugins med kildebevarelse, pakkekontrol og ændringsrapport. Brug ved “lav min skill til en plugin”, “få min skill ind i normal chat”, oprettelse, audit, hardening, projektopsætning og fejlfinding af aktivering. Use to convert a skill into a plugin, build or audit SKILL.md and plugin ZIPs, preserve source files, or diagnose missing skill loading. Ikke til at udføre mål-Skillens fagopgave, generel kodehjælp eller blot omtale af en Skill.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}

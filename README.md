@@ -14,6 +14,14 @@ The plugin supports Claude Code, Codex and Gemini CLI. See the [plugin README](p
 
 antiMOS is an editorial ghostwriter for distinctive writing, images and websites. It is packaged for Claude Code and Codex. See the [plugin README](plugins/antimos/) for installation commands, or download the ZIP from the [antiMOS 0.1.4 release](https://github.com/Mortenskj/epismos-releases/releases/tag/antimos-v0.1.4).
 
+## razorMOS plugin
+
+razorMOS simplifies code and skill instructions while preserving required behaviour. It is packaged for Claude Code and Codex. See the [plugin README](plugins/razormos/) for installation commands, or download the ZIP from the [razorMOS 0.1.3 release](https://github.com/Mortenskj/epismos-releases/releases/tag/razormos-v0.1.3).
+
+## skillMOS plugin
+
+skillMOS converts a skill into a plugin, builds or audits SKILL.md and plugin ZIPs, preserves source files, and helps diagnose why a skill does not load. It includes the plugMOS module, and its instructions are written in Danish. It is packaged for Claude Code and Codex. See the [plugin README](plugins/skillmos/) for installation commands, or download the ZIP from the [skillMOS 2.0.5 release](https://github.com/Mortenskj/epismos-releases/releases/tag/skillmos-v2.0.5).
+
 ## Plugin catalogue
 
 `docs/catalog.json` lists every tool in the episMOS field guide with its release status. The guide reads it to show which plugins have a public package and to build the download address from the plugin id and version. An entry is marked `stable` only after its release holds `<id>-<version>.zip` and the matching `.sha256` file.

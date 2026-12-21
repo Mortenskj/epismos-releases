@@ -1,0 +1,10 @@
+{
+  "name": "razormos",
+  "version": "0.1.3",
+  "description": "Simplify code and skill instructions while preserving required behaviour.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}
