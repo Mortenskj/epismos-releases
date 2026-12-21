@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "antimos",
+  "version": "0.1.4",
+  "description": "An editorial ghostwriter for distinctive writing, images and websites.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "antiMOS",
+        "shortDescription": "A ghostwriter for work with a voice of its own.",
+        "longDescription": "Recover an applicant's own words, replace a stock visual treatment, or bring a visitor's real task to the front of a website. Works alone or with the specialist making the artifact.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Find the interchangeable passages in this draft and ghostwrite a more personal version.",
+          "Find a distinctive visual direction for this image and keep my specified subjects.",
+          "Show me where this website could belong to any organization and improve the visitor's first decision."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png"
+      }
+    }
+  }
+}
