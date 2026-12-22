@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Kyst — Atelier Forms</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="mast"><a href="#study" class="brand">Atelier <i>Forms</i></a><span class="series">Material studies</span></header>
+  <main class="layout" id="study">
+    <div class="intro"><p class="category">Table light</p><h1>Kyst</h1><p class="description">A folded paper shade hangs from a single sweep of bent oak.</p></div>
+    <section class="stage" aria-label="Interactive lamp viewer">
+      <div class="frame">
+        <img id="poster" src="./poster.webp" alt="Kyst, a sculptural table lamp with a pleated ivory shade suspended from a bent oak arm.">
+        <canvas hidden id="scene" tabindex="0" role="img" aria-label="Kyst table lamp. Drag horizontally or use left and right arrow keys to rotate. Press Home for the front view."></canvas>
+      </div>
+      <div class="toolbar" hidden><div class="view-buttons" role="group" aria-label="Camera view"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="detail" aria-pressed="false">Detail</button></div><span class="gesture" aria-hidden="true">Drag to rotate</span></div>
+      <p class="fallback" id="fallback">Still view · natural oak</p>
+    </section>
+    <section class="specs" aria-label="Materials and finish">
+      <fieldset class="finishes" hidden><legend>Wood finish</legend><div class="swatches"><button type="button" data-finish="natural" aria-pressed="true"><i></i>Natural</button><button type="button" data-finish="smoked" aria-pressed="false"><i></i>Smoked</button></div></fieldset>
+      <dl><div><dt>Structure</dt><dd>Bent oak</dd></div><div><dt>Shade</dt><dd>Pleated paper</dd></div><div><dt>Fittings</dt><dd>Patinated brass</dd></div></dl>
+    </section>
+  </main>
+  <p id="status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  <script type="module">
+    import('./scene.js').then(module => module.mount()).catch(error => {
+      console.warn('The interactive view is unavailable.', error);
+      document.querySelector('#scene').hidden = true;
+      document.querySelector('#poster').hidden = false;
+      document.querySelectorAll('.toolbar, .finishes').forEach(element => { element.hidden = true; });
+      document.querySelector('#fallback').hidden = false;
+    });
+  </script>
+</body>
+</html>

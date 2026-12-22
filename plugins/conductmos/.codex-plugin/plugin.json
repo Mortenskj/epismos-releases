@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Make an editable conductMOS presentation from my brief and material, with speaker notes and reveal steps.",
+      "Improve my conductMOS presentation and rebuild the editable project, HTML presentation, and notes."
+    ],
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "displayName": "conductMOS",
+    "longDescription": "Turn your brief and source material into an editable conductMOS presentation, a portable HTML audience and speaker view, and readable speaker notes. Use the included local runtime with the host's existing file and code tools. Design slides with editable text, shapes, images, reveal groups, and sandboxed HTML/CSS/JavaScript graphics. The plugin supplies instructions and runtime files; it does not add an AI service, file tool, cloud server, or publishing connection.",
+    "shortDescription": "Make a talk you can deliver",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "logo": "./assets/mos-copper-icon-512.png"
+  },
+  "name": "conductmos",
+  "version": "0.3.4",
+  "description": "Create editable conductMOS presentations with portable HTML, speaker notes, reveal steps, and custom sandboxed HTML graphics.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

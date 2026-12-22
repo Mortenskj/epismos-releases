@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="guardMOS"><title>guardMOS</title><g transform="matrix(0.28415453 0 0 0.28415453 -1.07239079 -9.02771518)"><g fill="none" stroke="#BC6D35" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M88 256h54c2 56 28 104 69 139l45 37 45-37c41-35 67-83 69-139v-84c0-26-15-47-40-58l-74-32-74 32c-25 11-40 32-40 58v39" stroke-width="16" />
+  <path d="M142 234c38-4 57 34 92 28 36-7 42-49 81-50 22 0 38 12 55 27" stroke-width="11" />
+  <circle cx="256" cy="254" r="16" stroke-width="10" />
+  <circle cx="142" cy="234" r="7" stroke-width="6" />
+</g>
+</g></svg>

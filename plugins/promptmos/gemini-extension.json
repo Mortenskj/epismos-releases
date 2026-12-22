@@ -1,0 +1,5 @@
+{
+  "name": "promptmos",
+  "version": "0.1.2",
+  "description": "Transform requests into clear prompts while preserving requirements, source material and the strict transform-only boundary."
+}

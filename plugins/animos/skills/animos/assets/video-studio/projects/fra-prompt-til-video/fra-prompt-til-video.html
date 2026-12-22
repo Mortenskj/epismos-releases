@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra prompt til video</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1218; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { voiceTimeline } from '/audio.js';
+
+// Tema "Produktionslinjen": fem kort lyser op ét ad gangen, mens kameraet glider langs rækken.
+// Timingen kommer fra speak: én lydfil pr. linje i voice.txt (01 titel, 02-06 trinene, 07 afslutning).
+const TEXT = {
+  title: 'Fra prompt til video',
+  subtitle: 'Sådan laver Claude en animation',
+  steps: ['Du giver et emne', 'Claude foreslår et tema', 'Storyboard med stills', 'Kladde i MP4', 'Færdig video i 1080p'],
+  outro: 'Hver frame tegnes af kode',
+};
+// Pauserne mellem replikkerne er der, hvor kameraet bevæger sig, så susene ikke drukner i tale.
+const voice = await voiceTimeline(Array.from({ length: 7 }, (_, i) => `voice/${String(i + 1).padStart(2, '0')}.wav`),
+  { gap: [1.0, 1.0, 1.0, 1.0, 1.0, 1.6] });
+const S = voice.starts, E = voice.ends;
+const DURATION = voice.duration;
+const ARRIVE = S.slice(1, 6);           // kameraet når kort i, når dets replik begynder
+const LEAVE = E.slice(1, 6);            // og forlader det, når repliken er slut
+const PULL = E[5];                      // kameraet trækker sig tilbage efter sidste trin
+const XS = [-6.4, -3.2, 0, 3.2, 6.4];
+
+const BEATS = [
+  { t: +(S[0] + 0.8).toFixed(2), label: 'Titel og undertitel' },
+  ...TEXT.steps.map((s, i) => ({ t: +(ARRIVE[i] + 0.4).toFixed(2), label: `Trin ${i + 1}: ${s}` })),
+  { t: +(S[6] + 1.2).toFixed(2), label: 'Alle trin og budskabet' },
+];
+const SOUNDS = [
+  ...voice.sounds,
+  { t: 0.25, sfx: 'thud', gain: 0.5 },                                       // titlen lander
+  ...[E[0], ...LEAVE.slice(0, 4)].map(t => ({ t, sfx: 'whoosh', gain: 0.3 })), // kameraet flytter sig
+  ...ARRIVE.map(a => ({ t: a - 0.3, sfx: 'pop', gain: 0.45 })),             // kortet lyser op
+  { t: PULL, sfx: 'whoosh', gain: 0.3 },
+  { t: S[6] - 0.1, sfx: 'chime', gain: 0.4 },                               // budskabet
+];
+
+const params = new URLSearchParams(location.search);
+const rendering = params.has('render');
+const BG = 0x0f1218, ACCENT = new THREE.Color(0xf0a060);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.fog = new THREE.Fog(BG, 11, 26);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: rendering });
+renderer.setPixelRatio(rendering ? 1 : Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xc8d4ff, 0x10131a, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(4, 8, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 6, bottom: -6 });
+scene.add(sun);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x1a1e27, roughness: 0.7 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Tekst tegnet på et 2D-canvas; height er fladens højde i scenen
+function textPlane(text, { px = 120, height = 0.5, color = '#ffffff', weight = 600 } = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  const font = `${weight} ${px}px "Segoe UI", system-ui, sans-serif`;
+  g.font = font;
+  c.width = Math.ceil(g.measureText(text).width + px * 0.5);
+  c.height = Math.ceil(px * 1.45);
+  g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, c.width / 2, c.height / 2);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(height * c.width / c.height, height),
+    new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, opacity: 0 })
+  );
+  scene.add(mesh);
+  return mesh;
+}
+
+const title = textPlane(TEXT.title, { height: 1.15, weight: 700 });
+const subtitle = textPlane(TEXT.subtitle, { height: 0.55, weight: 400, color: '#b9c2d6' });
+const outro = textPlane(TEXT.outro, { height: 1.0, weight: 700 });
+
+const cards = XS.map((x, i) => {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x232938, roughness: 0.35, metalness: 0.1, emissive: ACCENT, emissiveIntensity: 0 });
+  const card = new THREE.Mesh(new RoundedBoxGeometry(1.5, 2, 0.14, 4, 0.06), mat);
+  card.castShadow = true;
+  scene.add(card);
+  const number = textPlane(String(i + 1), { height: 1.1, weight: 700 });
+  const label = textPlane(TEXT.steps[i], { height: 0.42, weight: 600 });
+  return { x, card, mat, number, label };
+});
+
+const line = new THREE.Mesh(new THREE.BoxGeometry(1, 0.03, 0.08), new THREE.MeshBasicMaterial({ color: ACCENT }));
+line.position.set(0, 0.015, 0.75);
+scene.add(line);
+
+// Kamerabane ud fra replikkernes starttider
+const camKeys = [{ t: 0, pos: [0, 3.4, 11.5], look: [0, 1.9, 0] }, { t: E[0], pos: [0, 3.3, 11], look: [0, 1.9, 0] }];
+XS.forEach((x, i) => {
+  camKeys.push({ t: ARRIVE[i], pos: [x, 1.8, 5.2], look: [x, 1.35, 0] }, { t: LEAVE[i], pos: [x + 0.3, 1.8, 5.1], look: [x + 0.1, 1.35, 0] });
+});
+camKeys.push({ t: S[6], pos: [0, 3.5, 11.6], look: [0, 2.2, 0] }, { t: DURATION, pos: [0, 3.4, 11.2], look: [0, 2.2, 0] });
+
+const clamp01 = x => Math.min(Math.max(x, 0), 1);
+const easeOut = x => 1 - (1 - clamp01(x)) ** 3;
+const easeInOut = x => { x = clamp01(x); return x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2; };
+function track(t, key) {
+  if (t <= camKeys[0].t) return camKeys[0][key];
+  for (let i = 1; i < camKeys.length; i++) if (t <= camKeys[i].t) {
+    const a = camKeys[i - 1], b = camKeys[i], f = easeInOut((t - a.t) / (b.t - a.t));
+    return a[key].map((v, k) => v + (b[key][k] - v) * f);
+  }
+  return camKeys.at(-1)[key];
+}
+
+function seek(t) {
+  camera.position.set(...track(t, 'pos'));
+  camera.lookAt(...track(t, 'look'));
+
+  const tIn = easeOut((t - 0.2) / 0.8), tOut = easeOut((t - (E[0] - 0.2)) / 0.5);
+  title.material.opacity = tIn * (1 - tOut);
+  title.position.set(0, 3.5 + 0.3 * tIn, 0);
+  const sIn = easeOut((t - 0.6) / 0.8);
+  subtitle.material.opacity = sIn * (1 - tOut);
+  subtitle.position.set(0, 2.55 + 0.2 * sIn, 0);
+
+  const oIn = easeOut((t - S[6]) / 0.8);
+
+  // Etiketten vises kun, mens kortet er i fokus (ellers skæres naboens tekst af i kanten),
+  // og igen i slutbilledet.
+  cards.forEach(({ x, card, mat, number, label }, i) => {
+    const lit = easeOut((t - (ARRIVE[i] - 0.3)) / 0.6);
+    const leave = easeOut((t - (LEAVE[i] + 0.1)) / 0.4);
+    card.position.set(x, 1 + 0.12 * lit, 0);
+    mat.emissiveIntensity = 0.55 * lit;
+    number.position.set(x, 1.05 + 0.12 * lit, 0.08);
+    number.material.opacity = 0.3 + 0.7 * lit;
+    label.position.set(x, 2.45 + 0.22 * lit, 0);
+    label.material.opacity = Math.max(lit * (1 - leave), oIn);
+  });
+
+  const progress = easeInOut((t - (ARRIVE[0] - 0.3)) / (ARRIVE[4] - ARRIVE[0] + 0.6));
+  const length = (XS[4] - XS[0]) * progress;
+  line.visible = length > 0.02;
+  line.scale.x = Math.max(length, 0.02);
+  line.position.x = XS[0] + length / 2;
+
+  outro.material.opacity = oIn;
+  outro.position.set(0, 3.9 + 0.25 * oIn, 0);
+
+  renderer.render(scene, camera);
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+Object.assign(window, { DURATION, BEATS, SOUNDS, seek });   // sidst: render.mjs starter, når seek findes
+
+if (!rendering) {
+  const frozen = params.has('t') ? Number(params.get('t'))
+    : matchMedia('(prefers-reduced-motion: reduce)').matches ? DURATION : null;
+  const start = performance.now();
+  renderer.setAnimationLoop(() => seek(frozen ?? ((performance.now() - start) / 1000) % DURATION));
+}
+</script>
+</body>
+</html>

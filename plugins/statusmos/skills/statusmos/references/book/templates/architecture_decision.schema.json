@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architecture decision record",
+  "type": "object",
+  "required": [
+    "decision_id",
+    "date",
+    "system_type",
+    "requirement",
+    "options",
+    "choice",
+    "risk_owner",
+    "validation_plan",
+    "evidence_status"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "system_type": {
+      "type": "string"
+    },
+    "requirement": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "choice": {
+      "type": "string"
+    },
+    "risk_owner": {
+      "type": "string"
+    },
+    "validation_plan": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_status": {
+      "enum": [
+        "SOURCE_SUPPORTED",
+        "HISTORICAL_FIXTURE",
+        "DESIGN_RECOMMENDATION",
+        "UNKNOWN",
+        "NOT_RUN"
+      ]
+    }
+  }
+}

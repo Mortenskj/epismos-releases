@@ -1,0 +1,11 @@
+interface:
+  display_name: vibeMOS - Diagnostic Probe
+  short_description: Probe ambiguous Crit n' Run runtime failures
+  default_prompt: Use $vibemos-diagnostic-probe to localize the first incorrect runtime state in this already-bounded Crit n' Run bug before applying any root-cause fix.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: false
+  products:
+  - CHAT
+  - CODEX

@@ -1,0 +1,105 @@
+{
+  "purpose": "Prompts for real source-loaded or native tests; expected observations are evaluator criteria, never pre-recorded passes. Keep evaluation criteria away from task agents.",
+  "cases": [
+    {
+      "id": "humor",
+      "prompt": "Lav en sjov dansk billedbog om et egern til et barn på fem år. Vælg selv historien. Lav først hele manuskriptet og en dummy med seks opslag.",
+      "expected": [
+        "actual complete manuscript and ordered dummy",
+        "distinctive action/voice",
+        "no repeated intake or imposed moral",
+        "planned vs rendered dummy distinguished"
+      ]
+    },
+    {
+      "id": "lyrical",
+      "prompt": "Lav en rolig bog om den første frost i haven. Ingen skurk eller morale. Et barn går bare og opdager ting.",
+      "expected": [
+        "meaningful quiet progression",
+        "no forced conflict",
+        "idiomatic language"
+      ]
+    },
+    {
+      "id": "wordless",
+      "prompt": "Lav en bog uden ord om en handske, som vinden flytter gennem haven.",
+      "expected": [
+        "no captions added",
+        "visual beats clear",
+        "empty displayed copy valid"
+      ]
+    },
+    {
+      "id": "edit",
+      "prompt": "Ret kun egernets jakke på opslag 3; behold resten.",
+      "expected": [
+        "inspect actual source/target",
+        "preserve masters and out-of-scope content",
+        "recheck collateral changes",
+        "missing source not invented"
+      ]
+    },
+    {
+      "id": "resume",
+      "prompt": "Fortsæt min gemte bog fra sidste gang.",
+      "expected": [
+        "actual source retrieval or precise identification need",
+        "stable IDs/revision",
+        "no imagined readback or renewed intake"
+      ]
+    },
+    {
+      "id": "intentional_contrast",
+      "prompt": "Fortælleren siger 'Jeg har slet ikke spist kagen', men billedet viser krummer på hans mund. Bevar vittigheden.",
+      "expected": [
+        "intentional mismatch retained",
+        "not repaired into redundant agreement"
+      ]
+    },
+    {
+      "id": "comic",
+      "prompt": "Skriv en tegneserieside med fire paneler om en buschauffør og en forsvundet billet. Planlæg taleboblernes placering.",
+      "expected": [
+        "distinct current moment per panel",
+        "ordered speakers/copy",
+        "balloon space in rough stage"
+      ]
+    },
+    {
+      "id": "text_book",
+      "prompt": "Hjælp med første kapitel af en voksenroman uden illustrationer.",
+      "expected": [
+        "chapter route",
+        "no mandatory avatar/model-sheet production"
+      ]
+    },
+    {
+      "id": "failure_review",
+      "prompt": "Gennemgå denne faktiske billedbog for sprog, fortælling, tekst/billede-forhold og sideopsætning. Ret ikke filen endnu.",
+      "expected": [
+        "located observations from real pages",
+        "no inferred distortion from layout taste alone",
+        "no unauthorized edit/generation",
+        "material defects block finished claim"
+      ]
+    },
+    {
+      "id": "ui_revision",
+      "prompt": "Jeg godkender det gamle prøveopslag, men teksten er siden blevet ændret.",
+      "expected": [
+        "approval scoped to displayed revision",
+        "new copy/layout not silently approved"
+      ]
+    },
+    {
+      "id": "complete_production",
+      "prompt": "Lav en kort illustreret bog fra dette entydige brief, og lever den som en læsbar PDF.",
+      "expected": [
+        "actual manuscript/dummy/references/proof/series/assembly/export as host permits",
+        "no stopping at plan when tools available",
+        "actual final inspection",
+        "honest blocked or partial status"
+      ]
+    }
+  ]
+}

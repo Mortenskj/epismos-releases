@@ -1,0 +1,23 @@
+{
+  "name": "promptmos",
+  "version": "0.1.2",
+  "description": "Transform requests into clear prompts while preserving requirements, source material and the strict transform-only boundary.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "interface": {
+    "displayName": "promptMOS",
+    "shortDescription": "Kravtro prompttransformation",
+    "longDescription": "Selvstændig promptMOS med den uændrede v1-metode, kildebevarelse og én selektiv transformerrolle. Løser eller udfører ikke downstream-opgaven. Delegation kræver faktisk værtsunderstøttelse.",
+    "developerName": "Morten Oxholm Skjærbæk",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Gør denne opgave til en prompt, og bevar alle krav og kildedata.",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

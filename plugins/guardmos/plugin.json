@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "description": "Defensive AI-security that turns services, threats and requirements into owned, testable and evidence-bound cyber defences.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "brandColor": "#C4602E",
+        "brandColorDark": "#E89459",
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "defaultPrompt": [
+          "guardMOS: kortlæg vores vigtigste service, trusler og kontroller, og giv de tre højeste-værdi næste handlinger med ejere og tests.",
+          "guardMOS: lav en defensiv NIS 2-gapvurdering. Markér ukendt scope og juridisk anvendelighed tydeligt.",
+          "guardMOS RESPOND: hjælp os med at håndtere en mulig ransomware-hændelse uden at ødelægge beviser eller foretage live ændringer uden godkendelse."
+        ],
+        "developerName": "Morten Skjaerbaek",
+        "displayName": "guardMOS",
+        "logo": "./assets/mos-copper-icon-512.png",
+        "longDescription": "Defensive AI-security for assessing, designing, implementing and verifying organisational cyber defences. guardMOS links critical services, assets, threats, controls, owners, evidence, tests and residual risk; supports incident readiness and current Danish/EU overlays; and keeps live changes, reporting and offensive validation behind explicit authority and human approval.",
+        "shortDescription": "Build evidence-bound cyber defences"
+      }
+    }
+  },
+  "name": "guardmos",
+  "version": "0.1.2"
+}

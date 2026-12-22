@@ -1,0 +1,23 @@
+{
+  "name": "ubmamos",
+  "version": "0.1.1",
+  "description": "Bounded UBMA audits in 2-Line, Minimal and Full, preserving the canonical Danish and English source editions.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "interface": {
+    "displayName": "ubmaMOS",
+    "shortDescription": "Afgrænset audit og modprøve",
+    "longDescription": "Selvstændig ubmaMOS med 2-Line, Minimal og Full på dansk og engelsk, den kanoniske PDF og en selektiv auditorrolle. Skelner kritik fra verificeret evidens og stopper ved aftalt scope.",
+    "developerName": "Morten Oxholm Skjærbæk",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Kør en afgrænset UBMA på denne plan, og anbefal næste handling.",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

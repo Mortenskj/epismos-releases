@@ -1,0 +1,14 @@
+{
+  "description": "loopMOS SETUP precedence, bounded continuation and interruption hygiene; original executor hook delegated unchanged.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/setup_guard.py\"", "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\setup_guard.py\"", "additionalContextLimit": 700, "statusMessage": "Routing loopMOS setup or execution"}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/setup_guard.py\"", "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\setup_guard.py\"", "statusMessage": "Checking loopMOS completion"}]}
+    ],
+    "Interrupt": [
+      {"hooks": [{"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/setup_guard.py\"", "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\setup_guard.py\"", "timeout": 3, "statusMessage": "Retiring interrupted loopMOS run"}]}
+    ]
+  }
+}

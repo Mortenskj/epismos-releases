@@ -1,0 +1,33 @@
+{
+  "interface": {
+    "capabilities": [
+      "Model- og effort-r\u00e5dgivning",
+      "Opgaveafgr\u00e6nset native delegation"
+    ],
+    "category": "Productivity",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "defaultPrompt": [
+      "Vurder model og effort til min n\u00e6ste opgave. R\u00e5dgiv kun.",
+      "Lav en kort modelprofil for projektet.",
+      "Find hvorfor model eller effort er ukendt. Diagnose uden \u00e6ndringer."
+    ],
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "displayName": "modelMOS",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "longDescription": "V\u00e6lg en passende model og effort uden un\u00f8dvendig inference. Kort r\u00e5dgivning i chat og afgr\u00e6nset delegation, n\u00e5r milj\u00f8et faktisk tilbyder native agentkontrol. Dokumenteret besparelse og native runtimeaccept er endnu ikke testet.",
+    "shortDescription": "Modelvalg og forbrugsdisciplin"
+  },
+  "name": "modelmos",
+  "version": "0.1.12",
+  "description": "Economical model and reasoning advice with capability-gated native delegation.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [
+    "model-selection",
+    "reasoning",
+    "budget",
+    "native-agents"
+  ],
+  "skills": "./skills"
+}

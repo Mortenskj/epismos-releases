@@ -22,6 +22,24 @@ razorMOS simplifies code and skill instructions while preserving required behavi
 
 skillMOS converts a skill into a plugin, builds or audits SKILL.md and plugin ZIPs, preserves source files, and helps diagnose why a skill does not load. It includes the plugMOS module, and its instructions are written in Danish. It is packaged for Claude Code and Codex. See the [plugin README](plugins/skillmos/) for installation commands, or download the ZIP from the [skillMOS 2.0.5 release](https://github.com/Mortenskj/epismos-releases/releases/tag/skillmos-v2.0.5).
 
+## More plugins
+
+These plugins are packaged for Claude Code and Codex. Each README holds the installation commands, and each release page shows the current version and offers the ZIP.
+
+| Plugin and release page | What it does | Installation |
+| --- | --- | --- |
+| [aniMOS](https://mortenskj.github.io/epismos-releases/plugins/animos/) | aniMOS builds and refines Three.js scenes, edits animation timing offline, and renders storyboard frames and MP4 video with sound. | [README](plugins/animos/) |
+| [bookMOS](https://mortenskj.github.io/epismos-releases/plugins/bookmos/) | bookMOS guides a complete book: audience, story, manuscript and dummy, character and world references, illustrations, layout, repair and checked delivery. | [README](plugins/bookmos/) |
+| [conductMOS](https://mortenskj.github.io/epismos-releases/plugins/conductmos/) | conductMOS creates editable presentations with portable HTML, speaker notes, reveal steps and custom sandboxed HTML graphics. | [README](plugins/conductmos/) |
+| [expertMOS](https://mortenskj.github.io/epismos-releases/plugins/expertmos/) | expertMOS looks at a task the way an experienced practitioner would, and applies the resulting decisions with the relevant specialist. | [README](plugins/expertmos/) |
+| [guardMOS](https://mortenskj.github.io/epismos-releases/plugins/guardmos/) | guardMOS is a defensive AI-security plugin. It turns services, threats and requirements into owned, testable defences with evidence. | [README](plugins/guardmos/) |
+| [loopMOS](https://mortenskj.github.io/epismos-releases/plugins/loopmos/) | loopMOS runs bounded loops where each round uses the feedback from the one before: an exact number of rounds, or until agreed checks pass. | [README](plugins/loopmos/) |
+| [modelMOS](https://mortenskj.github.io/epismos-releases/plugins/modelmos/) | modelMOS recommends a model and reasoning effort for a task, and delegates only where the host offers its own agent controls. | [README](plugins/modelmos/) |
+| [promptMOS](https://mortenskj.github.io/epismos-releases/plugins/promptmos/) | promptMOS turns a request into a clear prompt, keeps its requirements and source material, and stops there. | [README](plugins/promptmos/) |
+| [statusMOS](https://mortenskj.github.io/epismos-releases/plugins/statusmos/) | statusMOS assesses whether a website, managed backend or AI system is ready to release: security, reliability, recovery and handover. An engineering manual in English is included. | [README](plugins/statusmos/) |
+| [ubmaMOS](https://mortenskj.github.io/epismos-releases/plugins/ubmamos/) | ubmaMOS runs bounded audits of a plan, text or result in three sizes: 2-Line, Minimal and Full. | [README](plugins/ubmamos/) |
+| [vibeMOS](https://mortenskj.github.io/epismos-releases/plugins/vibemos/) | vibeMOS helps you build software with an AI assistant. It holds four skills: Core, Governed Execution, Diagnostic Probe and Visual Auditor. | [README](plugins/vibemos/) |
+
 ## Plugin catalogue
 
 `docs/catalog.json` lists every tool in the episMOS field guide with its release status. The guide reads it to show which plugins have a public package and to build the download address from the plugin id and version. An entry is marked `stable` only after its release holds `<id>-<version>.zip` and the matching `.sha256` file.
@@ -36,7 +54,15 @@ Each tool has a small release page under `docs/plugins/<id>/` (instructMOS: `doc
 
 Run the workflow manually with an existing tag to verify an earlier release.
 
-## Publish a stable plugin release
+## Publish the other plugins
+
+1. Put the new public package in `plugins/<id>/` with a higher version in every manifest and in the first line of its README. List a new plugin in `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` and `.gitattributes`.
+2. Open a pull request. The **Plugin releases** workflow checks the package and builds the ZIP without publishing it.
+3. Merge the pull request. The workflow creates the release `<id>-vX.Y.Z` with the ZIP and its `.sha256` file, compares GitHub's digest with its own, and marks the version `stable` in `docs/catalog.json`.
+
+The workflow never replaces a published version, and it does not mark a plugin release as the latest one, because the latest release is the offline InstructMOS guide. Run it manually to finish a run that stopped halfway. `python3 scripts/release-plugins.py check` runs the same checks locally on the committed files.
+
+## Publish a stable instructMOS plugin release
 
 Create a public release tagged `instructmos-vX.Y.Z` with
 `instructmos-X.Y.Z.zip` and `instructmos-X.Y.Z.zip.sha256`. Set the tag to

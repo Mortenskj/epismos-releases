@@ -1,0 +1,6 @@
+interface:
+  icon_large: "./assets/mos-copper-icon-512.png"
+  icon_small: "./assets/mos-copper-icon-128.png"
+  display_name: "ubmaMOS"
+  short_description: "Afgrænset audit og modprøve"
+  default_prompt: "Kør en afgrænset UBMA på denne plan, og anbefal næste handling."

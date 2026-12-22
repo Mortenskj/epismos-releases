@@ -1,0 +1,493 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three.js Studio — Resource field guide</title><style>
+:root{color-scheme:light;--paper:#f7f5ee;--ink:#202c28;--moss:#344e46;--line:#c3cac1;--accent:#a74b28}
+*{box-sizing:border-box}html{scroll-padding-top:1.3rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+header{max-width:1470px;margin:auto;padding:22px clamp(22px,5vw,84px) 20px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);align-items:baseline;gap:15px}.brand{font:600 24px/1.1 Georgia,serif;letter-spacing:-.8px}header span:last-child{font:500 12px/1.5 ui-monospace,monospace;color:var(--moss)}
+.wrap{max-width:1470px;margin:auto;padding:44px clamp(22px,5vw,84px) 64px;display:grid;grid-template-columns:minmax(145px,210px) minmax(0,1fr);gap:clamp(32px,5vw,85px)}
+aside nav{position:sticky;top:24px;border-top:2px solid var(--moss);padding-top:10px}nav a{display:block;padding:7px 0;text-decoration:none;color:var(--moss);font-size:14px}nav a:hover,nav a:focus{text-decoration:underline}.skip{position:absolute;transform:translateY(-150%);background:white;color:var(--ink);padding:10px}.skip:focus{transform:none}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.032em}h1{font-size:clamp(2.9rem,6vw,6.2rem);margin:0 0 16px;max-width:14ch}h2{font-size:clamp(2rem,3vw,3.3rem);margin:0 0 18px}h3{font-size:1.65rem;margin:38px 0 16px}.lead{max-width:61ch;margin:0 0 24px;font:1.18rem/1.52 Georgia,serif;color:var(--moss)}
+section{margin-top:54px;padding-top:25px;border-top:1px solid var(--line)}section[hidden],[hidden]{display:none!important}form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}label{font-weight:600}input{font:inherit;padding:9px 13px;border:1px solid #66766e;border-radius:3px;background:#fff;max-width:100%;width:310px}a{color:#235948;text-underline-offset:3px}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.925rem;line-height:1.5}th,td{padding:13px 12px 14px 0;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:.8rem;color:var(--moss);border-top:1px solid var(--line)}table td:first-child{font-weight:600;width:22%}table td:last-child{width:33%}td p{margin:0}td a{overflow-wrap:anywhere}code{font-size:.88em;overflow-wrap:anywhere}li{margin:.6em 0}details{margin-top:23px}summary{cursor:pointer;color:var(--moss);font-weight:600}details table{margin-top:13px}
+#feedback{font-size:.86rem;color:var(--moss)}footer{color:var(--moss);border-top:1px solid var(--line);margin-top:40px;padding:14px 0}
+@media(max-width:850px){.wrap{display:block;padding-top:26px}aside nav{position:static;display:flex;flex-wrap:wrap;gap:0 16px;padding:5px 0 12px;margin:0 0 30px;border-top:0;border-bottom:1px solid var(--line)}nav a{font-size:13px;padding:4px 0}}
+@media(max-width:600px){header{padding:18px 16px}.wrap{padding-left:16px;padding-right:16px}h1{font-size:2.95rem}section{margin-top:36px}table,tbody,tr,td{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}tr{padding:13px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0}table td:first-child,table td:last-child{width:auto}td:first-child{font-size:1.03rem}td:last-child{color:var(--moss)}label{width:100%}input{width:100%}}
+@media print{aside,form,#feedback,.skip{display:none}.wrap{display:block;padding:0}header{padding-left:0}section{break-before:auto}tr{break-inside:avoid}}
+</style></head><body><a class="skip" href="#guide">Skip to guide</a><header><span class="brand">Three.js Studio</span><span>13 November 2026</span></header><div class="wrap"><aside><nav aria-label="Guide sections"><a href="#s0">Start here</a><a href="#s1">Asset delivery</a><a href="#s2">Rendering & performance</a><a href="#s3">Authoring & motion</a><a href="#s4">Browser & agent tools</a><a href="#s5">Books & courses</a><a href="#s6">Extend the guide</a></nav></aside><main id="guide"><h1>The resource field guide</h1><p class="lead">A working reference for lighting a scene, preparing assets, finding the expensive frame and choosing what to study next. 102 primary-source links, with the evidence and access route beside each recommendation.</p>
+<form id="search" hidden role="search"><label for="term">Find a resource</label><input id="term" type="search" placeholder="e.g. lighting, Blender, textures"><span aria-live="polite" id="feedback"></span></form>
+<details><summary>How to read the evidence labels</summary><table>
+<thead>
+<tr class="header">
+<th>Mark</th>
+<th>Evidence and applicability to Codex and Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Run</strong></td>
+<td>The stated operation actually ran in a local shell or browser in this investigation. Both agents can issue the same commands if their workspace grants them the named runtime and files. The measurement is local to this environment.</td>
+</tr>
+<tr class="even">
+<td><strong>Both documented</strong></td>
+<td>The maintainer explicitly names both coding agents or provides distinct configuration for each. Applies to the named bridge or collection only.</td>
+</tr>
+<tr class="odd">
+<td><strong>Portable</strong></td>
+<td>A documented CLI, standard source file or JS API either agent can address. Runtime availability and permissions are prerequisites. An optional JS library becomes testable after the project installs a compatible version.</td>
+</tr>
+<tr class="even">
+<td><strong>Read</strong></td>
+<td>A public primary-source page actually opened. Either agent can consult it with web access or an authorized local copy. Entries marked paid have a public syllabus, sample or code repository. Reading the paid work in either agent requires lawful access and a format the host can read.</td>
+</tr>
+<tr class="odd">
+<td><strong>GUI</strong></td>
+<td>A visual tool, editor or site. Use it manually, through a separately configured browser bridge, or via a documented headless export. A URL alone does not prove GUI automation.</td>
+</tr>
+</tbody>
+</table>
+</details><section id="s0"><h2>Sources and tools to reach for first</h2><table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>What it contributes</th>
+<th>Interface, access and primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Three.js installation guide and official agent index</td>
+<td>Resolve imports and renderer questions against the project's release. The compact index links to docs, examples, shaders and manuals. GitHub's default branch and the live site can lead a pinned installation. Pin the tag when copying code.</td>
+<td><strong>Read</strong>, public. <a href="https://threejs.org/manual/pages/installation.html">Installation</a> · <a href="https://threejs.org/docs/llms.txt">LLM index</a> · <a href="https://github.com/mrdoob/three.js">repository and tags</a></td>
+</tr>
+<tr class="even">
+<td>Official examples and migration guide</td>
+<td>Find the smallest example with the right rendering backend. Compare that code to the installed source before adapting it. Walk migration entries between the two revisions when upgrading.</td>
+<td><strong>Read</strong>, public. <a href="https://threejs.org/examples/">Examples</a> · <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide">migration guide</a></td>
+</tr>
+<tr class="odd">
+<td>Vite</td>
+<td>A straightforward dev server and production bundler for a new project. A production build catches import and bundling failures that a dev-only preview can miss. Reuse an existing project's build system.</td>
+<td><strong>Portable</strong>, Node CLI, public and open source. Check the installed Vite major's Node requirement. <a href="https://vite.dev/guide/">Getting started</a></td>
+</tr>
+<tr class="even">
+<td>Blender plus Khronos glTF I/O</td>
+<td>Model, bevel, fix normals, author UVs, bake maps and export glTF/GLB. Both agents can produce Blender Python and call the headless executable. Inspection of shape, materials and animation still needs a render.</td>
+<td><strong>Run</strong>, Blender 4.3.2, original mesh creation and GLB export. Free desktop app, optional headless CLI. <a href="https://github.com/KhronosGroup/glTF-Blender-IO/blob/main/README.md">glTF Blender I/O</a></td>
+</tr>
+<tr class="odd">
+<td>glTF Transform</td>
+<td>Inspect a source GLB, apply one transform at a time or use the SDK, preserve the original, diff the report. Check named nodes, variants, animations and texture quality after optimization.</td>
+<td><strong>Run</strong>, CLI 4.5.1, inspect, dedup and meshopt. Free/open source. <a href="https://gltf-transform.dev/cli">CLI and command reference</a></td>
+</tr>
+<tr class="even">
+<td>Khronos glTF Validator</td>
+<td>Structural validation in CI using CLI or JS. Read issue details including informational unsupported extensions. If a feature is outside the validator's coverage, probe the actual client loader.</td>
+<td><strong>Run</strong>, Node validator 2.0.0-dev.3.10. Free/open source. <a href="https://github.com/KhronosGroup/glTF-Validator">Validator</a></td>
+</tr>
+<tr class="odd">
+<td>Three.js GLTFLoader and MeshoptDecoder</td>
+<td>Confirm that the <em>deployed</em> loader can decode the exact required extensions. Check node hierarchy, dimensions and animation clips after loading.</td>
+<td><strong>Run</strong>, r187 loaded uncompressed and meshopt-compressed geometry. Runtime JS. <a href="https://threejs.org/docs/pages/GLTFLoader.html">GLTFLoader and supported extensions</a></td>
+</tr>
+<tr class="even">
+<td>Playwright Test</td>
+<td>Drive buttons and keyboard, check fallback and console, compare deterministic screenshots. Lock viewport, DPR, fonts, OS, browser, time and any scene seed. Approve an initial baseline by eye.</td>
+<td><strong>Portable</strong>, Node library and browser binaries. Public/open source. <a href="https://playwright.dev/docs/test-snapshots">Visual comparisons and host variation</a></td>
+</tr>
+<tr class="odd">
+<td>Chrome DevTools Performance and renderer statistics</td>
+<td>Measure cold start and a scripted interaction separately. Compare the same viewport/DPR; record backend, frame times, geometry and draw counts. Treat software-GL data as a functional check.</td>
+<td><strong>GUI / Portable</strong>, Chrome profiler and Three.js JS API. <a href="https://developer.chrome.com/docs/devtools/performance/">Performance panel</a> · <a href="https://threejs.org/docs/pages/WebGLRenderer.html">WebGLRenderer.info</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="measured-asset-tool-round-trip">Measured asset-tool round trip</h3>
+<p>On Linux, Node 24.22.1, Blender 4.3.2 and its Khronos glTF Blender I/O 4.3.47 exporter, an original UV sphere (64 segments, 32 rings) was exported to binary glTF. The Node toolchain used <code>@gltf-transform/cli@4.5.1</code>, <code>gltf-validator@2.0.0-dev.3.10</code> and <code>three@0.187.0</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th style="text-align: right;">File bytes</th>
+<th>Result actually observed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Blender GLB</td>
+<td style="text-align: right;">282,836</td>
+<td>Validator returned 0 errors, 0 warnings and one unused-object information message.</td>
+</tr>
+<tr class="even">
+<td><code>gltf-transform dedup</code></td>
+<td style="text-align: right;">282,780</td>
+<td>Validator returned 0 errors and 0 warnings.</td>
+</tr>
+<tr class="odd">
+<td><code>gltf-transform meshopt</code></td>
+<td style="text-align: right;">79,032</td>
+<td>72.1% smaller than the source fixture. Validator returned 0 errors, 0 warnings and three information messages, including an unsupported extension.</td>
+</tr>
+<tr class="even">
+<td>Actual loader round trip</td>
+<td style="text-align: right;">—</td>
+<td><code>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(...)</code> decoded both source and compressed buffers. Each had one mesh, 3,968 triangles and a bounding box of 2 × 2 × 2 within 0.001.</td>
+</tr>
+</tbody>
+</table>
+<p>The source was intentionally simple and contained no textures, rigs or clips. This establishes that one geometry pipeline works. It gives no general compression ratio, fidelity score, device frame rate or evidence about animation support. Repeat on the user's asset and compare its rendered beauty and silhouette frames.</p>
+</section><section id="s1"><h2>Asset quality and delivery</h2><table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>When it earns its place</th>
+<th>Interface and primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Khronos real-time asset creation guidelines and glTF 2.0 specification</td>
+<td>Product-scale units, coordinate systems, material channels and transferable manufacturing assets. Resolve format ambiguity against the standard. Compare the silhouette and physical dimensions with the reference object before spending time on maps.</td>
+<td><strong>Read</strong>, public. <a href="https://github.com/KhronosGroup/3DC-Asset-Creation">Asset creation guidelines</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0</a></td>
+</tr>
+<tr class="even">
+<td>gltfpack / meshoptimizer</td>
+<td>A second optimization implementation for geometry-heavy assets. Quantization and reordering can change data; default merging can remove nodes. The maintainer documents <code>-kn</code> to keep named nodes and <code>-km</code> for named materials. Compare against the source before adopting a result.</td>
+<td><strong>Portable</strong>, native binary or npm wrapper, open source. The native build offers capabilities the npm variant lacks. <a href="https://raw.githubusercontent.com/zeux/meshoptimizer/master/gltf/README.md">gltfpack</a></td>
+</tr>
+<tr class="odd">
+<td>Draco / DRACOLoader</td>
+<td>Compare an alternative geometry codec with meshopt using total payload including decoder, cold decode time and resulting precision on target hardware. Wire the matching decoder into GLTFLoader.</td>
+<td><strong>Portable</strong>, encoder/decoder and Three.js addon, open source. <a href="https://github.com/google/draco">Google Draco</a> · <a href="https://threejs.org/docs/pages/DRACOLoader.html">DRACOLoader</a></td>
+</tr>
+<tr class="even">
+<td>Khronos KTX-Software and KTX2Loader</td>
+<td>GPU-compressed texture delivery. Choose ETC1S or UASTC by content and compare detail, seams, normal response, bytes and device memory. Host the transcoder files and call the loader's renderer support detection before loading.</td>
+<td><strong>Portable</strong>, native CLI and JS addon; the encoder must be installed separately. <a href="https://github.com/KhronosGroup/KTX-Software">KTX-Software</a> · <a href="https://threejs.org/docs/pages/KTX2Loader.html">KTX2Loader</a></td>
+</tr>
+<tr class="odd">
+<td>Khronos glTF Sample Viewer, sample assets and glTF Compressor</td>
+<td>Open a problem GLB in an independent viewer to narrow exporter versus runtime defects. A known extension fixture makes a good control. Use the visual compressor to compare texture damage before setting a batch preset.</td>
+<td><strong>GUI / Read</strong>, browser or source. Each sample asset has its own license. <a href="https://github.com/KhronosGroup/glTF-Sample-Viewer">Viewer</a> · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets">fixtures</a> · <a href="https://github.com/KhronosGroup/glTF-Compressor">compressor</a></td>
+</tr>
+<tr class="even">
+<td>Poly Haven and ambientCG</td>
+<td>Real lighting and surface sources. Choose an HDRI for its light shapes, plus material maps with believable scale. Record creator, asset URL and terms in the project; avoid loading a live asset service in the critical render path.</td>
+<td><strong>Read</strong>, public asset sources; Poly Haven designates its assets CC0 and distinguishes website terms. <a href="https://polyhaven.com/license">Poly Haven license</a> · <a href="https://ambientcg.com/">ambientCG</a></td>
+</tr>
+<tr class="odd">
+<td>VS Code glTF Tools</td>
+<td>Inspect individual accessors and asset structure in the editor while resolving an odd property. Use a CLI report when the task needs to work identically across agent sessions.</td>
+<td><strong>GUI</strong>, free editor extension. <a href="https://github.com/AnalyticalGraphicsInc/gltf-vscode">glTF Tools</a></td>
+</tr>
+<tr class="even">
+<td>Khronos glTF Project Explorer</td>
+<td>Extend this inventory by function for niche converters, DCCs, engines and asset tools. Reopen the selected maintainer's docs and check installed versions.</td>
+<td><strong>Read</strong>, public catalog. <a href="https://github.com/KhronosGroup/glTF-Project-Explorer">Project Explorer</a></td>
+</tr>
+</tbody>
+</table>
+</section><section id="s2"><h2>Rendering, interaction and performance choices</h2><table>
+<thead>
+<tr class="header">
+<th>Decision</th>
+<th>What to implement or test</th>
+<th>Primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WebGL2 or WebGPU</td>
+<td>Use WebGLRenderer for a simple conventional scene or existing WebGL post pipeline. Use WebGPURenderer for specific features such as node materials/compute when the required backend is available. WebGPURenderer's WebGL2 fallback covers a subset of scenarios. Force and test each supported backend; a fallback does not make every compute or shader feature portable.</td>
+<td><strong>Portable / Read.</strong> <a href="https://threejs.org/docs/pages/WebGLRenderer.html">WebGLRenderer</a> · <a href="https://threejs.org/manual/pages/webgpurenderer.html">WebGPU migration and fallbacks</a></td>
+</tr>
+<tr class="even">
+<td>PBR, color and material quality</td>
+<td>Establish believable scale, bevel width and roughness first. Annotate color/emissive maps as sRGB when appropriate; keep normal, metalness and roughness maps as data. Work in linear space with one output conversion. Use a filtered environment for reflections and transparent or clearcoat features only where visible.</td>
+<td><strong>Portable / Read.</strong> <a href="https://threejs.org/manual/pages/color-management.html">Color workflow</a> · <a href="https://threejs.org/docs/pages/PMREMGenerator.html">PMREM</a> · <a href="https://threejs.org/docs/pages/MeshPhysicalMaterial.html">physical materials</a></td>
+</tr>
+<tr class="odd">
+<td>Lights, shadow and grounding</td>
+<td>Check the subject in silhouette, then under a broad key and restrained fill. Put contact shadows where the object meets the ground. Limit the shadow camera's covered volume before increasing its resolution. Freeze shadows for static rigs or use a carefully matched baked/contact solution.</td>
+<td><strong>Portable / Read.</strong> <a href="https://threejs.org/manual/pages/shadows.html">Shadow costs and cameras</a></td>
+</tr>
+<tr class="even">
+<td>GLSL, TSL and post effects</td>
+<td>WebGL custom GLSL belongs to ShaderMaterial or a compatible WebGL pass. Use node materials/TSL and the renderer's matching node pipeline on WebGPU. The WebGPU guide expressly excludes ShaderMaterial, onBeforeCompile and legacy EffectComposer. Keep grading and output transform consistent across passes.</td>
+<td><strong>Portable / Read.</strong> <a href="https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language">TSL guide</a> · <a href="https://threejs.org/manual/pages/webgpurenderer.html">WebGPU migration</a> · <a href="https://threejs.org/docs/pages/EffectComposer.html">WebGL composer</a> · <a href="https://threejs.org/docs/pages/RenderPipeline.html">node render pipeline</a></td>
+</tr>
+<tr class="odd">
+<td>Optional effects and path tracing</td>
+<td>pmndrs/postprocessing is an alternative effects library for a compatible project. three-gpu-pathtracer is a progressive option for an offline-like product frame. Compare a camera-locked subject before and after each effect. A converged still does not prove interactivity.</td>
+<td><strong>Portable</strong>, optional open-source JS. <a href="https://github.com/pmndrs/postprocessing">postprocessing</a> · <a href="https://github.com/gkjohnson/three-gpu-pathtracer">three-gpu-pathtracer</a></td>
+</tr>
+<tr class="even">
+<td>Draw-call and distance management</td>
+<td>Instance repeated geometry and materials. Batch compatible meshes when geometry differs. Use LOD on distant objects and test the transition from the user's real camera. Check <code>renderer.info</code> and frame time after the change.</td>
+<td><strong>Portable.</strong> <a href="https://threejs.org/docs/pages/InstancedMesh.html">InstancedMesh</a> · <a href="https://threejs.org/docs/pages/BatchedMesh.html">BatchedMesh</a> · <a href="https://threejs.org/docs/pages/LOD.html">LOD</a></td>
+</tr>
+<tr class="odd">
+<td>Heavy picking</td>
+<td>Profile raycast cost on the detailed mesh first. Use three-mesh-bvh for accelerated queries when interactivity is CPU-bound; a simple pick collider can be sufficient for a product hotspot.</td>
+<td><strong>Portable</strong>, optional JS. <a href="https://github.com/gkjohnson/three-mesh-bvh">three-mesh-bvh</a></td>
+</tr>
+<tr class="even">
+<td>Pixels, textures and lifetime</td>
+<td>Cap drawing-buffer pixels using the target viewport and measured budget. Distinguish transferred bytes from decoded GPU memory. On teardown, release owned geometries, textures, materials, controls, listeners and render targets without disposing shared objects still in use.</td>
+<td><strong>Portable / Read.</strong> <a href="https://threejs.org/manual/pages/responsive.html">Responsive rendering</a> · <a href="https://threejs.org/manual/pages/textures.html">texture memory</a> · <a href="https://threejs.org/manual/pages/cleanup.html">cleanup</a></td>
+</tr>
+<tr class="odd">
+<td>Static displays and animation</td>
+<td>Invalidate frames on input, resize, loading or state change. Continue rendering while motion or damping settles. Capture a deterministic clock/time for screenshots. For authored clips, use an AnimationMixer and check interruption and replay.</td>
+<td><strong>Portable.</strong> <a href="https://threejs.org/manual/pages/rendering-on-demand.html">On-demand rendering</a> · <a href="https://threejs.org/docs/pages/OrbitControls.html">OrbitControls</a> · <a href="https://threejs.org/docs/pages/AnimationMixer.html">AnimationMixer</a></td>
+</tr>
+<tr class="even">
+<td>Existing React stack</td>
+<td>React Three Fiber integrates a renderer into React. Match React and R3F majors, use demand rendering when appropriate, and share geometry/materials. Drei supplies helpers, while gltfjsx can generate components from a model. Preserve semantic node names used by material or hotspot interactions.</td>
+<td><strong>Portable</strong>, optional open-source packages. <a href="https://github.com/pmndrs/react-three-fiber">R3F version pairing</a> · <a href="https://r3f.docs.pmnd.rs/advanced/scaling-performance">performance</a> · <a href="https://github.com/pmndrs/drei">Drei</a> · <a href="https://github.com/pmndrs/gltfjsx">gltfjsx</a></td>
+</tr>
+<tr class="odd">
+<td>Configurators, physics, XR</td>
+<td>A standard spin-to-view product can use the model-viewer web component. For bespoke picking or presentation, choose Three.js. Add Rapier when collision response matters or WebXRManager when an immersive session is in scope. Validate against actual device input.</td>
+<td><strong>Portable</strong>, optional JS/JS+WASM. <a href="https://modelviewer.dev/">model-viewer</a> · <a href="https://rapier.rs/docs/user_guides/javascript/getting_started_js">Rapier</a> · <a href="https://threejs.org/docs/pages/WebXRManager.html">WebXRManager</a></td>
+</tr>
+<tr class="even">
+<td>Tuning surfaces and accessibility</td>
+<td>lil-gui is practical for internal light/material tuning; persist values into source. Ship ordinary HTML labels, buttons, focus and a non-canvas route to meaningful actions. Explicitly test reduced motion and key-only operation.</td>
+<td><strong>Portable / Read.</strong> <a href="https://github.com/georgealways/lil-gui">lil-gui</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard">keyboard criterion</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion">reduced-motion query</a></td>
+</tr>
+</tbody>
+</table>
+</section><section id="s3"><h2>Texture authoring, motion and shader iteration</h2><p>An additional primary-source pass on 13 November 2026 checked the following authoring routes. The free Blender workflow works without a commercial painting application. Choose an artist-facing timeline when a designer will revise the timing after the prototype.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Workflow and boundaries</th>
+<th>Access, evidence and primary source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adobe Substance 3D Painter</td>
+<td>Bake mesh maps, paint materials and export with the predefined glTF PBR Metal Roughness preset. Adobe documents a Python texture-export API inside Painter. Either agent can prepare the same Python/configuration, but executing it requires an entitled Painter environment. Inspect the final maps in the intended renderer.</td>
+<td><strong>GUI / Portable source</strong>, commercial desktop app; API and presets documented, application not run. <a href="https://www.adobe.com/products/substance3d/apps/painter.html">Adobe product</a> · <a href="https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/output-templates/default-output-templates/predefined-presets">glTF presets</a> · <a href="https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/export">export API</a></td>
+</tr>
+<tr class="even">
+<td>Blender Cycles baking and glTF export</td>
+<td>Bake complex procedural surface detail to tangent-space normals and map ambient occlusion. The Khronos exporter documents the exact image-node wiring and glTF-compatible tangent convention. Make a seam-stressing test render at grazing incidence.</td>
+<td><strong>Portable / Read</strong>, open-source app, Blender Python or manual authoring. Geometry export was executed in this study; the texture bake here is documented only. <a href="https://github.com/KhronosGroup/glTF-Blender-IO/blob/main/docs/blender_docs/scene_gltf2.rst">Khronos Blender exporter material and baking guide</a></td>
+</tr>
+<tr class="odd">
+<td>Theatre.js</td>
+<td>Give a designer a browser timeline for cameras, lights or object properties. Export the project state to JSON so either coding agent can load it. The project lists Apache-2.0 for core and AGPL-3.0 for the development Studio. Keep the runtime split visible when distributing an application.</td>
+<td><strong>GUI / Portable</strong>, code and JSON route, unrun. <a href="https://www.theatrejs.com/docs/latest/getting-started/with-three-js">Three.js tutorial and export</a> · <a href="https://github.com/theatre-js/theatre">project and licenses</a></td>
+</tr>
+<tr class="even">
+<td>GSAP</td>
+<td>Sequence an authored camera move, UI reveal or material change in a JS timeline, and drive invalidation during the tween. Its standard license covers ordinary websites and apps and defines restrictions for competing no-code visual animation builders. Review the actual terms if shipping a timeline editor.</td>
+<td><strong>Portable</strong>, JS library, unrun. <a href="https://gsap.com/docs/v3/GSAP/Timeline/">Timeline API</a> · <a href="https://gsap.com/community/standard-license/">standard license</a></td>
+</tr>
+<tr class="odd">
+<td>glslViewer</td>
+<td>A standalone, live GLSL renderer with headless rendering and image/sequence export. A useful tight loop for testing a procedural field before integrating it into the WebGL material. Renderer-specific uniforms, color conversion and texture conventions still need a Three.js browser test.</td>
+<td><strong>Portable</strong>, open-source CLI, native build and graphics backend required; no execution claim. <a href="https://github.com/patriciogonzalezvivo/glslViewer">Maintainer</a></td>
+</tr>
+<tr class="even">
+<td>Community MCP for Blender</td>
+<td>Adds a live Blender/agent bridge. The maintainer names both Claude Code and Codex, documents the Blender add-on, a Python MCP server and a restricted mode. Use it when editing a live artist session offers an advantage over a reproducible headless script.</td>
+<td><strong>Both documented</strong>, community integration independent of the Blender Foundation. Not installed or exercised during this study. <a href="https://github.com/ahujasid/mcp-for-blender">Maintainer's setup and scope</a></td>
+</tr>
+<tr class="odd">
+<td><em>Three.js and TypeScript</em> — Sean Bradley</td>
+<td>The instructor's course, public tutorials and TypeScript starter were accessible. These are useful for type-safe scene setup, loaders and development practice. The author's separate book announcement could not be opened and purchase availability or full-book access remains unverified.</td>
+<td><strong>Read</strong>, public tutorials/source, commercial course. <a href="https://sbcode.net/threejs/">Instructor's site</a> · <a href="https://www.udemy.com/course/threejs-tutorials/">course</a> · <a href="https://github.com/Sean-Bradley/Three.js-TypeScript-Boilerplate">author's companion repository</a></td>
+</tr>
+</tbody>
+</table>
+</section><section id="s4"><h2>Browser bridges, instrumentation and existing agent kits</h2><p>Install a bridge only when access to a running browser changes the task. A JSON scene graph, accessibility tree or passing unit test cannot establish that a lamp silhouette is legible or a glass edge catches light. Capture the actual canvas alongside the DOM.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tool or collection</th>
+<th>Verified scope and trade-off</th>
+<th>Interface and primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Microsoft Playwright MCP</td>
+<td>The maintainer gives Claude Code and Codex configuration. Useful for live navigation and inspection. Keep regression assertions in ordinary project tests so the next developer can rerun them.</td>
+<td><strong>Both documented</strong>, optional MCP; requires accessible browser. <a href="https://github.com/microsoft/playwright-mcp">Maintainer setup</a></td>
+</tr>
+<tr class="even">
+<td>Chrome DevTools MCP</td>
+<td>The Chrome DevTools maintainers provide configurations for both hosts. Use browser screenshots, console and performance traces to diagnose what the renderer actually presented. Select the minimal bridge that answers the question.</td>
+<td><strong>Both documented</strong>, optional MCP; requires Chrome and a usable runtime. <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md">Client configurations</a> · <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">capabilities</a></td>
+</tr>
+<tr class="odd">
+<td>Playwright CLI</td>
+<td>Shell-native alternative for action sequences, screenshots and browser state. Keep a deterministic render recipe in the project if visual regressions matter.</td>
+<td><strong>Portable</strong>, CLI and a compatible browser. <a href="https://github.com/microsoft/playwright-cli">Microsoft Playwright CLI</a></td>
+</tr>
+<tr class="even">
+<td>Spector.js and WebGL-Lint</td>
+<td>Capture a WebGL frame and inspect draws, textures and state changes. Add WebGL-Lint during development to surface invalid calls. Remove debugging instrumentation before performance comparisons.</td>
+<td><strong>GUI / Portable</strong>, open-source extension/injected tooling. <a href="https://github.com/BabylonJS/Spector.js">Spector.js</a> · <a href="https://github.com/greggman/webgl-lint">WebGL-Lint</a></td>
+</tr>
+<tr class="odd">
+<td>WebGPU Inspector</td>
+<td>Capture WebGPU frames and inspect commands, pipelines and resources when investigating a native WebGPU issue. Select a backend-appropriate inspector.</td>
+<td><strong>GUI</strong>, open-source browser extension. <a href="https://github.com/brendan-duncan/webgpu_inspector">WebGPU Inspector</a></td>
+</tr>
+<tr class="even">
+<td>axe-core and Lighthouse</td>
+<td>Run machine-checkable DOM accessibility rules and page-load audits. Supplement with key-only interaction, focus, reduced motion and visual canvas review. Lighthouse page scores do not measure GPU fidelity.</td>
+<td><strong>Portable</strong>, JS/CLI and browser. <a href="https://github.com/dequelabs/axe-core">axe-core</a> · <a href="https://github.com/GoogleChrome/lighthouse">Lighthouse</a></td>
+</tr>
+<tr class="odd">
+<td>Needle Inspector</td>
+<td>Scene hierarchy and runtime property editing. The supplier documents a paid Pro MCP route and mentions Claude Code. A Codex-specific working session was not established here.</td>
+<td><strong>GUI</strong>, freemium. Treat as a prospective integration, outside the confirmed cross-host set. <a href="https://engine.needle.tools/docs/three/needle-devtools-for-threejs-chrome-extension/">Needle documentation</a></td>
+</tr>
+<tr class="even">
+<td>wolffe/three.js-skills</td>
+<td>Specialty techniques for geometry, terrain, fluids, TSL and other scene types; repository declares Claude Code and Codex routes and a Three.js target. Candidate when the scene needs a specific specialty.</td>
+<td><strong>Both documented</strong> by the independent author. Contents, activation and generated quality were not audited end to end. <a href="https://github.com/wolffe/three.js-skills">Maintainer repository</a></td>
+</tr>
+<tr class="odd">
+<td>cesartevisual/threejs-skills and ahmettasdemirusa/threejs-product-skills</td>
+<td>Alternative general production and product-viewer kits. They provide useful comparison cases for an experienced user deciding whether to build a specialized workflow.</td>
+<td><strong>Read</strong>, third-party maintainer claims only. Inspect a selected skill, revision and license before importing it. No third-party skill code is included here. <a href="https://github.com/cesartevisual/threejs-skills">General production</a> · <a href="https://github.com/ahmettasdemirusa/threejs-product-skills">product viewers</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="executed-browser-bridge-probe">Executed browser bridge probe</h3>
+<p>Both servers were launched over stdio with MCP SDK 1.32.2 from a neutral test client. <code>chrome-devtools-mcp@1.13.0</code> advertised 33 tools, enumerated a Chrome tab, navigated it to a local HTTP fixture and returned a snapshot containing the expected heading. It used headless Chromium with SwiftShader. <code>@playwright/mcp@0.0.85</code> advertised 25 tools. Its browser navigation and snapshot could not complete here because the runtime denied the process a local Unix socket, including when connected through CDP. This is a measured environment limitation. The evidence for both <em>coding hosts</em> in this table comes from the maintainers' client-specific instructions. Neither neutral probe called a Codex or Claude model. A separate native-host exercise opened the Kyst viewer through the same Chrome DevTools server from Codex and from Claude Code’s Bash tool with the official MCP client. The downloadable marketplace includes the host-specific trace and scope.</p>
+</section><section id="s5"><h2>Books, courses and references worth learning from</h2><p>My picks are based on the jobs these resources cover. For a first week, use the official Three.js fundamentals and color manual, then build a single product view. For visual improvement, relight that same frame using Jeremy Birn's principles. For a structured paid course, compare Three.js Journey's public lessons with how you like to learn. A purchased course is optional for using the plugin.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Best application in professional work</th>
+<th>Access and primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Three.js manual, examples and migration guide — Three.js contributors</td>
+<td>The first place to look for a current API and runnable patterns; match to the installed version. The official useful-links page also identifies tutorials whose code can age.</td>
+<td><strong>Read</strong>, public. <a href="https://threejs.org/manual/pages/fundamentals.html">Fundamentals</a> · <a href="https://threejs.org/manual/pages/useful-links.html">companion links</a></td>
+</tr>
+<tr class="even">
+<td><em>Discover three.js</em> — Lewy Blue</td>
+<td>A free, approachable path into cameras, scene organization, lighting, glTF and animation. Its lighting chapter includes older renderer conventions; translate the principle through current docs.</td>
+<td><strong>Read</strong>, free published chapters. <a href="https://discoverthreejs.com/book/">Book</a> · <a href="https://discoverthreejs.com/book/first-steps/physically-based-rendering/">lighting chapter</a></td>
+</tr>
+<tr class="odd">
+<td><em>Learn Three.js</em>, fourth edition — Jos Dirksen</td>
+<td>A book-length treatment of meshes, controls, geometry, asset loading, shaders and animation. The publisher's companion repository contains examples to run in their own dependency context.</td>
+<td><strong>Read</strong>, commercial book, public companion source. <a href="https://github.com/PacktPublishing/Learn-Three.js-Fourth-edition">Packt repository and book details</a></td>
+</tr>
+<tr class="even">
+<td><em>Three.js Journey</em> — Bruno Simon</td>
+<td>A structured paid course for learning to build actual scenes, with an independently offered WebGPU/TSL course. Good for sustained guided practice and public previews; never assume an agent can view a student's private videos.</td>
+<td><strong>Read</strong>, paid course, public syllabus and previews. <a href="https://threejs-journey.com/">Course and syllabus</a></td>
+</tr>
+<tr class="odd">
+<td><em>Digital Lighting and Rendering</em>, third edition — Jeremy Birn</td>
+<td>The strongest early purchase for someone whose technically correct scenes still look flat. Use the lighting examples to study shaping a subject, shadow control and compositing, then apply the decisions with live renderer docs.</td>
+<td><strong>Read</strong>, commercial book; publisher lists sample chapter and downloadable scenes. <a href="https://www.peachpit.com/store/digital-lighting-and-rendering-9780321928986">Publisher</a></td>
+</tr>
+<tr class="even">
+<td><em>Real-Time Rendering</em>, fourth edition — Akenine-Möller and coauthors</td>
+<td>Rendering architecture, shading, visibility, antialiasing and performance trade-offs. Use a relevant chapter to explain a bottleneck or visual artifact.</td>
+<td><strong>Read</strong>, commercial book; authors provide samples, online chapters and bibliography. <a href="https://www.realtimerendering.com/">Authors' resource site</a></td>
+</tr>
+<tr class="odd">
+<td><em>Physically Based Rendering: From Theory to Implementation</em>, fourth edition — Pharr, Jakob and Humphreys</td>
+<td>Resolve questions about roughness, reflection, sampling, cameras and light transport. It describes a rendering system of its own; adapt the physical insight to interactive budgets.</td>
+<td><strong>Read</strong>, free HTML, commercial print. <a href="https://pbr-book.org/4ed/contents">Fourth edition</a></td>
+</tr>
+<tr class="even">
+<td><em>The Book of Shaders</em> — Patricio Gonzalez Vivo and Jen Lowe</td>
+<td>Practice shaping functions, patterns, noise and procedural visual development. Learn the field, then port the effect into GLSL or TSL according to the chosen backend.</td>
+<td><strong>Read</strong>, public interactive chapters; some index entries are unfinished. <a href="https://thebookofshaders.com/">Author site</a></td>
+</tr>
+<tr class="odd">
+<td><em>Introduction to Computer Graphics</em> — David J. Eck</td>
+<td>A free academic background in transforms, graphical APIs, WebGL and WebGPU. Chapter 5 explicitly uses Three.js r154; version-sensitive code needs migration.</td>
+<td><strong>Read</strong>, free HTML/PDF and public demos. <a href="https://math.hws.edu/graphicsbook/">Textbook</a> · <a href="https://math.hws.edu/graphicsbook/c5/s1.html">Three.js revision</a></td>
+</tr>
+<tr class="even">
+<td><em>3D Math Primer for Graphics and Game Development</em> — Fletcher Dunn and Ian Parberry</td>
+<td>Debug handedness, relative frames, quaternion interpolation and geometry decisions. Stable mathematical concepts repay study independently of library releases.</td>
+<td><strong>Read</strong>, public author-hosted text. <a href="https://gamemath.com/book/intro.html">Book</a></td>
+</tr>
+<tr class="odd">
+<td><em>WebGL2 Fundamentals</em> and <em>WebGPU Fundamentals</em> — Gregg Tavares and contributors</td>
+<td>Use the relevant guide when Three.js abstractions hide texture sampling, transforms, draw calls, buffers or GPU resource lifetime. Keep GLSL and WGSL examples in their original backend context.</td>
+<td><strong>Read</strong>, free interactive tutorials. <a href="https://webgl2fundamentals.org/">WebGL2</a> · <a href="https://webgpufundamentals.org/">WebGPU</a></td>
+</tr>
+<tr class="even">
+<td><em>Ray Tracing in One Weekend</em> series</td>
+<td>Build intuition for rays, spheres, materials, light scattering and noise from a small renderer. Useful when working on a still-render or path-tracing prototype.</td>
+<td><strong>Read</strong>, free books and accompanying source. <a href="https://raytracing.github.io/">Series</a></td>
+</tr>
+<tr class="odd">
+<td><em>Scratchapixel</em></td>
+<td>Targeted illustrated background on cameras, projections, rays, coordinates and sampling. Start with the topic you could not explain from the app's source.</td>
+<td><strong>Read</strong>, public site and lessons. <a href="https://www.scratchapixel.com/">Scratchapixel</a></td>
+</tr>
+<tr class="even">
+<td><em>Three.js Cookbook</em> — Jos Dirksen; <em>Programming 3D Applications with HTML5 and WebGL</em> — Tony Parisi</td>
+<td>Historical Three.js/WebGL patterns. Useful for recognizing a legacy project or studying a technique; old loaders, geometry classes, globals, shaders and renderer defaults can diverge from current Three.js.</td>
+<td><strong>Read</strong>, public publisher/catalog entries, full texts commercially distributed. <a href="https://www.oreilly.com/library/view/three-js-cookbook/9781783981182/">Cookbook</a> · <a href="https://www.oreilly.com/library/view/programming-3d-applications/9781449363918/">Parisi</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tested-reading-files">Tested reading files</h3>
+<p>Three legitimately public HTML pages returned HTTP 200 and were temporarily saved for an offline reading check. Standard Node.js and Python independently extracted identical HTML titles from local bytes. The files below are identified for reproducibility; the downloaded page bodies and commercial books are not distributed in this plugin. HTML representations can change, so these hash prefixes describe this retrieval.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Page</th>
+<th style="text-align: right;">File bytes</th>
+<th>SHA-256 prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://threejs.org/manual/pages/color-management.html">Three.js Color Management</a></td>
+<td style="text-align: right;">14,350</td>
+<td><code>dd3adaa7a768</code></td>
+</tr>
+<tr class="even">
+<td><a href="https://pbr-book.org/4ed/contents">Physically Based Rendering, fourth edition, contents</a></td>
+<td style="text-align: right;">22,088</td>
+<td><code>857541f1476e</code></td>
+</tr>
+<tr class="odd">
+<td><a href="https://math.hws.edu/graphicsbook/c5/s1.html">Introduction to Computer Graphics, section 5.1, Three.js Basics</a></td>
+<td style="text-align: right;">83,624</td>
+<td><code>8c3d46291491</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Native host check.</strong> Codex's native file reader returned all three original files, with full bytes matched. Claude Code's native Read tool returned each expected title from the first 100 lines. This confirms that both native file-reading surfaces could read these authorized local inputs. The network retrieval and semantic interpretation were separate operations; no authenticated model or paid-book body was involved in this check.</p>
+</section><section id="s6"><h2>How to extend this atlas</h2><ol type="1">
+<li>Identify the decision the new resource would change. A KTX encoder is useful when textures are the constraint. A better lighting lesson is useful when the silhouette and material read are weak.</li>
+<li>Open the maintainer, standards body, author or publisher page and note version, environment, visible access and separate content licenses. Use the <a href="https://threejs.org/manual/pages/useful-links.html">official discovery links</a> and <a href="https://github.com/KhronosGroup/glTF-Project-Explorer">Khronos glTF ecosystem catalog</a> as indexes.</li>
+<li>For a CLI or library, pin a version and run the smallest representative operation from a fresh workspace. Retain inputs, output, command and limitations. For a paid or GUI resource, verify the actual path each agent would take before calling it integrated.</li>
+<li>To claim two-host execution, invoke the same task in separate Codex and Claude Code sessions and collect host-specific outputs. For visual work, compare images, interactions and recorded budgets. An MCP configuration entry, fast build or zero-validator-error result cannot answer all of those questions.</li>
+</ol>
+</section><footer><a href="#guide">Back to the guide</a></footer></main></div>
+<script>
+const form=document.querySelector('#search'),q=document.querySelector('#term'),feedback=document.querySelector('#feedback');form.hidden=false;form.addEventListener('submit',e=>e.preventDefault());const groups=[...document.querySelectorAll('main section')];q.addEventListener('input',()=>{
+  const term=q.value.toLocaleLowerCase().trim();let visible=0;
+  for(const section of groups){const rows=[...section.querySelectorAll('tbody tr')];const supplemental=[...section.querySelectorAll(':scope > p,:scope > ol,:scope > ul,:scope > h2,:scope > h3')].some(el=>el.textContent.toLowerCase().includes(term));let matches=0;
+    for(const row of rows){const show=!term||row.textContent.toLowerCase().includes(term);row.hidden=!show;if(show)matches++;}
+    visible+=matches;section.hidden=!!term&&!matches&&!supplemental;
+    for(const table of section.querySelectorAll('table'))table.hidden=!!term&&![...table.querySelectorAll('tbody tr')].some(r=>!r.hidden);
+  }
+  feedback.textContent=term?visible+' matching table '+(visible===1?'row':'rows'):'';
+});
+for(const link of document.querySelectorAll('nav a'))link.addEventListener('click',()=>{if(q.value){q.value='';q.dispatchEvent(new Event('input'));}});
+</script></body></html>

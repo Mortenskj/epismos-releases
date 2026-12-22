@@ -1,0 +1,10 @@
+{
+  "name": "loopmos",
+  "version": "0.6.5",
+  "description": "Plans and runs evidence-led loops with frozen intent, verified resume and declared-resource budgets; preserves exact-N and opt-in goal-bounded stopping.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}

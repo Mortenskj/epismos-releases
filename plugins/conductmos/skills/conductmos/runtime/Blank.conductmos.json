@@ -1,0 +1,33 @@
+{
+  "format": "conductMOS",
+  "version": 1,
+  "id": "conductmos-blank",
+  "title": "Untitled presentation",
+  "width": 1600,
+  "height": 900,
+  "theme": {
+    "paper": "#f4f1e9",
+    "ink": "#263236",
+    "accent": "#b7623f",
+    "font": "system"
+  },
+  "assets": {},
+  "slides": [
+    {
+      "id": "blank-slide",
+      "title": "Untitled slide",
+      "duration": 60,
+      "background": "",
+      "notes": "",
+      "cue": "",
+      "stepNotes": {},
+      "elements": []
+    }
+  ],
+  "motion": {
+    "backdrop": "stream",
+    "text": "rise",
+    "intensity": "balanced",
+    "transition": "dissolve"
+  }
+}

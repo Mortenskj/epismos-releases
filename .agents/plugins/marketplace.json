@@ -48,6 +48,138 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "animos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/animos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "bookmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/bookmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "conductmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/conductmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "expertmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/expertmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "guardmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/guardmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loopmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/loopmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "modelmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/modelmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "promptmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/promptmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "statusmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/statusmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "ubmamos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ubmamos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "vibemos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/vibemos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

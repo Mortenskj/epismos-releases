@@ -1,0 +1,5 @@
+{
+  "name": "vibemos",
+  "version": "0.1.4",
+  "description": "Bundle the vibeMOS Core, Governed Execution, Diagnostic Probe, and Visual Auditor skills for native ChatGPT and Codex skill routing."
+}

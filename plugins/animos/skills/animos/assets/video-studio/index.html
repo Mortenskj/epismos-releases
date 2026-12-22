@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three.js start</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<!-- Importmap: "three" peger på den lokale, låste version i node_modules (se package.json).
+     Stierne starter med / , så siden også virker, når den kopieres til projects/<navn>/. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// Kontrakten med render.mjs: DURATION (sekunder), seek(t), der tegner billedet til tidspunkt t,
+// og BEATS, storyboardets øjeblikke. Alt i scenen regnes ud fra t, aldrig fra uret,
+// så samme t altid giver samme billede.
+const DURATION = 6;
+const TEXT = { title: 'Hej fra three.js' };          // al tekst på skærmen samlet ét sted
+const BEATS = [
+  { t: 0.3, label: 'Terningen begynder at stige op' },
+  { t: 1.5, label: 'Terningen er oppe og drejer' },
+  { t: 2.5, label: 'Teksten toner frem' },
+  { t: 5.5, label: 'Slutbillede' },
+];
+// Lyd (valgfrit): effekter fra audio.js eller filer i projektmappen. Se projects/fra-prompt-til-video for speak.
+const SOUNDS = [
+  { t: 0.1, sfx: 'whoosh', gain: 0.35 },
+  { t: 2.0, sfx: 'pop', gain: 0.5 },
+];
+const params = new URLSearchParams(location.search);
+const rendering = params.has('render');
+
+// 1. Scene, kamera og renderer
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x15171c);
+scene.fog = new THREE.Fog(0x15171c, 6, 14);         // gulvets kant forsvinder i baggrunden
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: rendering });
+renderer.setPixelRatio(rendering ? 1 : Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+// 2. Ting: en terning og et gulv
+const cube = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshStandardMaterial({ color: 0xe8743b, roughness: 0.45 })
+);
+cube.castShadow = true;
+scene.add(cube);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x23262e }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// 3. Tekst: tegnes på et 2D-canvas og bruges som tekstur på en flade
+function textPlane(text) {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 256;
+  const g = c.getContext('2d');
+  g.font = '600 110px "Segoe UI", system-ui, sans-serif';
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 512, 128);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshBasicMaterial({ map, transparent: true }));
+}
+const label = textPlane(TEXT.title);
+scene.add(label);
+
+// 4. Lys
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+sun.position.set(3, 5, 2);
+sun.castShadow = true;
+scene.add(sun);
+
+// 5. Tidslinjen: hver egenskab er en funktion af t
+const clamp01 = x => Math.min(Math.max(x, 0), 1);
+const easeOut = x => 1 - (1 - clamp01(x)) ** 3;
+
+function seek(t) {
+  const rise = easeOut(t / 1.5);                     // 0-1.5 s: terningen stiger op
+  cube.position.y = -0.6 + rise * 1.4;
+  cube.rotation.set(0.35 * rise, t * 0.7, 0);
+
+  const a = 0.6 + t * 0.12;                          // kameraet glider langsomt rundt
+  camera.position.set(Math.sin(a) * 4.2, 1.6, Math.cos(a) * 4.2);
+  camera.lookAt(0, 0.5, 0);
+
+  const show = easeOut((t - 2) / 1);                 // 2-3 s: teksten toner frem og løfter sig
+  label.material.opacity = show;
+  label.position.set(0, 1.55 + 0.15 * show, 0);
+  label.quaternion.copy(camera.quaternion);          // vend altid teksten mod kameraet
+
+  renderer.render(scene, camera);
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// Sæt seek sidst, efter alt der indlæses asynkront (skrifttyper, teksturer):
+// render.mjs begynder at tegne, så snart seek findes.
+// Teksten seeren skal læse, med dens kasse i skærmpixels (readcheck.mjs). Synlig fra 50 % opacitet.
+const corners = [[-1.2, -0.3], [1.2, -0.3], [-1.2, 0.3], [1.2, 0.3]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+function TEXTS() {
+  if (label.material.opacity < 0.5) return [];
+  const p = corners.map(c => c.clone().applyMatrix4(label.matrixWorld).project(camera));
+  const xs = p.map(v => (v.x + 1) / 2 * innerWidth), ys = p.map(v => (1 - v.y) / 2 * innerHeight);
+  return [{ id: 'title', text: TEXT.title, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }];
+}
+Object.assign(window, { DURATION, BEATS, SOUNDS, seek, TEXTS });
+
+// Visning i browseren: ?t=2.5 fryser ved 2,5 s; ellers kører tidslinjen i ring.
+// Ved ?render styrer render.mjs tiden, så der kører ingen løkke.
+if (!rendering) {
+  const frozen = params.has('t') ? Number(params.get('t'))
+    : matchMedia('(prefers-reduced-motion: reduce)').matches ? DURATION : null;
+  const start = performance.now();
+  renderer.setAnimationLoop(() => seek(frozen ?? ((performance.now() - start) / 1000) % DURATION));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+<title id="t">guardMOS</title><desc id="d">guardMOS wordmark with a copper perimeter mark, copper guard prefix and light MOS suffix.</desc>
+<g transform="translate(42 34) scale(.58)" fill="none" stroke="#E89459" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M88 256h54c2 56 28 104 69 139l45 37 45-37c41-35 67-83 69-139v-84c0-26-15-47-40-58l-74-32-74 32c-25 11-40 32-40 58v39" stroke-width="16"/>
+  <path d="M142 234c38-4 57 34 92 28 36-7 42-49 81-50 22 0 38 12 55 27" stroke-width="11"/>
+  <circle cx="256" cy="254" r="16" stroke-width="10"/>
+  <circle cx="142" cy="234" r="7" stroke-width="6"/>
+</g>
+<text x="348" y="226" font-family="Arial, Helvetica, sans-serif" font-size="176" font-weight="650" letter-spacing="-8"><tspan fill="#E89459">guard</tspan><tspan fill="#F0E8DC">MOS</tspan></text>
+</svg>

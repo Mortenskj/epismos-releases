@@ -1,0 +1,32 @@
+# AI team design and launch
+
+## Choose one job and its baseline
+
+For a first team, choose one recurring task with accessible inputs, an owner, a clear output and a cheap acceptance check. Compare plausible jobs only when the user has left the choice open. Use known goals, skills, time and tools. Ask for the missing fact only if it changes the choice or what can run.
+
+Describe an adequate single-session route first. Compare it with the proposed team using quality at acceptance, elapsed time, cost and operator effort. Add an independent worker when isolation, permissions, specialist tools, or useful parallelism could materially improve the result. Three roles can run in one session. Preserve a role or agent count the user specified and flag any host constraint that prevents it. Check the target host's actual model, dispatch, context and permission controls before claiming it can run there. Preserve a named provider or model as a requirement if the user made it one. Route cost or model choices through modelMOS when selected and available.
+
+## Match the capabilities to this host
+
+For every explicit team design or launch, map each required output to the capability it needs. Before assigning roles, use the discovery steps in episMOS's mos-guide: query its installed catalog for the task, then follow its fallback order (accessible skill headers and route metadata, then the host's skill inventory) if the catalog cannot run or lists fewer than two plugins. Prefer an available MOS whose instructions cover the operation. Use descriptions and routes to shortlist; read only the matching instructions through permitted access. Respect the user's exclusions. State which source you checked, what it showed and which instructions you actually read.
+
+If a successful disk lookup leaves a capability without a verified fit, consult the current session's skill inventory before drafting its fallback role. If that inventory is inaccessible, say so. When same-name entries conflict, use the verified current host instructions to judge fit. If you cannot establish the host entry's identity or read its instructions, mark it ambiguous or unavailable and leave it unselected.
+
+For each uncovered capability, say whether the checked inventory had no fit, discovery was unavailable, or a matching skill was missing or blocked. Scope that statement to this host and source. Draft a task-specific role using the ownership fields below, including its scope and the evidence it may use. Return the brief for design-only work or when native dispatch is unavailable. Start a temporary worker only when execution is authorized, the host supports it and separate work serves the task. Report a start only from execution evidence. For an authorized trial, record the observed worker ID and evidence of the tool scope the host actually enforced. Mark either unknown when unobserved. A gap gives no authority to download, install or publish a plugin.
+
+Before relying on a worker result for a material decision, verify that the worker received the complete authorized handoff for that stage at the required fidelity. Check the returned output against the acceptance criteria. For a blind first pass, verify against the answer-free handoff. If either check fails or cannot be verified, state the limit and withhold the affected claim.
+
+## Make the design runnable
+
+- **Ownership.** Name one owner per output and one final decision owner. Give every role a purpose, accepted inputs, permitted tools, deliverable, success test and escalation condition. Put those in each short reusable role prompt when prompts are requested. For concrete designs, make roles runnable by naming the artifacts they take and return.
+- **Handoff.** Pass the candidate or its locator, source and version, constraints relevant to the next role, acceptance checks, and unresolved issues. Reuse an existing workspace or document for shared state. Keep competing drafts and chat history out of the handoff unless they affect the next decision.
+- **Execution.** Specify the order, dependencies, what can run in parallel, who repairs a failure, and how work stops. For critique of an existing artifact, give the reviewer the brief, candidate and frozen checks before the builder's verdict. For a requested blind second result, give the checker the original inputs, task constraints and checks with all proposed answers withheld, including answers embedded in the brief. Record the checker's result before revealing the candidate and reconciling differences. If the inputs cannot be separated or an independent checker is unavailable, report that the independent check is pending. Use direct tests for machine-checkable properties. Label review in the same reasoning context as self-review.
+- **Authority.** A design request authorizes the blueprint. For actual work, use the authorized tools and data. Where the workflow calls for publishing, sending, deleting, spending, or an irreversible change, require explicit operator approval covering that action. Keep read-only tests and drafting moving within their existing mandate. Keep secrets in the host's supported credential store.
+
+## Prove value before expanding
+
+Freeze a small pilot with representative work, a positive control and material failure cases. Test the same inputs and criteria with direct execution and the proposed setup. Track outcomes, missed defects and time to acceptance. Include copied context, verification, retries, model calls and tool charges in usage when measurable. Record unknowns. Keep the simpler route when the team fails to improve quality or meet a predeclared cost or time threshold. If a launch plan is requested, turn the first week into baseline, dry run, shadow use, pilot review, and a decision to continue or stop. Honour requested output and closing text.
+
+## Example for release QA
+
+The builder freezes an archive and expected release configuration. The verifier inspects the archive read-only and reports findings with exact file paths and evidence. Check the expected skill set, required references, and intended versus observed manifest fields, including starter prompts and author data where relevant. A valid package can still have unauthorized metadata drift. Use a clean control and seeded defects when testing the process. The release owner accepts or rejects the frozen candidate. A guarded update and read-back belong to an authorized release task.

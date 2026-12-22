@@ -3,3 +3,14 @@ plugins/instructmos/** -text
 plugins/antimos/** -text
 plugins/razormos/** -text
 plugins/skillmos/** -text
+plugins/animos/** -text
+plugins/bookmos/** -text
+plugins/conductmos/** -text
+plugins/expertmos/** -text
+plugins/guardmos/** -text
+plugins/loopmos/** -text
+plugins/modelmos/** -text
+plugins/promptmos/** -text
+plugins/statusmos/** -text
+plugins/ubmamos/** -text
+plugins/vibemos/** -text

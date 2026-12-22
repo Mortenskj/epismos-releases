@@ -1,0 +1,5 @@
+{
+  "name": "conductmos",
+  "version": "0.3.4",
+  "description": "Create editable conductMOS presentations with portable HTML, speaker notes, reveal steps, and custom sandboxed HTML graphics."
+}

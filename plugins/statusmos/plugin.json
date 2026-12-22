@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "description": "Evidence-led release assurance for websites, managed backends and AI systems. Assess security, reliability, recovery and handover using the bundled English engineering master guide. Read-only by default.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "brandColor": "#c46b39",
+        "capabilities": [
+          "Read"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "defaultPrompt": [
+          "Use statusMOS to assess this website or repository for release readiness. Do not modify files; distinguish observed evidence from untested risks.",
+          "Use statusMOS to prepare a deployment, rollback, recovery and handover checklist for an R2 booking application.",
+          "Use statusMOS and its engineering master guide to compare R1 static, R2 managed backend and R3 privileged architectures for this project."
+        ],
+        "developerName": "Morten Skjaerbaek",
+        "displayName": "statusMOS",
+        "logo": "./assets/mos-copper-icon-512.png",
+        "longDescription": "Assess the release readiness of websites and AI-connected systems. Uses a bundled 40-chapter engineering master guide, source digests, runbooks and schemas. Read-only analysis with explicit PASS/FAIL/NOT_RUN boundaries.",
+        "shortDescription": "Evidence-led release and security readiness reviews"
+      }
+    }
+  },
+  "keywords": [
+    "release assurance",
+    "security review",
+    "backend architecture",
+    "reliability",
+    "handover",
+    "maintenance"
+  ],
+  "name": "statusmos",
+  "version": "0.1.5"
+}

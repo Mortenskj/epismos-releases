@@ -1,0 +1,9 @@
+{
+  "name": "expertmos",
+  "version": "0.2.2",
+  "description": "Reframe a task through expert practice and apply the resulting decisions with the relevant specialist.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "license": "MIT"
+}

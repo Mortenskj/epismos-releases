@@ -1,0 +1,16 @@
+{
+  "name": "animos-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Time-driven three.js scenes rendered to a storyboard and to MP4 with sound",
+  "scripts": {
+    "storyboard": "node render.mjs --storyboard",
+    "draft": "node render.mjs --draft",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.65.2",
+    "playwright-core": "1.65.0",
+    "three": "0.187.0"
+  }
+}

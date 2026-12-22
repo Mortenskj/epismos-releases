@@ -1,0 +1,17 @@
+{
+  "name": "modelmos",
+  "displayName": "modelMOS",
+  "version": "0.1.12",
+  "description": "Economical model and reasoning advice with capability-gated native delegation.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [
+    "model-selection",
+    "reasoning",
+    "budget",
+    "native-agents"
+  ],
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}
