@@ -1,0 +1,11 @@
+interface:
+  display_name: modelMOS
+  short_description: Modelvalg med forbrugsdisciplin
+  default_prompt: Vurder model, effort og den mindste tilstrækkelige arbejdsform for min næste opgave. Rådgiv kun.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

@@ -1,0 +1,29 @@
+{
+  "interface": {
+    "brandColor": "#C4602E",
+    "brandColorDark": "#E89459",
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Productivity",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "defaultPrompt": [
+      "guardMOS: kortl\u00e6g vores vigtigste service, trusler og kontroller, og giv de tre h\u00f8jeste-v\u00e6rdi n\u00e6ste handlinger med ejere og tests.",
+      "guardMOS: lav en defensiv NIS 2-gapvurdering. Mark\u00e9r ukendt scope og juridisk anvendelighed tydeligt.",
+      "guardMOS RESPOND: hj\u00e6lp os med at h\u00e5ndtere en mulig ransomware-h\u00e6ndelse uden at \u00f8del\u00e6gge beviser eller foretage live \u00e6ndringer uden godkendelse."
+    ],
+    "developerName": "Morten Skjaerbaek",
+    "displayName": "guardMOS",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "longDescription": "Defensive AI-security for assessing, designing, implementing and verifying organisational cyber defences. guardMOS links critical services, assets, threats, controls, owners, evidence, tests and residual risk; supports incident readiness and current Danish/EU overlays; and keeps live changes, reporting and offensive validation behind explicit authority and human approval.",
+    "shortDescription": "Build evidence-bound cyber defences"
+  },
+  "name": "guardmos",
+  "version": "0.1.2",
+  "description": "Defensive AI-security that turns services, threats and requirements into owned, testable and evidence-bound cyber defences.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

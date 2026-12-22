@@ -1,0 +1,83 @@
+[
+  {
+    "title": "MCP specification 2026-07-28 release",
+    "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+    "publisher": "Model Context Protocol maintainers",
+    "verified_date": "2026-10-26",
+    "specific_claim": "New stateless request/response core; initialize and Mcp-Session-Id retired; method/name headers; authorization and deprecation changes.",
+    "id": "MCP-2026",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "OWASP ASVS stable 5.0.0",
+    "url": "https://asvs.owasp.org/",
+    "publisher": "OWASP ASVS",
+    "verified_date": "2026-10-26",
+    "specific_claim": "Stable ASVS v5.0.0; bleeding edge is not a production stability reference.",
+    "id": "ASVS-2025",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "Secure Software Development Framework SP 800-218 v1.1",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "publisher": "NIST",
+    "verified_date": "2026-10-26",
+    "specific_claim": "SSDF v1.1 is final, February 2022.",
+    "id": "NIST-SSDF-2022",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "SP 800-218 Revision 1 — SSDF v1.2 initial public draft",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/r1/ipd",
+    "publisher": "NIST",
+    "verified_date": "2026-10-26",
+    "specific_claim": "SSDF v1.2 revision was in initial public draft; do not present draft as final.",
+    "id": "NIST-SSDF-DRAFT-2025",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "Cyber Resilience Act implementation timeline",
+    "url": "https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation",
+    "publisher": "European Commission",
+    "verified_date": "2026-10-26",
+    "specific_claim": "Reporting begins 11 Sep 2026; general CRA application 11 Dec 2027; product scope matters.",
+    "id": "CRA-2026",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "CRA reporting requirements",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting",
+    "publisher": "European Commission",
+    "verified_date": "2026-10-26",
+    "specific_claim": "Manufacturer reporting obligations described for actively exploited vulnerabilities and severe incidents, with specified reporting stages and deadlines.",
+    "id": "CRA-REPORTING",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "EU AI Act implementation and 2026 amendments",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "publisher": "European Commission",
+    "verified_date": "2026-10-26",
+    "specific_claim": "2026 Omnibus amendment revised high-risk implementation dates: listed categories 2 Dec 2027 and embedded products 2 Aug 2028.",
+    "id": "AI-ACT-2026",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "AI Act enforcement framework",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act",
+    "publisher": "European Commission",
+    "verified_date": "2026-10-26",
+    "specific_claim": "Certain obligations/enforcement begin 2 Aug 2026; other phased dates apply.",
+    "id": "AI-ACT-ENFORCEMENT",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  },
+  {
+    "title": "WCAG 2.2 W3C Recommendation",
+    "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+    "publisher": "W3C",
+    "verified_date": "2026-10-26",
+    "specific_claim": "WCAG 2.2 adds nine success criteria relative to 2.1, with obsolete 4.1.1 Parsing removed.",
+    "id": "WCAG-2.2",
+    "status": "AUTHORITATIVE_PAGE_OPENED_2026_10_26"
+  }
+]

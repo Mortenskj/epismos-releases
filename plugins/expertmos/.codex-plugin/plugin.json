@@ -1,0 +1,23 @@
+{
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Productivity",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "defaultPrompt": "Give this task an expert pass and carry the useful decisions into the result.",
+    "developerName": "Morten Skjaerbaek",
+    "displayName": "expertMOS",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "longDescription": "Take a fresh look at a live brief, surface an overlooked decision, and apply it to the requested work. Use it with image production, research, or other focused skills.",
+    "shortDescription": "Expert judgment, applied"
+  },
+  "name": "expertmos",
+  "version": "0.2.2",
+  "description": "Reframe a task through expert practice and apply the resulting decisions with the relevant specialist.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

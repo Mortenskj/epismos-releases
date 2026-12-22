@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+  <title id="t">promptMOS PT2 — Talebåndet</title>
+  <desc id="d">Én sammenhængende kobbertråd former en taleboble med et bånd, der folder sig indad.</desc>
+  <path fill="none" stroke="#BC6D35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"
+    d="M101 82 C112 76 116 64 115 50 C115 28 99 16 77 16 L47 16
+       C23 16 12 29 12 49 L12 66 C12 83 25 92 42 92
+       C44 101 38 108 31 114 C46 113 58 106 63 94
+       L86 94 C96 94 101 89 101 82 C101 73 94 67 84 67
+       L56 67 C42 67 37 58 37 48 C37 36 47 30 57 30"/>
+</svg>

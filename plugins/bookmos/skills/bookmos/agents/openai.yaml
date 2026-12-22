@@ -1,0 +1,5 @@
+interface:
+  display_name: bookMOS
+  short_description: Create, continue, edit and review picture books, comics, text-led
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

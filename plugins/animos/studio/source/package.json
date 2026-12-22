@@ -1,0 +1,8 @@
+{
+  "name": "animos-studio-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Offline Three.js/WebGL aniMOS scene editor; no dependencies beyond included vendor",
+  "scripts": {"test:geometry": "node tests/test_geometry.mjs", "build:single": "python build_standalone.py"}
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "book_id": null,
+  "revision": 1,
+  "title": null,
+  "brief": {
+    "language": null,
+    "medium": null,
+    "audience": null,
+    "reading_situation": null,
+    "experience": null,
+    "deliverable": null,
+    "constraints": []
+  },
+  "story": {
+    "premise": null,
+    "disposition": [],
+    "characters": []
+  },
+  "units": [],
+  "assets": [],
+  "decisions": [],
+  "findings": [],
+  "checks": [],
+  "exports": [],
+  "state": {
+    "stage": "intent",
+    "artifact": "PITCH",
+    "acceptance": "DRAFT",
+    "next_action": null
+  }
+}

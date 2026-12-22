@@ -1,0 +1,38 @@
+{
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "bookMOS",
+    "shortDescription": "Fra id\u00e9 til gennemarbejdet bog",
+    "longDescription": "Nybegyndervenligt bogv\u00e6rksted med sammenh\u00e6ngende produktion af billedb\u00f8ger, tegneserier, tekstb\u00f8ger og storyboards. Historie og dummy udvikles sammen; referencer, pr\u00f8veopslag, illustrationer, sats og rettelser f\u00f8lges til faktisk levering. Intelligent UI hvor underst\u00f8ttet; pluginet kr\u00e6ver Google Drive til lagring og genoptagelse.",
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "category": "Creativity",
+    "defaultPrompt": [
+      "Jeg har en id\u00e9 til en billedbog. Hj\u00e6lp mig fra id\u00e9 til f\u00e6rdig bog uden fagudtryk.",
+      "Jeg vil gerne forbedre min eksisterende billedbog uden at \u00e6ndre de godkendte illustrationer.",
+      "Forts\u00e6t min gemte bookMOS-bog fra Google Drive."
+    ],
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "capabilities": []
+  },
+  "name": "bookmos",
+  "version": "0.2.3",
+  "description": "bookMOS guides complete book production: audience, story, manuscript and dummy, character and world references, proof, illustrations, layout, repair and checked delivery. Self-contained, with adaptive native Intelligent UI where supported and a required Google Drive connection for project storage.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [
+    "picture-book",
+    "books",
+    "storytelling",
+    "illustration",
+    "intelligent-ui",
+    "google-drive",
+    "comics",
+    "storyboard",
+    "editorial",
+    "layout"
+  ],
+  "license": "MIT",
+  "skills": "./skills"
+}

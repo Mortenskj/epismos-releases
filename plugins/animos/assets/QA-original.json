@@ -1,0 +1,104 @@
+{
+  "source_svg": {
+    "paths": 1,
+    "move_commands": 1,
+    "disconnected_shapes": 0,
+    "viewBox": "0 0 512 512",
+    "color": "#E87543"
+  },
+  "png_exports": [
+    {
+      "px": 32,
+      "mode": "RGBA",
+      "bbox": [
+        3,
+        5,
+        30,
+        24
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "4bb1e80f6c8a8bfde14f8f542c92256018d0200792724080dd58e95bfe69fdde"
+    },
+    {
+      "px": 48,
+      "mode": "RGBA",
+      "bbox": [
+        4,
+        8,
+        44,
+        36
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "64a45e5eadd036483f53d86423c33632e03dc7b68bc06bf3477c6b172e6c0469"
+    },
+    {
+      "px": 64,
+      "mode": "RGBA",
+      "bbox": [
+        6,
+        11,
+        59,
+        48
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "0e1a1c2390c25cc433f6f7da3e9b96bffa5e66804e3cdce3191778e07835f7c0"
+    },
+    {
+      "px": 128,
+      "mode": "RGBA",
+      "bbox": [
+        12,
+        22,
+        117,
+        95
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "bb4d5ed7d6a7140fa5794ba0185c8dadfc9d6bd87baa9980c97fea93f086d26c"
+    },
+    {
+      "px": 256,
+      "mode": "RGBA",
+      "bbox": [
+        25,
+        45,
+        234,
+        190
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "c80b51991a0175dc6590dd59b2d8ac277f97267cd1757a5af0b0b6deb1a384aa"
+    },
+    {
+      "px": 512,
+      "mode": "RGBA",
+      "bbox": [
+        50,
+        90,
+        467,
+        380
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "b5187235c17eeabae4f0d74c825ff19919435d37de72ad9993c9485af24ddb77"
+    },
+    {
+      "px": 1024,
+      "mode": "RGBA",
+      "bbox": [
+        101,
+        181,
+        933,
+        759
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "sha256": "88d20e961b76627f3698822dc7d51fb4a035a8bfd46d031578ba362e6b5d2354"
+    }
+  ],
+  "platform_rendering": "NOT_TESTED",
+  "owner_approval": "PENDING"
+}

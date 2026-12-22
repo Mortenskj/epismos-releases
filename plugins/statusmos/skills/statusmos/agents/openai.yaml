@@ -1,0 +1,5 @@
+interface:
+  display_name: statusMOS
+  short_description: Assess release readiness, backend architecture, application security
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "default": {
+    "backdrop": "stream",
+    "text": "rise",
+    "intensity": "balanced",
+    "transition": "dissolve"
+  },
+  "presets": {
+    "backdrop": [
+      "stream",
+      "aurora",
+      "grid",
+      "still"
+    ],
+    "text": [
+      "rise",
+      "trace",
+      "cascade",
+      "still"
+    ],
+    "intensity": [
+      "quiet",
+      "balanced",
+      "expressive"
+    ],
+    "transition": [
+      "cut",
+      "dissolve",
+      "match"
+    ]
+  },
+  "roles": [
+    "title",
+    "body",
+    "label",
+    "metric"
+  ],
+  "labels": {
+    "backdrop": "Backdrop",
+    "text": "Text entrance",
+    "intensity": "Intensity",
+    "transition": "Slide transition",
+    "role": "Motion role",
+    "arrival": "Data arrival"
+  },
+  "arrivals": [
+    "emit",
+    "assemble",
+    "still"
+  ],
+  "timing": {
+    "wordGapMs": {
+      "minimum": 20,
+      "maximum": 400,
+      "unit": "ms",
+      "label": "Word gap (ms)"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+interface:
+  display_name: guardMOS
+  short_description: Build evidence-bound cyber defences
+  default_prompt: Assess this organisation or service defensively. Link critical services, threats, controls, owners, evidence and tests; do not perform live changes without explicit approval.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

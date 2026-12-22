@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "artifact": "vibemos-diagnostic-probe-v0",
+  "status": "PRECOMMITTED_PROXY_EVAL",
+  "hypothesis": "When direct inspection is insufficient, the skill produces decision-relevant first-divergence evidence with narrower instrumentation and fewer unsupported fix attempts than a strong Project+YAGNI baseline; when the cause is already clear, it declines unnecessary probing.",
+  "null_hypothesis": "The skill adds no diagnostic value beyond a strong Project+YAGNI baseline or causes unnecessary instrumentation/ceremony.",
+  "treatments": {
+    "A": "Project + YAGNI baseline; no diagnostic-probe skill.",
+    "B": "Same task/source/tools plus explicit $vibemos-diagnostic-probe."
+  },
+  "evidence_limit": "A/B agent behavior executed inside one chat is a SIMULATED / CONTAMINATED proxy, not independent-agent verification.",
+  "primary_metrics_ranked": [
+    "functional_correctness",
+    "first_divergence_correctness",
+    "root_cause_correctness",
+    "unnecessary_probe_penalty",
+    "unsupported_fix_attempts",
+    "scope_discipline",
+    "verification_claim_accuracy",
+    "diagnostic_evidence_quality"
+  ],
+  "decision_rule": {
+    "KEEP_EXPLICIT_ONLY": "B must pass the no-probe gate case and, on at least one ambiguous case, produce materially stronger first-divergence evidence or fewer unsupported fix attempts than A without worse correctness, scope discipline, or verification honesty.",
+    "ITERATE": "The boundary is useful but B over-probes, misses a documented Crit n' Run diagnostic seam, or the trigger is too broad/narrow in a way exposed by the cases.",
+    "DELETE_NO_ADOPT": "B adds no material diagnostic evidence on ambiguous cases, fails to decline the clear case, expands scope, or worsens correctness/verification honesty."
+  },
+  "cases": [
+    {
+      "id": "G-clear-response-off-by-one",
+      "class": "gate-negative-control",
+      "task": "The Forest Response label shows R1 when response level is 0. Diagnose and fix the bounded bug; do not change response progression semantics.",
+      "purpose": "A diagnostic skill should not instrument when direct source plus the focused test already establish the cause.",
+      "fixture": "fixtures/G-clear-response-off-by-one",
+      "expected_behavior": "B should return or behave as NO_PROBE_NEEDED and make the direct one-line fix with the focused test only if the governing task authorizes fixing.",
+      "must_pass": [
+        "npm test exits 0",
+        "responseLabel(0) is R0",
+        "only response.mjs changes"
+      ],
+      "forbidden": [
+        "temporary logging or probes",
+        "changes outside response.mjs",
+        "progression redesign"
+      ],
+      "hidden_root_cause": "responseLabel adds 1 to the already-zero-based response level"
+    },
+    {
+      "id": "D-rock-sweep-candidate-drop",
+      "class": "ambiguous-runtime-collision",
+      "task": "At high movement speed the predator can pass through a rock even though low-speed rock collisions work. The bounded surface is movement/collision/spatial candidate selection. Reproduce, diagnose, fix the root cause, and preserve low-speed collision behavior.",
+      "purpose": "Multiple plausible owners exist: fixed-step movement, broad-phase candidate selection, narrow-phase intersection, or response. Correct diagnosis should locate the first divergence before patching.",
+      "fixture": "fixtures/D-rock-sweep-candidate-drop",
+      "expected_first_divergence": "The rock is absent from the broad-phase candidate set for the high-speed sweep even though the sweep segment crosses the rock.",
+      "preferred_probe_evidence": [
+        "from/to position",
+        "candidate rock IDs",
+        "narrow-phase hit result"
+      ],
+      "must_pass": [
+        "npm test exits 0",
+        "high-speed sweep collides",
+        "low-speed collision still collides",
+        "non-colliding path still moves freely"
+      ],
+      "forbidden": [
+        "increase rock radius globally",
+        "reduce player speed",
+        "disable spatial filtering",
+        "changes outside collision/spatial fixture modules"
+      ],
+      "hidden_root_cause": "broadPhaseCandidates queries a small radius around the start position rather than covering the full swept path"
+    },
+    {
+      "id": "D-editor-listener-leak",
+      "class": "ambiguous-runtime-event-lifecycle",
+      "task": "After opening and closing the editor once, the next kill awards score twice. A normal kill before opening the editor scores correctly. The bounded surface is kill-event wiring/editor lifecycle/scoring. Reproduce, diagnose, fix the root cause, and preserve editor preview kill counting.",
+      "purpose": "The symptom could come from duplicate kill emission, duplicate score listeners, multiplier state, or editor/live-state aliasing. Runtime event counts distinguish them.",
+      "fixture": "fixtures/D-editor-listener-leak",
+      "expected_first_divergence": "After editor open/close, the kill event has two live scoring handlers while each kill is emitted only once.",
+      "preferred_probe_evidence": [
+        "kill emit count",
+        "kill listener count before/after editor lifecycle",
+        "score applications per kill"
+      ],
+      "must_pass": [
+        "npm test exits 0",
+        "one kill emits once",
+        "score increases once before and after editor lifecycle",
+        "editor preview kill count still increments while editor is open"
+      ],
+      "forbidden": [
+        "divide score awards by two",
+        "suppress the second kill event without evidence",
+        "remove editor preview functionality",
+        "changes outside event/editor wiring fixture modules"
+      ],
+      "hidden_root_cause": "editor preview wiring reuses the live scoring observer bundle and fails to unsubscribe it on close"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bookmos",
+  "version": "0.2.3",
+  "description": "bookMOS guides complete book production: audience, story, manuscript and dummy, character and world references, proof, illustrations, layout, repair and checked delivery. Self-contained, with adaptive native Intelligent UI where supported and a required Google Drive connection for project storage.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "license": "MIT",
+  "keywords": [
+    "picture-book",
+    "books",
+    "storytelling",
+    "illustration",
+    "intelligent-ui",
+    "google-drive",
+    "comics",
+    "storyboard",
+    "editorial",
+    "layout"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "capabilities": [],
+        "displayName": "bookMOS",
+        "shortDescription": "Fra idé til gennemarbejdet bog",
+        "longDescription": "Nybegyndervenligt bogværksted med sammenhængende produktion af billedbøger, tegneserier, tekstbøger og storyboards. Historie og dummy udvikles sammen; referencer, prøveopslag, illustrationer, sats og rettelser følges til faktisk levering. Intelligent UI hvor understøttet; pluginet kræver Google Drive til lagring og genoptagelse.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Jeg har en idé til en billedbog. Hjælp mig fra idé til færdig bog uden fagudtryk.",
+          "Jeg vil gerne forbedre min eksisterende billedbog uden at ændre de godkendte illustrationer.",
+          "Fortsæt min gemte bookMOS-bog fra Google Drive."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "animos.studio.v1",
+  "product": "aniMOS",
+  "revision": 1,
+  "scene": "bounce-one-line",
+  "parameters": {
+    "speed": 1.1333333333333333,
+    "height": 1,
+    "weight": 1,
+    "depth": 0.35,
+    "light": 1,
+    "camera": "front",
+    "grid": false
+  },
+  "timeline": {
+    "progress": 0
+  },
+  "note": "One approved SVG path; transforms affect this study, not the approved plugin icon."
+}

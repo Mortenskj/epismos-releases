@@ -1,0 +1,17 @@
+{
+  "name": "threejs-studio-asset-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "inspect": "gltf-transform inspect",
+    "meshopt": "node compress.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "three": "0.187.0"
+  }
+}

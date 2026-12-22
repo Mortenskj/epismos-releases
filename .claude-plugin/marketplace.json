@@ -26,6 +26,56 @@
       "name": "skillmos",
       "source": "./plugins/skillmos",
       "description": "Konvertér AI-Skills til ChatGPT-plugins med kildebevarelse, pakkekontrol og ændringsrapport. Brug ved “lav min skill til en plugin”, “få min skill ind i normal chat”, oprettelse, audit, hardening, projektopsætning og fejlfinding af aktivering. Use to convert a skill into a plugin, build or audit SKILL.md and plugin ZIPs, preserve source files, or diagnose missing skill loading. Ikke til at udføre mål-Skillens fagopgave, generel kodehjælp eller blot omtale af en Skill."
+    },
+    {
+      "name": "animos",
+      "source": "./plugins/animos",
+      "description": "Build and refine Three.js scenes, edit animation timing offline, and render storyboard frames and MP4 video with sound."
+    },
+    {
+      "name": "bookmos",
+      "source": "./plugins/bookmos",
+      "description": "bookMOS guides complete book production: audience, story, manuscript and dummy, character and world references, proof, illustrations, layout, repair and checked delivery. Self-contained, with adaptive native Intelligent UI where supported and a required Google Drive connection for project storage."
+    },
+    {
+      "name": "conductmos",
+      "source": "./plugins/conductmos",
+      "description": "Create editable conductMOS presentations with portable HTML, speaker notes, reveal steps, and custom sandboxed HTML graphics."
+    },
+    {
+      "name": "expertmos",
+      "source": "./plugins/expertmos",
+      "description": "Reframe a task through expert practice and apply the resulting decisions with the relevant specialist."
+    },
+    {
+      "name": "guardmos",
+      "source": "./plugins/guardmos",
+      "description": "Defensive AI-security that turns services, threats and requirements into owned, testable and evidence-bound cyber defences."
+    },
+    {
+      "name": "modelmos",
+      "source": "./plugins/modelmos",
+      "description": "Economical model and reasoning advice with capability-gated native delegation."
+    },
+    {
+      "name": "promptmos",
+      "source": "./plugins/promptmos",
+      "description": "Transform requests into clear prompts while preserving requirements, source material and the strict transform-only boundary."
+    },
+    {
+      "name": "statusmos",
+      "source": "./plugins/statusmos",
+      "description": "Evidence-led release assurance for websites, managed backends and AI systems. Assess security, reliability, recovery and handover using the bundled English engineering master guide. Read-only by default."
+    },
+    {
+      "name": "ubmamos",
+      "source": "./plugins/ubmamos",
+      "description": "Bounded UBMA audits in 2-Line, Minimal and Full, preserving the canonical Danish and English source editions."
+    },
+    {
+      "name": "vibemos",
+      "source": "./plugins/vibemos",
+      "description": "Bundle the vibeMOS Core, Governed Execution, Diagnostic Probe, and Visual Auditor skills for native ChatGPT and Codex skill routing."
     }
   ]
 }

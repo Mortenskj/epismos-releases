@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="color-scheme" content="dark">
+  <title>aniMOS Studio — one line, one motion</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/animos-mark.svg">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="./assets/animos-mark.svg" alt="" class="logo" width="40" height="40">
+        <div class="brand-name"><span>ani</span>MOS <em>studio</em></div>
+        <span class="release">EXPERIMENTAL / 0.1</span>
+      </div>
+      <div class="header-actions">
+        <span class="connection"><i id="renderLed"></i><span id="renderLabel">Starter renderer</span></span>
+        <button id="downloadPresetTop" class="quiet-btn" type="button">Gem projekt <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+    <main class="main-layout">
+      <section class="canvas-column" aria-label="Live 3D-scene og tidslinje">
+        <div class="stage" id="stage">
+          <canvas id="sceneCanvas" aria-label="Interaktiv 3D-visning af aniMOS-kobberlinjen. Træk for at rotere kameraet" tabindex="0"></canvas>
+          <div id="fallback" class="fallback" hidden>
+            <img src="./assets/animos-mark.svg" alt="aniMOS-symbol med en enkelt kobberstreg" />
+            <p>WebGL er ikke tilgængelig i denne browser. Kildeformen vises som 2D-alternativ; 3D-kontrollerne kræver WebGL.</p>
+          </div>
+          <div class="scene-overline"><span class="scene-indicator"></span> LIVE SCENE <span class="sep">/</span> BOUNCE STUDY 001</div>
+          <div class="stage-corner" aria-hidden="true"><span>01</span><span>ONE CONTINUOUS PATH</span></div>
+          <div class="stage-lower">
+            <div><div class="stage-title">One line.<br><i>One motion.</i></div><div class="sub">Cubic Bézier → 3D TubeGeometry · aniMOS</div></div>
+            <div class="renderer-stats"><span id="fpsLabel">— fps</span><span id="trisLabel">— tri</span><span id="backendLabel">THREE.JS</span></div>
+          </div>
+          <div class="orbit-hint">TRÆK FOR AT ROTERE <span>·</span> DOBBELTKLIK FOR FRONT</div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-first">
+            <div class="timeline-caption"><span class="timeline-kicker">MOTION TIMELINE</span><span id="timeLabel" aria-live="off">3.40 / 3.40 s</span></div>
+            <div class="transport"><button type="button" id="playBtn" class="transport-primary" aria-label="Afspil fra start">▶ <span>Afspil</span></button><button type="button" id="restartBtn" class="transport-secondary">↺ <span>Forfra</span></button></div>
+          </div>
+          <div class="scrubber"><input id="timelineSlider" type="range" min="0" max="1000" step="1" value="1000" aria-label="Animationsposition"><div class="scrub-marks" aria-hidden="true"><span>00:00</span><span>KEYFRAME / 01</span><span>KEYFRAME / 02</span><span>END</span></div></div>
+        </div>
+        <div class="underbar"><span id="sceneMessage" role="status" aria-live="polite">Klar til at arbejde — skift en parameter, eller tryk Afspil.</span><span>DRAG / EDIT / EXPORT</span></div>
+      </section>
+      <aside class="inspector" aria-label="aniMOS Studio inspector">
+        <div class="inspector-title"><div><span class="micro">INSPECTOR <span class="slash">/</span> 01</span><h1>Motion, made tangible.</h1></div><button type="button" id="resetBtn" class="reset-btn" title="Nulstil alle sceneparametre">Nulstil</button></div>
+        <div class="inspector-section">
+          <div class="section-head"><span>01</span><h2>Komposition</h2></div>
+          <label class="field-label" for="cameraSelect">Kameravisning</label>
+          <div class="segment" role="group" aria-label="Kameravisning">
+            <button type="button" data-camera="front" aria-pressed="true">Front</button>
+            <button type="button" data-camera="hero" aria-pressed="false">3/4</button>
+            <button type="button" data-camera="side" aria-pressed="false">Side</button>
+          </div>
+          <div class="check-row"><label for="gridToggle">Vis konstruktionsgrid</label><input id="gridToggle" type="checkbox"></div>
+        </div>
+        <div class="inspector-section">
+          <div class="section-head"><span>02</span><h2>Bevægelse</h2></div>
+          <div class="slider-row"><label for="speedRange">Tempo</label><output id="speedOutput" for="speedRange">1.00×</output></div>
+          <input id="speedRange" type="range" min="0.35" max="2.20" step="0.05" value="1" aria-label="Tempo">
+          <div class="slider-notes"><span>Langsom</span><span>Hurtig</span></div>
+          <div class="slider-row duration-row"><label for="durationSeconds">Varighed (sekunder)</label><input id="durationSeconds" type="number" inputmode="decimal" step="any" value="3.4"></div>
+          <div class="slider-row"><label for="heightRange">Hoppets højde</label><output id="heightOutput" for="heightRange">100%</output></div>
+          <input id="heightRange" type="range" min="0.55" max="1.5" step="0.05" value="1" aria-label="Hoppets højde">
+          <div class="slider-notes"><span>Diskret</span><span>Ekspressiv</span></div>
+        </div>
+        <div class="inspector-section">
+          <div class="section-head"><span>03</span><h2>Materiale & rum</h2></div>
+          <div class="slider-row"><label for="weightRange">Stregtykkelse</label><output id="weightOutput" for="weightRange">1.00×</output></div>
+          <input id="weightRange" type="range" min="0.55" max="1.65" step="0.05" value="1" aria-label="Stregtykkelse">
+          <div class="slider-row"><label for="depthRange">Dybde</label><output id="depthOutput" for="depthRange">35%</output></div>
+          <input id="depthRange" type="range" min="0" max="1.0" step="0.05" value="0.35" aria-label="Dybde">
+          <div class="slider-row"><label for="lightRange">Lysintensitet</label><output id="lightOutput" for="lightRange">100%</output></div>
+          <input id="lightRange" type="range" min="0.35" max="1.75" step="0.05" value="1" aria-label="Lysintensitet">
+        </div>
+        <div class="inspector-section presets-section">
+          <div class="section-head"><span>04</span><h2>Art direction presets</h2></div>
+          <div class="preset-options" aria-label="Scenepresets">
+            <button type="button" data-preset="original" class="preset active"><b>Original</b><span>Den godkendte form</span></button>
+            <button type="button" data-preset="cinematic" class="preset"><b>Cinematic</b><span>Dybde og kontrast</span></button>
+            <button type="button" data-preset="sculptural" class="preset"><b>Sculptural</b><span>Kraftig kobbertråd</span></button>
+          </div>
+        </div>
+        <div class="inspector-section prompt-section">
+          <div class="section-head"><span>05</span><h2>Instruktion → ændring</h2></div>
+          <label class="note" for="directionInput">Skriv fx “Gør hoppet langsommere og stregen tyndere”. Denne prototype bruger en <b>lokal regelparser</b>, ikke en AI-model.</label>
+          <textarea id="directionInput" rows="3" placeholder="Gør hoppet langsommere og stregen tyndere…"></textarea>
+          <button type="button" id="applyTextBtn" class="apply-btn">Anvend lokal instruktion <span aria-hidden="true">↗</span></button>
+          <div id="parserMessage" class="parser-status" aria-live="polite"></div>
+        </div>
+        <div class="inspector-section export-section">
+          <div class="section-head"><span>06</span><h2>Overdrag til ChatGPT</h2></div>
+          <p class="note">Projektfilen gemmer dine parametre. Brief-knappen kopierer en præcis tilstandsbeskrivelse, så ChatGPT kan lave næste ændring uden at gætte.</p>
+          <div class="export-actions"><button id="copyPromptBtn" type="button">Kopiér scene-brief</button><button id="savePngBtn" type="button">Gem PNG</button><button id="savePresetBtn" type="button">Gem JSON</button><button id="loadPresetBtn" type="button">Indlæs JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+        </div>
+      </aside>
+    </main>
+    <footer><span>aniMOS STUDIO · PROTOTYPE · 2026</span><span>Ingen server, brugerdata eller API-nøgler. Tilstand gemmes kun ved eksport.</span></footer>
+  </div>
+  <script type="module" src="./studio.mjs"></script>
+</body>
+</html>

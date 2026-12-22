@@ -1,0 +1,10 @@
+{
+  "name": "statusmos",
+  "version": "0.1.5",
+  "description": "Evidence-led release assurance for websites, managed backends and AI systems. Assess security, reliability, recovery and handover using the bundled English engineering master guide. Read-only by default.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}

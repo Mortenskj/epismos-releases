@@ -1,0 +1,5 @@
+interface:
+  display_name: aniMOS
+  short_description: Use aniMOS to build, art-direct, animate, optimize or review
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

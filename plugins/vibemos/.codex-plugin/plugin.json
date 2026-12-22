@@ -1,0 +1,21 @@
+{
+  "interface": {
+    "displayName": "vibeMOS",
+    "shortDescription": "Governed visual coding",
+    "longDescription": "Use four coordinated vibeMOS skills for bounded coding execution, runtime diagnosis, and reference-driven visual auditing.",
+    "developerName": "vibeMOS",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "capabilities": [],
+    "defaultPrompt": null
+  },
+  "name": "vibemos",
+  "version": "0.1.4",
+  "description": "Bundle the vibeMOS Core, Governed Execution, Diagnostic Probe, and Visual Auditor skills for native ChatGPT and Codex skill routing.",
+  "author": {
+    "name": "vibeMOS"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

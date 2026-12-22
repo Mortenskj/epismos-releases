@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "conductMOS editable project version 1",
+  "description": "The included validator also checks unique IDs, canvas bounds, embedded image bytes, project size, and optional total duration. Schema validation is not a browser or visual check.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "id",
+    "title",
+    "width",
+    "height",
+    "theme",
+    "assets",
+    "slides"
+  ],
+  "properties": {
+    "format": {
+      "const": "conductMOS"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "width": {
+      "type": "number",
+      "minimum": 480,
+      "maximum": 3840
+    },
+    "height": {
+      "type": "number",
+      "minimum": 270,
+      "maximum": 2160
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "paper",
+        "ink",
+        "accent",
+        "font"
+      ],
+      "properties": {
+        "paper": {
+          "$ref": "#/$defs/colour"
+        },
+        "ink": {
+          "$ref": "#/$defs/colour"
+        },
+        "accent": {
+          "$ref": "#/$defs/colour"
+        },
+        "font": {
+          "$ref": "#/$defs/font"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "maxProperties": 200,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^data:image/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$"
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    },
+    "motion": {
+      "$ref": "#/$defs/motion"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "font": {
+      "enum": [
+        "system",
+        "serif",
+        "mono"
+      ]
+    },
+    "slide": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "duration",
+        "notes",
+        "cue",
+        "elements"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 7200
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "cue": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/colour"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "stepNotes": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^(?:[0-9]|1[0-9]|20)$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 20000
+          }
+        },
+        "elements": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "x",
+        "y",
+        "w",
+        "h",
+        "opacity",
+        "reveal"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "shape",
+            "image",
+            "html"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "w": {
+          "type": "number",
+          "minimum": 1
+        },
+        "h": {
+          "type": "number",
+          "minimum": 1
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reveal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "motion": {
+          "$ref": "#/$defs/textMotion"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "text",
+            "size",
+            "color",
+            "font",
+            "bold",
+            "align"
+          ],
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "size": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 600
+            },
+            "color": {
+              "$ref": "#/$defs/colour"
+            },
+            "font": {
+              "$ref": "#/$defs/font"
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "fill",
+            "radius"
+          ],
+          "properties": {
+            "type": {
+              "const": "shape"
+            },
+            "fill": {
+              "$ref": "#/$defs/colour"
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+            }
+          }
+        },
+        {
+          "required": [
+            "asset",
+            "alt",
+            "fit"
+          ],
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "asset": {
+              "$ref": "#/$defs/id"
+            },
+            "alt": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "fit": {
+              "enum": [
+                "contain",
+                "cover"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "code",
+            "title"
+          ],
+          "properties": {
+            "type": {
+              "const": "html"
+            },
+            "code": {
+              "type": "string",
+              "maxLength": 200000
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "shape",
+                  "image",
+                  "html"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "motion": {
+                "propertyNames": {
+                  "enum": [
+                    "arrival"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional settings. Project defaults apply to slides, which may override individual fields. A project and slide with no motion object use the original static presentation style.",
+      "properties": {
+        "backdrop": {
+          "type": "string",
+          "enum": [
+            "stream",
+            "aurora",
+            "grid",
+            "still"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "enum": [
+            "rise",
+            "trace",
+            "cascade",
+            "still"
+          ]
+        },
+        "intensity": {
+          "type": "string",
+          "enum": [
+            "quiet",
+            "balanced",
+            "expressive"
+          ]
+        },
+        "transition": {
+          "type": "string",
+          "enum": [
+            "cut",
+            "dissolve",
+            "match"
+          ]
+        },
+        "wordGapMs": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 400,
+          "description": "Time in milliseconds between the start of consecutive words in a text field. Omit to inherit or use the preset’s natural rhythm."
+        }
+      }
+    },
+    "textMotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "title",
+            "body",
+            "label",
+            "metric"
+          ]
+        },
+        "match": {
+          "$ref": "#/$defs/id",
+          "description": "Key shared by corresponding native text on two slides. Each key must be unique within its slide."
+        },
+        "arrival": {
+          "type": "string",
+          "enum": [
+            "emit",
+            "assemble",
+            "still"
+          ]
+        }
+      }
+    }
+  }
+}

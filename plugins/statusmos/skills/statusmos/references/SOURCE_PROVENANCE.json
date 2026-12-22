@@ -1,0 +1,721 @@
+{
+  "book_edition": "1.1.1",
+  "source_archive": "statusMOS_English_Neutral_Master_Guide_2026-10-26.zip",
+  "source_archive_sha256": "fe9364fa26e7c4084cd231ea71f2e9f86ed6a1e21d925f650a9821b5fb98eb4e",
+  "source_files": [
+    {
+      "path": "skills/statusmos/references/book/manual/MASTER_GUIDE.md",
+      "original_path": "manual/MASTER_GUIDE.md",
+      "sha256": "fdefa1bbc7040c4c2d19394fb708b7ce11bcdd7737f885e8a062c5b54db7ed52",
+      "bytes": 104566
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/INTRODUCTION.md",
+      "original_path": "manual/INTRODUCTION.md",
+      "sha256": "0c3e9f5228e4c310e5a94fe700ea69e198953f782bf1b5dd3bc0dca57fbb996d",
+      "bytes": 6242
+    },
+    {
+      "path": "skills/statusmos/references/book/appendices/LLM_OPERATING_GUIDE.md",
+      "original_path": "appendices/LLM_OPERATING_GUIDE.md",
+      "sha256": "ba73edd2baece0ce29534de1a37fbe09dc610bb547484363c29967b29cccacc6",
+      "bytes": 1765
+    },
+    {
+      "path": "skills/statusmos/references/book/appendices/INNOVATION_CANDIDATES.md",
+      "original_path": "appendices/INNOVATION_CANDIDATES.md",
+      "sha256": "d73995613cf0df90293e22f7617f7a07239765efc7288f2a4e2225dc8be287d7",
+      "bytes": 2494
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_ATLAS.md",
+      "original_path": "case_studies/CASE_ATLAS.md",
+      "sha256": "644a162ec8fe112bf0083636956e763a6e070436049d9c9cc7913df221bd29a5",
+      "bytes": 10267
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/THREE_WORKED_JOURNEYS.md",
+      "original_path": "case_studies/THREE_WORKED_JOURNEYS.md",
+      "sha256": "a95f8f39c87eee209ea96cc1422e707268d5bfa97bd8d74d3b78b7b7638feb3b",
+      "bytes": 5050
+    },
+    {
+      "path": "skills/statusmos/references/book/evidence/HISTORICAL_AB_TESTS.md",
+      "original_path": "evidence/HISTORICAL_AB_TESTS.md",
+      "sha256": "05753107ee59bcdbeb61c989556b76dfa4ebd5a17c45cf509027a8e434f8c7fa",
+      "bytes": 1572
+    },
+    {
+      "path": "skills/statusmos/references/book/evidence/KNOWN_LIMITS.md",
+      "original_path": "evidence/KNOWN_LIMITS.md",
+      "sha256": "adb5f8cec01be692da6fcf84d0f25a3d9a284bdded0d6c4be94c20215210b85b",
+      "bytes": 1554
+    },
+    {
+      "path": "skills/statusmos/references/book/sources/READ_ME.md",
+      "original_path": "sources/READ_ME.md",
+      "sha256": "1f000d73ad3a607b1d89fe99187ae6ba4a5a6cd39a4bf1affbcd6215e5383733",
+      "bytes": 3697
+    },
+    {
+      "path": "skills/statusmos/references/book/sources/SOURCE_REGISTER.json",
+      "original_path": "sources/SOURCE_REGISTER.json",
+      "sha256": "6b4670a0e7c78a2645d1236277f970daabb68ed0b620fb33108ad8bbc6306c48",
+      "bytes": 47874
+    },
+    {
+      "path": "skills/statusmos/references/book/sources/CURRENT_2026_UPDATES.json",
+      "original_path": "sources/CURRENT_2026_UPDATES.json",
+      "sha256": "85a0360c1a4a98d0e4d0226a4cce74a9903b04954ae2afd727e1347043e0b23e",
+      "bytes": 3654
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/INDEX.md",
+      "original_path": "runbooks/INDEX.md",
+      "sha256": "8592a4696aea3c69a5f1e241401112a864d472c5ce2a518d53ec76a6e6d05404",
+      "bytes": 857
+    },
+    {
+      "path": "skills/statusmos/references/book/templates/RELEASE_GATE.md",
+      "original_path": "templates/RELEASE_GATE.md",
+      "sha256": "7100ed982dbc591c47833bf8cca962fbe0f8cbb3157d00e2b84774b499a2af69",
+      "bytes": 867
+    },
+    {
+      "path": "skills/statusmos/references/book/templates/architecture_decision.schema.json",
+      "original_path": "templates/architecture_decision.schema.json",
+      "sha256": "19b0859ebb62aca9bd9a8d6246a0816a0dcfdb17d1743027cebe80cd9d88bb12",
+      "bytes": 1077
+    },
+    {
+      "path": "skills/statusmos/references/book/templates/evidence_receipt.schema.json",
+      "original_path": "templates/evidence_receipt.schema.json",
+      "sha256": "f63d5198aedaba58d164b68e8aa1a0b61abdb0ba9239d4410bd393791b29f055",
+      "bytes": 985
+    },
+    {
+      "path": "skills/statusmos/references/book/templates/handover_acceptance.schema.json",
+      "original_path": "templates/handover_acceptance.schema.json",
+      "sha256": "4767b1c08d966d9ea56c0ea63a222537c4aacc176c8bd5adcc8cb2cff9fca29d",
+      "bytes": 911
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A01.md",
+      "original_path": "manual/chapters/A01.md",
+      "sha256": "32723240e6211c3e31aa0c71069e1c671dbfa004d209c9fa6d5e1e3b60a1e811",
+      "bytes": 2635
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A02.md",
+      "original_path": "manual/chapters/A02.md",
+      "sha256": "b0fe505f1674540adbb3692a82dac89fd6931bd1d7035371fc8a57c75b2a6294",
+      "bytes": 2694
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A03.md",
+      "original_path": "manual/chapters/A03.md",
+      "sha256": "f6f045044c973563e0df71965f258c06fb19280e7ee8cdf35916c31b889605c8",
+      "bytes": 2321
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A04.md",
+      "original_path": "manual/chapters/A04.md",
+      "sha256": "20f86d615737ec0af994f2fdd13c9483f19b41dadde745c20ead54c9f44f7dae",
+      "bytes": 2478
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A05.md",
+      "original_path": "manual/chapters/A05.md",
+      "sha256": "fd66a53ad5c239675a90f3c2f22e3777b1e6556ee2151325fd5ee2e85883a17a",
+      "bytes": 2351
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A06.md",
+      "original_path": "manual/chapters/A06.md",
+      "sha256": "72ca7b58476d34e38a682395258b5291d7b7fd7e30fbfe6f18f718e49a046dac",
+      "bytes": 2603
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A07.md",
+      "original_path": "manual/chapters/A07.md",
+      "sha256": "1d1ad0dc867f5d2fdad29342903ad998d90ecd3b8ac2da9cbc76f611d45d5145",
+      "bytes": 2377
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A08.md",
+      "original_path": "manual/chapters/A08.md",
+      "sha256": "0061734372aacf83d26ca5b604cecb13f46d2fdc168cd3577602f1699890af92",
+      "bytes": 2511
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A09.md",
+      "original_path": "manual/chapters/A09.md",
+      "sha256": "634dd120f0303b6d2a870580d79f0ed16d0dc2d567cdd22ed29db916db928919",
+      "bytes": 2695
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/A10.md",
+      "original_path": "manual/chapters/A10.md",
+      "sha256": "2e7275300e5d85672abe8a0682bc4fe58f5205592158e434a8f1e3858d650142",
+      "bytes": 2463
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B01.md",
+      "original_path": "manual/chapters/B01.md",
+      "sha256": "78d42257769812dff3d896d85cbb79d15a0333e751b3a999ce6dd4df2cf21feb",
+      "bytes": 2505
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B02.md",
+      "original_path": "manual/chapters/B02.md",
+      "sha256": "05ec95abc54631bc9d9789792378977b071cfe81df98867f4aee0b741560cb88",
+      "bytes": 2355
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B03.md",
+      "original_path": "manual/chapters/B03.md",
+      "sha256": "8ea5d99d5b569ceb1cc5f3650302f17a3da176c71776fd99fb312568364ff72c",
+      "bytes": 2954
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B04.md",
+      "original_path": "manual/chapters/B04.md",
+      "sha256": "96f5451f5739ad11fc025ca3ab3b37b6f721423a8ee766ffd25097e9f853b5ad",
+      "bytes": 2266
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B05.md",
+      "original_path": "manual/chapters/B05.md",
+      "sha256": "19ef0690cca27b7eef41e1099c54e86034677af20cf3973b3060a035595f7e10",
+      "bytes": 2476
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B06.md",
+      "original_path": "manual/chapters/B06.md",
+      "sha256": "7ad680487d6c2568bec3868bc8b4b738f177adae02beb652b37b40ceb8bda5d7",
+      "bytes": 2455
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B07.md",
+      "original_path": "manual/chapters/B07.md",
+      "sha256": "34dc04f02af2152464a962b9aad209f6d57a4bc3bbabb27066590bb5bec75c78",
+      "bytes": 2489
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B08.md",
+      "original_path": "manual/chapters/B08.md",
+      "sha256": "c729b7872021d6be4f9e472b1faf0cf5f98f69093f2fd8421b75eb987db46cd8",
+      "bytes": 2417
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B09.md",
+      "original_path": "manual/chapters/B09.md",
+      "sha256": "433a4403e26240a90cc11a86f6a05210da9f41ae51a4d9123249f41dbdd8d2da",
+      "bytes": 3881
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/B10.md",
+      "original_path": "manual/chapters/B10.md",
+      "sha256": "c0e6badf558e2ae9140356c2281726bce0029e311fe66b288bd17f424ef35b7c",
+      "bytes": 2361
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C01.md",
+      "original_path": "manual/chapters/C01.md",
+      "sha256": "10a47704dff1c571ee0f45670771eea536f5c060914266ec182e4ac3eaae5fec",
+      "bytes": 2231
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C02.md",
+      "original_path": "manual/chapters/C02.md",
+      "sha256": "393df37dc222bc8bd1d6a9728fba203ef4b01b9efdc953d5b4d709f505b0de9b",
+      "bytes": 2489
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C03.md",
+      "original_path": "manual/chapters/C03.md",
+      "sha256": "556d0318ab880387f2a08490168b3e920601dd967215af25d1f026dfdb5d52b3",
+      "bytes": 2192
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C04.md",
+      "original_path": "manual/chapters/C04.md",
+      "sha256": "11301e90982ce7dedd9d68f5d37798ccb2f5ab134b56191d552ddf948c65a4db",
+      "bytes": 2288
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C05.md",
+      "original_path": "manual/chapters/C05.md",
+      "sha256": "36accef4ca2a0c6b46c25b581f1e7ec0541ab607d6e33ef4a60122f085cc2bad",
+      "bytes": 2247
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C06.md",
+      "original_path": "manual/chapters/C06.md",
+      "sha256": "f8d00d39d88e50066102d727cdaa429f96a4c6360200091da16ebea8082cfa27",
+      "bytes": 2559
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C07.md",
+      "original_path": "manual/chapters/C07.md",
+      "sha256": "9efe5147e91e4fdf4cb65655ef054983a18e577cbc33a54f76ff4c16489f1db7",
+      "bytes": 2254
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C08.md",
+      "original_path": "manual/chapters/C08.md",
+      "sha256": "fff0c563b5fd5b619c17d41c35615abc84f57935fcbee52c3fa7259ce020f2ce",
+      "bytes": 2153
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C09.md",
+      "original_path": "manual/chapters/C09.md",
+      "sha256": "12a842b56a24cb2d1f5f1ef99fa3fe018ed8e654454b7a1b30e73cddf9b472e9",
+      "bytes": 2620
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/C10.md",
+      "original_path": "manual/chapters/C10.md",
+      "sha256": "125a9b45dfbc2312b40647750716f3a372012f41f409c264c7a81f0eb752176c",
+      "bytes": 2095
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D01.md",
+      "original_path": "manual/chapters/D01.md",
+      "sha256": "3af72dfda1d16c9fa4956bc8834d054e240966c5bef355b9730fefcd3744d0ec",
+      "bytes": 2281
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D02.md",
+      "original_path": "manual/chapters/D02.md",
+      "sha256": "21b081196403f4dae141f878f7993fecc3906c283655fd61eeb8290c276be417",
+      "bytes": 2158
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D03.md",
+      "original_path": "manual/chapters/D03.md",
+      "sha256": "8c88fa038506c8417af90da1975b89855fe91a1db09a29c4cc0760bd629d796e",
+      "bytes": 2323
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D04.md",
+      "original_path": "manual/chapters/D04.md",
+      "sha256": "0c3635bb9addaae23dd920c906fc80e8f8d3194c8beb79c5b5033c6f279486eb",
+      "bytes": 2224
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D05.md",
+      "original_path": "manual/chapters/D05.md",
+      "sha256": "9ef0b5d9714138c43ff19f20add86c846d86dfff3a2a41633f411c61bdb3fb72",
+      "bytes": 2520
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D06.md",
+      "original_path": "manual/chapters/D06.md",
+      "sha256": "ae8ec048718e793f4d4de26032d02544a1abaf4f7695bc71cad954eafa206b2c",
+      "bytes": 2643
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D07.md",
+      "original_path": "manual/chapters/D07.md",
+      "sha256": "1a5f54fe632ecbeeb5c39aeddc966eb0edf900b51a9a5800a632a32dc4d84436",
+      "bytes": 2244
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D08.md",
+      "original_path": "manual/chapters/D08.md",
+      "sha256": "22c930b5124115bf68295b8f709e9e4289957127f69289702195d5fb3eb50afd",
+      "bytes": 2412
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D09.md",
+      "original_path": "manual/chapters/D09.md",
+      "sha256": "a480ab62347ba7f2711d04538c1500e1c5b48875986bf56115ab8e5e71e8af23",
+      "bytes": 2243
+    },
+    {
+      "path": "skills/statusmos/references/book/manual/chapters/D10.md",
+      "original_path": "manual/chapters/D10.md",
+      "sha256": "e23f4a0d1bc12af53d7e37ad23fd6f7f025fd34641d83b453c11187e8b13269e",
+      "bytes": 2581
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A01.md",
+      "original_path": "research_logs/A01.md",
+      "sha256": "c7c73c3a0915a8517ddef28295d109a3a4aacf2d98ca8eadab8ddef85a613d18",
+      "bytes": 2644
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A02.md",
+      "original_path": "research_logs/A02.md",
+      "sha256": "7fee7fb2e77f4da24e5af15321874d1ea049b58c9b5d490c4732e4ec29e95bf1",
+      "bytes": 2875
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A03.md",
+      "original_path": "research_logs/A03.md",
+      "sha256": "5989bc21003ab39ed9ba1091255553aecca0a6c703494765bdf01a9819099e0a",
+      "bytes": 2458
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A04.md",
+      "original_path": "research_logs/A04.md",
+      "sha256": "883add2e15fda4fb6094fd88035496435565e60c2f6ec3dfdd161624d271b837",
+      "bytes": 2489
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A05.md",
+      "original_path": "research_logs/A05.md",
+      "sha256": "66b08041e552e16c2f63738137f13e839e79ba9a16b176f1caeb548a151fc256",
+      "bytes": 2445
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A06.md",
+      "original_path": "research_logs/A06.md",
+      "sha256": "da11f4f138282fd6877412fc30d9a7db97508c1ead98a1da9002fd495932d8ce",
+      "bytes": 2703
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A07.md",
+      "original_path": "research_logs/A07.md",
+      "sha256": "8bb1708507b9108e68bc83181968507d1910897232a970d339006f1a82a8ef67",
+      "bytes": 2485
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A08.md",
+      "original_path": "research_logs/A08.md",
+      "sha256": "ef25cd28f57ff0d93ce2254d7184583d46e8b11aff87ef9e07844262a0fe859e",
+      "bytes": 2606
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A09.md",
+      "original_path": "research_logs/A09.md",
+      "sha256": "2442e53546fed6a15d9c2813018a37b0d5b2fc2d301e98b47391f71577bcd7d9",
+      "bytes": 2750
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/A10.md",
+      "original_path": "research_logs/A10.md",
+      "sha256": "854bf8fdf963ffab921a5461051af6f19d7b1f525383116aac1213627e641ca6",
+      "bytes": 2601
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B01.md",
+      "original_path": "research_logs/B01.md",
+      "sha256": "5c36a93c15f8f4171467e1cb14da3a811a02993cf5caeb0939d33c468e1b2606",
+      "bytes": 2604
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B02.md",
+      "original_path": "research_logs/B02.md",
+      "sha256": "ae05faeab9efcc8a1d324e1fb3e7f5e60e1aa512996f6ce5a51ae825ea6453d2",
+      "bytes": 2675
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B03.md",
+      "original_path": "research_logs/B03.md",
+      "sha256": "7385d016808bbe72244a38c319536ce7d7da8473a72911a1b6a5a8db73ee3bd4",
+      "bytes": 3028
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B04.md",
+      "original_path": "research_logs/B04.md",
+      "sha256": "ede1a71babef1a4d0255f8ff224b002523cd85375cb1b7a2727dd3c4a73770be",
+      "bytes": 2485
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B05.md",
+      "original_path": "research_logs/B05.md",
+      "sha256": "48fa5ca43ee1d0a3850755cb6b657575bd100fe753f7d907a8d3c4409248e1c5",
+      "bytes": 2753
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B06.md",
+      "original_path": "research_logs/B06.md",
+      "sha256": "e82cbc93fd2b47f45fb520d7760c8584b6e5b316fd82db70f4c33b9b7dee65af",
+      "bytes": 2704
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B07.md",
+      "original_path": "research_logs/B07.md",
+      "sha256": "a670e756b5c3f32f036247ad0e9308a6b708f37561c55bbbd03713a7e21e3d88",
+      "bytes": 2625
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B08.md",
+      "original_path": "research_logs/B08.md",
+      "sha256": "632fdb1e675c3f0fc77b8d1c6d070ee1679bdcdc597cc368fad9ce8e1206e1d4",
+      "bytes": 2588
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B09.md",
+      "original_path": "research_logs/B09.md",
+      "sha256": "67c5db9205af491e926485f72751d266fa89082ac7375a7eb37b231594302859",
+      "bytes": 3495
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/B10.md",
+      "original_path": "research_logs/B10.md",
+      "sha256": "a7a4063b14e8b7fa47190a0be0e2f6ee91d4272fb27fb68ff3097660368e0eee",
+      "bytes": 2553
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C01.md",
+      "original_path": "research_logs/C01.md",
+      "sha256": "6046c1ae2503034edefa7cdb57c44d8a8ed90fa1bd57dbd5f52257a62642ce4c",
+      "bytes": 2389
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C02.md",
+      "original_path": "research_logs/C02.md",
+      "sha256": "e4248c6eac3fe4e733ab47e2f1a42879caabee17e90365cd79cc938c1e6c644a",
+      "bytes": 2545
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C03.md",
+      "original_path": "research_logs/C03.md",
+      "sha256": "87c1cab3b86ec3afd009ff1df2a80dc89fbbbd77580e8b2b4933e7d5c083db28",
+      "bytes": 2455
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C04.md",
+      "original_path": "research_logs/C04.md",
+      "sha256": "c67cbe05080bfb99b9b0a7331890852b3866f46fe252c780dc6579edd275ade8",
+      "bytes": 2400
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C05.md",
+      "original_path": "research_logs/C05.md",
+      "sha256": "fe52023d6cf3b09f7ec213e26595b1ddcdf680395a7477aa1c2bd554e854fb9b",
+      "bytes": 2461
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C06.md",
+      "original_path": "research_logs/C06.md",
+      "sha256": "b31a7481e87046d9aae68b7ba6a1c1dc76a2ae870575b02a793b2d3d278c1042",
+      "bytes": 2626
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C07.md",
+      "original_path": "research_logs/C07.md",
+      "sha256": "9dbdb6ac3a152798b426aac42631e26a7b0be3603d1d4140c9679b572164ce2b",
+      "bytes": 2446
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C08.md",
+      "original_path": "research_logs/C08.md",
+      "sha256": "e3ec811ce044108df28c1c554348d670552ec4e817ab8391764fe24d0d4719ec",
+      "bytes": 2464
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C09.md",
+      "original_path": "research_logs/C09.md",
+      "sha256": "a880cb952209c2f83abfdf5e8e285402111c567aec897877e54cc72d45371b34",
+      "bytes": 2757
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/C10.md",
+      "original_path": "research_logs/C10.md",
+      "sha256": "74bf381e7fc71f3b1f168ca22579c66b6d99ebee299d7f35f72b448f3eb476ab",
+      "bytes": 2377
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D01.md",
+      "original_path": "research_logs/D01.md",
+      "sha256": "0523893aef4a3fb92b0ba25a59948578bd3b443949fcd542b9ab3ffdf9ab76d6",
+      "bytes": 2505
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D02.md",
+      "original_path": "research_logs/D02.md",
+      "sha256": "4227dd7f20babff43f0fd512ecd0e7259f285807694eebb7e3ae44c3da26d8a7",
+      "bytes": 2401
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D03.md",
+      "original_path": "research_logs/D03.md",
+      "sha256": "5770c2d5fb3da4c135b978e5afb327ca104400e9cf678fea97ebd4a182d9a95f",
+      "bytes": 2534
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D04.md",
+      "original_path": "research_logs/D04.md",
+      "sha256": "5320b05ac4abc6989926429e4ff2033f5cd9e3dabcc1054a5b81cd94ff6dbe4f",
+      "bytes": 2412
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D05.md",
+      "original_path": "research_logs/D05.md",
+      "sha256": "ac19a531effc1d75f352dc956438d78497d9878054afe5ccc8fc5fef9d4133a2",
+      "bytes": 2826
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D06.md",
+      "original_path": "research_logs/D06.md",
+      "sha256": "a13c05932cf50ba99a0ac0bb09346ff97234a5886e0d7d5980eefd6e00cf5081",
+      "bytes": 2823
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D07.md",
+      "original_path": "research_logs/D07.md",
+      "sha256": "ebaf3c9c4cc8a248b2d4eb2f8a3ba7ac11370d31af13164da27617026ab0874f",
+      "bytes": 2437
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D08.md",
+      "original_path": "research_logs/D08.md",
+      "sha256": "6b12e40eaec6e9b303984f81ae0542f73b44ff313c4da72d67476f84e4fc6cf9",
+      "bytes": 2773
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D09.md",
+      "original_path": "research_logs/D09.md",
+      "sha256": "58684747abd448cfe191c116378f078926c8f0fa3080ced9c9232ff6894a846d",
+      "bytes": 2508
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/D10.md",
+      "original_path": "research_logs/D10.md",
+      "sha256": "e14ba5227838b121384b024053f82ae8c318f9310c18ff4413e259bdb67fcc7d",
+      "bytes": 2787
+    },
+    {
+      "path": "skills/statusmos/references/book/research_logs/INDEX.md",
+      "original_path": "research_logs/INDEX.md",
+      "sha256": "6f57407317c6827d20b80ea7860e9d34332fd1e22971bc60ccc2a5f31a6c839a",
+      "bytes": 785
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB01.md",
+      "original_path": "runbooks/RB01.md",
+      "sha256": "23e91480175183081f190ceb73f5c72da625f9272bd0ba7b54d911276c9ed904",
+      "bytes": 1588
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB02.md",
+      "original_path": "runbooks/RB02.md",
+      "sha256": "596f150bc2cd1cd2e8d8e2fdb11dc3acecc0eaa25df2bc17a55b3e1eed3db279",
+      "bytes": 1571
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB03.md",
+      "original_path": "runbooks/RB03.md",
+      "sha256": "c8c23e5d16d62fd3116e0010ff0a5e97fbbd9fe4e31b60fcf81af23ffdb260d3",
+      "bytes": 1631
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB04.md",
+      "original_path": "runbooks/RB04.md",
+      "sha256": "50325be957dcd93d534a3cfad1388422340369a26d7f9382bcbc9a4c64f674f9",
+      "bytes": 1625
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB05.md",
+      "original_path": "runbooks/RB05.md",
+      "sha256": "f3fdc0ab7e3ea8b7f82c861289c0c4114218b3fdaa7a65d8287df97e488aa1a7",
+      "bytes": 1574
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB06.md",
+      "original_path": "runbooks/RB06.md",
+      "sha256": "1e803853037a5f631d95d66b306e02ce961caa9c11929e8e80a480bb22e8e2da",
+      "bytes": 1608
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB07.md",
+      "original_path": "runbooks/RB07.md",
+      "sha256": "bede76f1adb54013e80c6f668d9fc72505d539f9d80e31c10ba1b5ce13aaecce",
+      "bytes": 1582
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB08.md",
+      "original_path": "runbooks/RB08.md",
+      "sha256": "4e92d22b3518d3ae439d29d640e7d8e57fc5eac81703e9e13d67237361b2a249",
+      "bytes": 1539
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB09.md",
+      "original_path": "runbooks/RB09.md",
+      "sha256": "dcd2514314e4d5b7a6fb62d4d8882929b8cf9d89c5a3757ffde0be024b1113bc",
+      "bytes": 1669
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB10.md",
+      "original_path": "runbooks/RB10.md",
+      "sha256": "4b6f8efed783ef4d78144287c6295d289325b3280fa50dd0c5633c2bf1afac6c",
+      "bytes": 1602
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB11.md",
+      "original_path": "runbooks/RB11.md",
+      "sha256": "fb6b19098ec85ad0f0eb8b47b64364f85eac4da769a59fa9b20ee14f3b9cae0c",
+      "bytes": 1599
+    },
+    {
+      "path": "skills/statusmos/references/book/runbooks/RB12.md",
+      "original_path": "runbooks/RB12.md",
+      "sha256": "917a5bcac7e5256c98f8053edb7d9ff16351d1df217db3a45017ad217ef4e6fc",
+      "bytes": 1634
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_01.md",
+      "original_path": "case_studies/CASE_01.md",
+      "sha256": "442932d703951172af8bb7d429939cac525d2263d461282d553acf994b40a83d",
+      "bytes": 1028
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_02.md",
+      "original_path": "case_studies/CASE_02.md",
+      "sha256": "725e6c77bed872dc5cbcfb87c6e4d1a02939c9490c333231523669cf7595dac1",
+      "bytes": 945
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_03.md",
+      "original_path": "case_studies/CASE_03.md",
+      "sha256": "1dc68bd7e3f2d045a6eec485befbd5e811eeb15b95bebaf0a27be8b0d8176cb5",
+      "bytes": 968
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_04.md",
+      "original_path": "case_studies/CASE_04.md",
+      "sha256": "d5694f083c88624ef5f7dcc76e64c1b330388548a9cb846a8448f8dc3ea3aae2",
+      "bytes": 925
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_05.md",
+      "original_path": "case_studies/CASE_05.md",
+      "sha256": "13490800e2e53486ccc50a451f146012f52689e075011d3e3095bf94028d5c99",
+      "bytes": 929
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_06.md",
+      "original_path": "case_studies/CASE_06.md",
+      "sha256": "91a0b222175106ccb167bb22e1195f9cb4c6805e95234cb0870a6234a6cfdded",
+      "bytes": 993
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_07.md",
+      "original_path": "case_studies/CASE_07.md",
+      "sha256": "c29d7c74935f0b14d4d62f61bc07a273149292b4f2c8c75a6de2745383761edc",
+      "bytes": 969
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_08.md",
+      "original_path": "case_studies/CASE_08.md",
+      "sha256": "a0f5d79ff536d414318765ee8c5223fedb4e60b05af4d01405cfa45b56e89d97",
+      "bytes": 900
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_09.md",
+      "original_path": "case_studies/CASE_09.md",
+      "sha256": "5e66c5cbb2f93f317db02c54c3c7bca1f6479066a809ae361513f89b8e659460",
+      "bytes": 923
+    },
+    {
+      "path": "skills/statusmos/references/book/case_studies/CASE_10.md",
+      "original_path": "case_studies/CASE_10.md",
+      "sha256": "dc04a0dca9292c4cac38fb9c66d37ee0c1e4c53d4dac6b980be089a4bf958322",
+      "bytes": 1048
+    }
+  ]
+}

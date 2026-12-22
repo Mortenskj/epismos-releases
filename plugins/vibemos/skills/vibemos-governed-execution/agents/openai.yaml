@@ -1,0 +1,11 @@
+interface:
+  display_name: vibeMOS Governed Execution
+  short_description: Execute bounded changes under project authority
+  default_prompt: Use vibeMOS Governed Execution to execute one authorized bounded change under this project's canonical operating policy.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

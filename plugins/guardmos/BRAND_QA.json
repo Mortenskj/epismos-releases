@@ -1,0 +1,63 @@
+{
+  "assets": {
+    "guardmos-icon-128.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 14880,
+      "sha256": "de4a3801829d41763f260251e6b2a59d2dc5db70309dba14693b52d9a2941081"
+    },
+    "guardmos-icon-24.png": {
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 465,
+      "sha256": "5fe170357b3212103a29f12a84de5e7ec728c6c819081654f33af59c42112d3e"
+    },
+    "guardmos-icon-256.png": {
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 60223,
+      "sha256": "c6357c5563f14ab8463e816dac3e90e719d896c8cb6c85be4d4d8246b0f5b722"
+    },
+    "guardmos-icon-48.png": {
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1998,
+      "sha256": "e6cf8ffe8b5ce2027bc792bbed38a891b7ee142f4d9d89cd5a630b7b83a13d19"
+    },
+    "guardmos-icon-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 242140,
+      "sha256": "605fd7802ab8987ec2058333f078eed3e2c6669676b49ed54472b03632bc4db9"
+    },
+    "guardmos-logo-1024.png": {
+      "size": [
+        1024,
+        307
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 270051,
+      "sha256": "b51a902b129a5dc9ccb8cdc4a203472407bf0b44de9fe7b1d8b7096ac71cd7eb"
+    }
+  },
+  "palette": {
+    "copper": "#E89459",
+    "cream": "#F0E8DC"
+  },
+  "status": "PASS"
+}

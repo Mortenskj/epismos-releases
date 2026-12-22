@@ -1,0 +1,47 @@
+{
+  "purpose": "Synthetic behaviour examples; not a renderer schema, live project or executed test.",
+  "examples": [
+    {
+      "id": "direction",
+      "context": "The user asks for a funny Danish picture book about a squirrel; age and direction are open.",
+      "response_shape": "Offer 2–3 distinct brief pitches with Danish sample lines; one recommendation. Avoid a blanket form.",
+      "action": "The middle one, but less noisy",
+      "result": "Select that direction with a quieter revision request; do not record acceptance of an unchanged manuscript."
+    },
+    {
+      "id": "known_brief",
+      "context": "Language, audience, story and output are already specified. User says choose the rest.",
+      "response_shape": "State a material assumption if necessary and produce the next artifact.",
+      "result": "Do not require choices or pitch cards as a ritual."
+    },
+    {
+      "id": "reference",
+      "context": "Two actual supplied images have separate identity and style roles.",
+      "response_shape": "Show both with explicit roles, accepted revisions and permitted variation.",
+      "result": "Do not replace identity with the more recent style candidate."
+    },
+    {
+      "id": "stale",
+      "context": "A displayed proof refers to unit u3 revision 4. Current unit is revision 5.",
+      "action": "Accept proof revision 4",
+      "result": "Keep revision-4 decision in history; do not accept revision 5. Show the relevant current change."
+    },
+    {
+      "id": "duplicate",
+      "context": "The same submitted edit event for a specific revision was already applied.",
+      "action": "Repeated delivery of the identical submission",
+      "result": "Reuse the committed result; do not regenerate a second time."
+    },
+    {
+      "id": "cancel",
+      "context": "User cancels a pending local correction.",
+      "result": "Discard only the pending action; preserve committed book data."
+    },
+    {
+      "id": "fallback",
+      "context": "Host exposes no native Intelligent UI.",
+      "response_shape": "Use ordinary conversation, labelled choices only if needed, and actual file previews.",
+      "result": "Continue production; do not invent clickable controls or require another plugin."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_repository": "Mortenskj/episMOS",
+  "source_commit": "4599dd2207f3b72bae16075a635063f1aa7890ff",
+  "policy": "Canonical upstream files are retained verbatim. This lock identifies bytes, not method efficacy. Generated copies are verified against upstream; edit wrappers, not frozen originals.",
+  "files": [
+    {
+      "target": "skills/promptmos/references/promptmos_current_v1.txt",
+      "source": "epismos-skills/skills/epismos/references/promptmos_current_v1.txt",
+      "sha256": "d1df32b47a02d04a98ae68d353269d6f2058092d82a9e17c7c0acb84b1dbb22d",
+      "source_git_blob": "f72ecc2570b0ab41d92ab34736a29dd5871cd479"
+    },
+    {
+      "target": "skills/promptmos/references/integration-source.md",
+      "source": "epismos-skills/skills/epismos/references/integration.md",
+      "sha256": "7b8796f3c3ddf11d3c20a3be4444891aadf346f01fcc5d8c110fb051dbfb51ea",
+      "source_git_blob": "cb33d7c6c25c0a0699dec8a2decda0d7ff5387cf"
+    }
+  ]
+}

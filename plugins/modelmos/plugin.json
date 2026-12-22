@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "description": "Economical model and reasoning advice with capability-gated native delegation.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Model- og effort-rådgivning",
+          "Opgaveafgrænset native delegation"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "defaultPrompt": [
+          "Vurder model og effort til min næste opgave. Rådgiv kun.",
+          "Lav en kort modelprofil for projektet.",
+          "Find hvorfor model eller effort er ukendt. Diagnose uden ændringer."
+        ],
+        "developerName": "Morten Oxholm Skjærbæk",
+        "displayName": "modelMOS",
+        "logo": "./assets/mos-copper-icon-512.png",
+        "longDescription": "Vælg en passende model og effort uden unødvendig inference. Kort rådgivning i chat og afgrænset delegation, når miljøet faktisk tilbyder native agentkontrol. Dokumenteret besparelse og native runtimeaccept er endnu ikke testet.",
+        "shortDescription": "Modelvalg og forbrugsdisciplin"
+      }
+    }
+  },
+  "keywords": [
+    "model-selection",
+    "reasoning",
+    "budget",
+    "native-agents"
+  ],
+  "name": "modelmos",
+  "version": "0.1.12"
+}

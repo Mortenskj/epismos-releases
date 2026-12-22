@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "source_repository": "Mortenskj/episMOS",
+  "source_commit": "6bcbbec1a00ac88e2e9a5fd52dbc5b0c5ecfa6e6",
+  "policy": "Canonical upstream files are retained verbatim. This lock identifies bytes, not method efficacy. Generated copies are verified against upstream; edit wrappers, not frozen originals.",
+  "files": [
+    {
+      "target": "skills/ubmamos/references/ubmamos_quick_reference.md",
+      "source": "epismos-skills/skills/epismos/references/ubmamos_quick_reference.md",
+      "sha256": "65c27832465b7040303dc63c5d8b909e6433c3616faac4f820e023be31318771",
+      "source_git_blob": "b085d0b7dff0ad918faa917cd20ca9a386d77b71"
+    },
+    {
+      "target": "skills/ubmamos/references/ubma_short_en.md",
+      "source": "epismos-skills/skills/epismos/references/ubma_short_en.md",
+      "sha256": "222f041baba3fa19eb618cc9cec43a7a4e519d44b7bddebb212e91befbb47c90",
+      "source_git_blob": "cba6b37279fde93019d3afe0bcbb2ec7d281cd90"
+    },
+    {
+      "target": "skills/ubmamos/references/ubmaMOS.full.txt",
+      "source": "epismos-skills/skills/epismos/references/ubmaMOS.full.txt",
+      "sha256": "70d72b9db1a525a425ecd63710f12d113268ceadfcda71b5fccafc1a18a56cc7",
+      "source_git_blob": "e0117d92462822c0acaeae456873a159cc6001f9"
+    },
+    {
+      "target": "skills/ubmamos/references/ubmaMOS.pdf",
+      "source": "epismos-skills/skills/epismos/references/ubmaMOS.pdf",
+      "sha256": "5eaea420f83f4a0c38c2623a5087d8782fb6effc4a41426f533f4821602616b7",
+      "source_git_blob": "efeb5f241b218e9b4c7838dfad71e9b402401215"
+    },
+    {
+      "target": "skills/ubmamos/references/ubmaMOS.provenance.json",
+      "source": "epismos-skills/skills/epismos/references/ubmaMOS.provenance.json",
+      "sha256": "bf08f0ee2905f15f19f848bf1d0b92b90546525ade4563dde6cda26cd3f6b207",
+      "source_git_blob": "6b224a9c3792f02e3c570b5342890900e0cfa35c"
+    }
+  ]
+}

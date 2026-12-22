@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer handover acceptance",
+  "type": "object",
+  "required": [
+    "service",
+    "business_owner",
+    "technical_owner",
+    "source",
+    "build_verified",
+    "restore_verified",
+    "access_reconciled",
+    "open_risks"
+  ],
+  "properties": {
+    "service": {
+      "type": "string"
+    },
+    "business_owner": {
+      "type": "string"
+    },
+    "technical_owner": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "build_verified": {
+      "type": "boolean"
+    },
+    "restore_verified": {
+      "type": "boolean"
+    },
+    "access_reconciled": {
+      "type": "boolean"
+    },
+    "open_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unmet_obligations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

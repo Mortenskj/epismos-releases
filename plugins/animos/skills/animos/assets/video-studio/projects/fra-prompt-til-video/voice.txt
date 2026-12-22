@@ -1,0 +1,7 @@
+Sådan laver Claude en animation, fra prompt til færdig video.
+Først giver du et emne.
+Claude foreslår et tema, der passer til emnet.
+Du får et storyboard med stillbilleder, som du kan rette i.
+Så kommer en kladde i MP4, hvor du ser bevægelsen.
+Til sidst den færdige video i fuld HD.
+Hver eneste frame er tegnet af kode.

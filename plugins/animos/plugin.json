@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "animos",
+  "version": "0.2.6",
+  "description": "Build and refine Three.js scenes, edit animation timing offline, and render storyboard frames and MP4 video with sound.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "aniMOS",
+        "shortDescription": "Three.js-scener og animation",
+        "longDescription": "Build Three.js scenes with visual and performance checks. Edit and exchange a Studio scene offline using JSON and PNG, or render a time-driven scene to a storyboard and MP4 with sound.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "defaultPrompt": [
+          "Byg en interaktiv Three.js-scene med aniMOS og dokumentér resultatet.",
+          "Forbedr lys, materialer og animation i mit Three.js-projekt uden at ændre den godkendte komposition.",
+          "Gennemgå min Three.js-scene for ydelse, tilgængelighed og visuel kvalitet."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "brandColor": "#E87543",
+        "brandColorDark": "#E87543",
+        "category": "Developer Tools",
+        "capabilities": []
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+interface:
+  display_name: vibemos visual auditor
+  short_description: 'Audits reference-driven frontend and visual-asset work for wrong solution class, generic drift, and missed load-bearing details. Use when an accepted screenshot, mockup, visual concept, or generated asset is authoritative; when visual fidelity is part of acceptance; when code-native versus asset-native implementation is disputed; or when small brand text, icons, geometry, material details, output dimensions, or asset format must be verified. Companion to vibeMOS Core: it evaluates, measures, and routes the smallest correction, but does not own TASK state or general frontend implementation.'
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true
