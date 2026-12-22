@@ -53,11 +53,6 @@
       "description": "Defensive AI-security that turns services, threats and requirements into owned, testable and evidence-bound cyber defences."
     },
     {
-      "name": "loopmos",
-      "source": "./plugins/loopmos",
-      "description": "Plans and runs evidence-led loops with frozen intent, verified resume and declared-resource budgets; preserves exact-N and opt-in goal-bounded stopping."
-    },
-    {
       "name": "modelmos",
       "source": "./plugins/modelmos",
       "description": "Economical model and reasoning advice with capability-gated native delegation."

@@ -8,7 +8,6 @@ plugins/bookmos/** -text
 plugins/conductmos/** -text
 plugins/expertmos/** -text
 plugins/guardmos/** -text
-plugins/loopmos/** -text
 plugins/modelmos/** -text
 plugins/promptmos/** -text
 plugins/statusmos/** -text

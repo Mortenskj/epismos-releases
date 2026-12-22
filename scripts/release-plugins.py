@@ -116,6 +116,15 @@ def published_digests(repo, tag):
     return {a["name"]: a.get("digest") for a in json.loads(listed.stdout)["assets"]}
 
 
+def drop_unfinished_drafts(repo, tag):
+    """`gh release create` uploads to a draft and then publishes it, so a stopped run can leave that draft behind."""
+    found = gh("api", "--paginate", f"repos/{repo}/releases?per_page=100", "--jq",
+               f'.[] | select(.draft and .tag_name == "{tag}" and .author.login == "github-actions[bot]") | .id')
+    for release in found.split():
+        gh("api", "--method", "DELETE", f"repos/{repo}/releases/{release}")
+        print(f"removed unfinished draft {release} of {tag}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("check", "publish"))
@@ -155,6 +164,7 @@ def main():
     for pid, version, files, archive, digest in new:
         tag = f"{pid}-v{version}"
         if published_digests(repo, tag) is None:
+            drop_unfinished_drafts(repo, tag)
             text = out / f"{tag}.md"
             text.write_text(notes(pid, archive, digest, files), encoding="utf-8")
             title = files["README.md"].decode("utf-8").splitlines()[0].removeprefix("# ")
