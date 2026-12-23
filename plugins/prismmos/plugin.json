@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prismmos",
+  "version": "0.4.1",
+  "description": "Evidence-led appraisal, bounded UBMA, faithful prompt transformation, skill-package inspection, authorized execution and continuation.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "prismMOS",
+        "shortDescription": "Vurdér, kontrollér og handl",
+        "longDescription": "Én indgang til vurdering, prompttransformation, pakkeinspektion og autoriseret udførelse. Proportional UBMA uden rutinerapport; eksplicit Full giver en ny synlig audit. △ er en modelskrevet brugsmarkering, ikke et load- eller kvalitetsbevis, og udelades i strict output. Ingen separat MCP-server. Native adfærd kræver særskilt afprøvning.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Productivity",
+        "capabilities": [
+          "Kildebaseret kritik og beslutningsstøtte",
+          "Full UBMA med komplet metodekilde",
+          "Kildetro prompttransformation",
+          "Afgrænset skill- og plugininspektion",
+          "Autoriseret udførelse med genkontrol",
+          "CONTINUE, DEEP CONTINUE og PREPARE_ONLY"
+        ],
+        "defaultPrompt": [
+          "prismMOS, vurder denne plan og find den mest informative næste handling.",
+          "Kør Full UBMA på det vedhæftede grundlag. Ingen ændringer.",
+          "Brug prismMOS. Kør den indbyggede selvtest og vis faktisk version, kommando, fejl og skips."
+        ],
+        "logo": "./assets/prismmos-icon.png",
+        "composerIcon": "./assets/prismmos-icon.png"
+      }
+    }
+  }
+}

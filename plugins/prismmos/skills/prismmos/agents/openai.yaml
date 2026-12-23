@@ -1,0 +1,7 @@
+interface:
+  display_name: "prismMOS"
+  short_description: "Vurdér, kontrollér og udfør med tydeligt grundlag."
+  default_prompt: "Brug prismMOS til min konkrete opgave. Vælg den nødvendige arbejdsform og vis kun væsentlige evidensgrænser."
+policy:
+  products: ["CHAT"]
+  allow_implicit_invocation: false

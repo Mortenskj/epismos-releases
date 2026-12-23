@@ -1,0 +1,73 @@
+{
+  "schema": "petmos.shot/2",
+  "artifact_type": "source_strip",
+  "identity_mode": "existing",
+  "character": "new-character",
+  "form": "coal",
+  "state": "idle_flicker",
+  "poses": 4,
+  "subjects_per_pose": 1,
+  "forms_in_job": [
+    "coal"
+  ],
+  "request_text": null,
+  "appearance": null,
+  "style": null,
+  "beats": [
+    "neutral",
+    "slight compression",
+    "gentle lean",
+    "toward neutral"
+  ],
+  "invariants": [
+    "one identity",
+    "no typography"
+  ],
+  "layout": "single_horizontal_row",
+  "background": "transparent",
+  "forbid": [
+    "text",
+    "labels",
+    "poster",
+    "infographic",
+    "UI",
+    "logos",
+    "additional_stages"
+  ],
+  "source_canvas": [
+    2048,
+    768
+  ],
+  "min_pose_px": [
+    400,
+    500
+  ],
+  "gutter_px": 24,
+  "references": [],
+  "deliverable": "animation",
+  "final_geometry": {
+    "canvas": [
+      512,
+      640
+    ],
+    "pivot": [
+      256,
+      576
+    ],
+    "alpha_mode": "straight",
+    "alpha_threshold": 128,
+    "ground_y": 575,
+    "airborne_lift_max": 0,
+    "reference_height_px": null,
+    "height_tolerance": 0.1
+  },
+  "timing_ms": [
+    160,
+    160,
+    160,
+    160
+  ],
+  "airborne_indices": [],
+  "loop": true,
+  "holds_after": []
+}

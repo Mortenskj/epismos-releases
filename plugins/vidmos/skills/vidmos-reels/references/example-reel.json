@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "preset": "raw-power",
+  "width": 1080,
+  "fps": 30,
+  "music": "media/music.mp3",
+  "music_gain": 0.55,
+  "keep_source_audio": true,
+  "source_gain": 0.4,
+  "segments": [
+    {"source":"media/footage.mp4","in":1.2,"duration":1.6,"speed":1,"focus":[0.5,0.45],"motion":"push"},
+    {"source":"media/footage.mp4","in":3.4,"duration":1.0,"speed":0.7,"focus":[0.54,0.52],"motion":"static","impact":true},
+    {"source":"media/footage.mp4","in":8.1,"duration":1.7,"speed":1,"focus":[0.5,0.5],"motion":"pull"}
+  ],
+  "titles": [
+    {"start":0.15,"end":1.3,"text":"STRENGTH IS EARNED","style":"impact"},
+    {"start":3.1,"end":4.15,"text":"BE PART OF IT","style":"impact"}
+  ],
+  "captions": [],
+  "rights": {"footage":"UNKNOWN - must check before publication","music":"UNKNOWN - must check before publication"}
+}

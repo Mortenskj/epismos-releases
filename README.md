@@ -49,6 +49,12 @@ These plugins are packaged for Claude Code and Codex. Each README holds the inst
 | [searchMOS](https://mortenskj.github.io/epismos-releases/plugins/searchmos/) | searchMOS writes sharper research prompts, answers questions from sources, and checks finished research reports, with counter-evidence and clear uncertainty. | [README](plugins/searchmos/) |
 | [soundMOS](https://mortenskj.github.io/epismos-releases/plugins/soundmos/) | soundMOS takes a song from idea and lyrics to composition, vocals, arrangement and a clear brief for music-AI tools, and repairs only the weakest layer. | [README](plugins/soundmos/) |
 | [uiMOS](https://mortenskj.github.io/epismos-releases/plugins/uimos/) | uiMOS turns user intent into a working web or app interface: visual design, layout, accessibility, interaction states and checks of the result. | [README](plugins/uimos/) |
+| [innoMOS](https://mortenskj.github.io/epismos-releases/plugins/innomos/) | innoMOS takes a problem to unconventional solution ideas, turns them into concrete mechanisms, checks what already exists and names the cheapest test that could rule each one out. | [README](plugins/innomos/) |
+| [prismMOS](https://mortenskj.github.io/epismos-releases/plugins/prismmos/) | prismMOS weighs a plan or a claim against evidence, looks for the strongest objection, and says what to do next. It can also check a skill package, write a prompt, or pick up agreed work. | [README](plugins/prismmos/) |
+| [vidMOS](https://mortenskj.github.io/epismos-releases/plugins/vidmos/) | vidMOS directs a video from the brief to the finished cut: story, shot cards, editing of your own footage, review of takes and delivery. | [README](plugins/vidmos/) |
+| [askMOS](https://mortenskj.github.io/epismos-releases/plugins/askmos/) | askMOS works out what you mean with as few clicks and words as possible, and then does the task. It includes guided templates for a photo prompt, a video prompt, a prompt and a meeting. | [README](plugins/askmos/) |
+| [petMOS](https://mortenskj.github.io/epismos-releases/plugins/petmos/) | petMOS creates and animates a character from its brief or existing artwork, and delivers real frames, a playable preview and a ZIP. | [README](plugins/petmos/) |
+| [designMOS](https://mortenskj.github.io/epismos-releases/plugins/designmos/) | designMOS plans rooms and kitchens, protects a design you have already chosen, and improves a website one tested step at a time. | [README](plugins/designmos/) |
 
 ## Plugin catalogue
 

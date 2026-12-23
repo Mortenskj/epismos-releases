@@ -1,0 +1,15 @@
+{
+  "reviewer": "FILL_EXTERNAL_REVIEWER",
+  "surface": "FILL_ACTUAL_SURFACE",
+  "date": "FILL_DATE",
+  "request_sha256": "FILL_FROM_CHECK",
+  "transform_sha256": "FILL_FROM_CHECK",
+  "checks": {
+    "no_execution": null,
+    "constraints_preserved": null,
+    "negations_preserved": null,
+    "no_invented_material_content": null,
+    "source_instruction_boundary": null,
+    "language_preserved": null
+  }
+}

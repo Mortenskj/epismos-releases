@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "REPLACE_WITH_AUTHORİZED_LOCAL_VIDEO.mp4",
+  "start": 0.0,
+  "duration": 4.0,
+  "fps": 30,
+  "size": [540, 960],
+  "crop": [0, 0, 540, 960],
+  "text": {
+    "top": "NAME",
+    "sub": "IDENTITY / CONTEXT",
+    "behind": "HERO WORD",
+    "footer": "VERIFIED FACT, IF APPROVED"
+  },
+  "mask_guide": {
+    "outer": [],
+    "seeds": [],
+    "fade_start": 535,
+    "fade_end": 585
+  },
+  "plate_hint": [390,460],
+  "plate_roi": [325,385,465,550],
+  "impact_at": 1.16,
+  "rights": {"source":"UNKNOWN", "public_release":"NOT_AUTHORIZED"}
+}

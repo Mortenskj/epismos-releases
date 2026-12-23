@@ -1,0 +1,4 @@
+interface:
+  display_name: vidMOS Scene Compositor
+  short_description: Composite real footage with supervised 2D masks
+  default_prompt: "Create a short source-faithful shot with text behind the real person and a tracked vector accent. Run the local compositor only when its dependencies and original footage are present, and show me the actual result and proof of what was tested."

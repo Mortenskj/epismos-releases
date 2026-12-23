@@ -1,0 +1,10 @@
+{
+  "name": "petmos",
+  "version": "0.2.0",
+  "description": "Advanced character creation in ChatGPT: reference-led animation, bounded image batches, identity protection, measured QA and resumable asset delivery.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}

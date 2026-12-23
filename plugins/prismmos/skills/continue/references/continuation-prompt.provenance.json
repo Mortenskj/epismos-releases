@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "title": "MOS Continuation Prompt",
+  "supplied_by": "owner, 2026-11-10",
+  "pdf": {
+    "file": "continuation-prompt.pdf",
+    "sha256": "796fb588cba3f6649c35db4f0b8a31c515e77615113827f47719a8efb1b71cce",
+    "pages": 6,
+    "created": "D:20261028201342+01'00'",
+    "producer": "ReportLab PDF Library - (opensource)"
+  },
+  "text": {
+    "file": "continuation-prompt.txt",
+    "sha256": "0e25724457dc4682088320234baf7fd7a5556f5bbe8f7fa25d8984a5bc1da111",
+    "extracted_with": "PyMuPDF 1.27.2.3",
+    "note": "Verbatim text layer; line breaks follow the PDF."
+  },
+  "canonical": "The PDF is canonical; the text is a reading projection."
+}

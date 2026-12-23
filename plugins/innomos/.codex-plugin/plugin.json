@@ -1,0 +1,27 @@
+{
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Creativity",
+    "defaultPrompt": [
+      "Hjælp mig fra et problem til utraditionelle løsninger med tre greb og konkrete tests.",
+      "Leg med umulige løsninger på mit problem, og omsæt bagefter drømmene til realistiske mekanismer.",
+      "Undersøg min opfindelsesidé, nært kendte løsninger og den billigste afgørende test."
+    ],
+    "developerName": "Morten Oxholm Skjærbæk",
+    "displayName": "innoMOS",
+    "longDescription": "innoMOS hjælper fra et problem til utraditionelle, afgrænsede opfindelseskandidater. Vælg mellem barnets drøm, modsigelser og systemgrænser eller kildebaseret mekanismeoverførsel. Omsæt idéerne til mekanismer, vis bevarede og tabte egenskaber, undersøg nært kendte løsninger og afprøv konkrete krav. Kør N loops med feedback på D/X/T og gemte checkpoints. Metodens ekstra effekt og opfindelsesnyhed er ikke dokumenteret.",
+    "shortDescription": "Fra vild idé til konkret test",
+    "logo": "./assets/innomos-icon-512.png",
+    "composerIcon": "./assets/innomos-icon-128.png"
+  },
+  "name": "innomos",
+  "version": "0.6.0",
+  "description": "Udvikl utraditionelle opfindelseskandidater gennem barnlig fantasi, modsigelser og mekanismeoverførsel, efterfulgt af kildeafsøgning og konkrete tests.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

@@ -1,0 +1,9 @@
+interface:
+  icon_large: "./assets/mos-copper-icon-512.png"
+  icon_small: "./assets/mos-copper-icon-128.png"
+  display_name: "petMOS"
+  short_description: "Create and animate characters"
+  default_prompt: "Use petMOS to inspect the current files and complete the requested character task. For animation, deliver actual frames, a playable preview and the requested asset ZIP."
+policy:
+  products: [CHAT, CODEX]
+  allow_implicit_invocation: true

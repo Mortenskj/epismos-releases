@@ -1,0 +1,159 @@
+{
+  "asOf": "2026-10-19",
+  "evidence": "Documentation checked; no comparative video renders executed.",
+  "models": [
+    {
+      "id": "seedance",
+      "name": "Seedance 2.5",
+      "provider": "ByteDance / Higgsfield",
+      "role": "Performance, multimodale referencer og længere skud",
+      "duration": [
+        4,
+        30
+      ],
+      "surface": "Higgsfield Pro/Plus+; API separat",
+      "mode": "reference-to-video",
+      "status": "DOCUMENTED",
+      "audio": true,
+      "refs": true,
+      "lastChecked": "2026-10-19",
+      "source": "https://seed.bytedance.com/zh/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+      "crosscheck": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-seedance",
+      "limit": "30s er dokumenteret; reference- og opløsningsgrænser afhænger af fladen. Ingen dansk performance-test kørt.",
+      "maxResolution": "1080p på dokumenteret Higgsfield-plan",
+      "cost": null,
+      "durationKind": "range"
+    },
+    {
+      "id": "veo",
+      "name": "Veo 3.1",
+      "provider": "Google / Gemini API / Flow",
+      "role": "Korte skud med lyd, ankerbilleder og extension",
+      "duration": [
+        4,
+        6,
+        8
+      ],
+      "surface": "Gemini API; Flow har egne featurekombinationer",
+      "mode": "image-to-video",
+      "status": "DOCUMENTED",
+      "audio": true,
+      "refs": true,
+      "lastChecked": "2026-10-19",
+      "source": "https://ai.google.dev/gemini-api/docs/veo?hl=en",
+      "crosscheck": "https://support.google.com/flow/answer/16352836?hl=en",
+      "limit": "API: 1080p/4k og referencebilleder kræver 8s; extension 720p. Flow må ikke antages identisk med API.",
+      "maxResolution": "Op til 4k, variantbetinget",
+      "cost": null,
+      "durationKind": "presets"
+    },
+    {
+      "id": "runway",
+      "name": "Runway Gen-4.5",
+      "provider": "Runway",
+      "role": "Kontrolleret image-to-video og shot-iteration",
+      "duration": [
+        5,
+        10
+      ],
+      "surface": "Runway web / dokumenteret API",
+      "mode": "image-to-video",
+      "status": "DOCUMENTED",
+      "audio": null,
+      "refs": false,
+      "lastChecked": "2026-10-19",
+      "source": "https://docs.dev.runwayml.com/guides/using-the-api/",
+      "crosscheck": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
+      "limit": "Start med billedets indhold og prompt kun motion. Verificér præcis varighed i den valgte UI/API-version; 5/10s er vidMOS' konservative shot-presets.",
+      "maxResolution": "Kontrollér valgt endpoint",
+      "cost": null,
+      "durationKind": "workflow-presets"
+    },
+    {
+      "id": "kling",
+      "name": "Kling VIDEO 3.0",
+      "provider": "Kling AI",
+      "role": "Custom Multi-Shot, start/slutframes og elementkontrol",
+      "duration": [
+        3,
+        15
+      ],
+      "surface": "Kling web / officiel API-dokumentation",
+      "mode": "multi-shot",
+      "status": "DOCUMENTED",
+      "audio": true,
+      "refs": true,
+      "lastChecked": "2026-10-19",
+      "source": "https://kling.ai/quickstart/klingai-video-3-model-user-guide",
+      "crosscheck": "https://kling.ai/document-api/api/video/3-0-omni/image-to-video",
+      "limit": "Multi-Shot-indstilling skal være slået til. Dokumenterede talesprog er ikke dokumentation for sikker dansk dialog.",
+      "maxResolution": "Kontrollér valgt variant",
+      "cost": null,
+      "durationKind": "range"
+    },
+    {
+      "id": "luma",
+      "name": "Luma Ray 3.2",
+      "provider": "Luma Agents",
+      "role": "Video edit, reframe og kontrolleret transformation",
+      "duration": [
+        5
+      ],
+      "surface": "Luma Agents API, adgang kontrolleres pr. konto",
+      "mode": "video-edit",
+      "status": "DOCUMENTED",
+      "audio": null,
+      "refs": true,
+      "lastChecked": "2026-10-19",
+      "source": "https://docs.agents.lumalabs.ai/guides/videos/migration/",
+      "crosscheck": "https://docs.agents.lumalabs.ai/api/resources/generations/methods/create/",
+      "limit": "Ældre Ray-navne oversættes efter intent; brug ray-3.2 på den dokumenterede Agents-vej. Ingen migration eksekveret.",
+      "maxResolution": "Kontrollér operationens constraints",
+      "cost": null,
+      "durationKind": "workflow-presets"
+    },
+    {
+      "id": "ltx",
+      "name": "LTX-2.5",
+      "provider": "Lightricks",
+      "role": "Audio-to-video, keyframes og åbent alternativ",
+      "duration": [
+        5,
+        10
+      ],
+      "surface": "LTX API V2 / selvhostet model er separat",
+      "mode": "audio-to-video",
+      "status": "DOCUMENTED",
+      "audio": true,
+      "refs": true,
+      "lastChecked": "2026-10-19",
+      "source": "https://docs-dev.ltx.io/api-changelog",
+      "crosscheck": "https://github.com/Lightricks/LTX-2",
+      "limit": "2.5 er dateret i changelog; V1 ophører ifølge varslet 26.10.2026. Shot-presets kræver endpointkontrol. Lokal inference kræver hardware/licensreview.",
+      "maxResolution": "Variantbetinget op til 4K",
+      "cost": null,
+      "durationKind": "workflow-presets"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "sora",
+      "reason": "OpenAI angiver web/app ophørt 26.04.2026 og API ophørt 24.09.2026.",
+      "source": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"
+    }
+  ],
+  "adjacent": [
+    {
+      "name": "Google Vids",
+      "role": "Lavfriktions-klipning og simple produktioner",
+      "source": "https://support.google.com/docs/answer/15609411?hl=en",
+      "note": "Kvoter er plan- og kontobetingede; 6 kombinerede gratis video/avatar-generationer, AI Pro 500 videosekunder/måned i den læste tabel."
+    },
+    {
+      "name": "Adobe Premiere",
+      "role": "Redigering, lyd, grafik og afleveringsmaster",
+      "source": "https://helpx.adobe.com/premiere/desktop/whats-new/whats-new.html",
+      "note": "September 2026 v26.5 dokumenterer Generative Media Tool; beta og frigivne features skal skelnes."
+    }
+  ]
+}

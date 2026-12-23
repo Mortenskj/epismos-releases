@@ -1,0 +1,26 @@
+{
+  "interface": {
+    "category": "Creativity",
+    "defaultPrompt": [
+      "Brug designMOS til at planlægge mit rum eller køkken ud fra mit brief og mine vedhæftede filer.",
+      "Brug designMOS på mit valgte billede. Afstem først, hvad der må ændres, og hvad der skal bevares.",
+      "Brug designMOS på min hjemmeside. Find den første konkrete forbedring for den besøgende, og sig hvordan vi afprøver den."
+    ],
+    "developerName": "Morten Oxholm Skjærbæk",
+    "displayName": "designMOS",
+    "longDescription": "Planlæg rum og køkkener, bevar valgte designs, og forbedr websites med konkrete krav og kontroller. designMOS skelner mellem målt, set og antaget, og viser resultatet i chatten, hvor det kan lade sig gøre.",
+    "shortDescription": "Rum, billeder og webdesign",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "brandColor": "#E9783F",
+    "capabilities": []
+  },
+  "name": "designmos",
+  "version": "0.6.4",
+  "description": "Planlæg rum og køkkener, bevar valgte designs, og forbedr websites med konkrete krav og kontroller. designMOS skelner mellem målt, set og antaget, og viser resultatet i chatten, hvor det kan lade sig gøre.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

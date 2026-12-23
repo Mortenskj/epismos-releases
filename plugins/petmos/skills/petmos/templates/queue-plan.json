@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "character_id": "new-character",
+  "budget": {
+    "per_turn": 10,
+    "per_call": 1,
+    "repair_reserve": 2,
+    "total": 20,
+    "limit_basis": "USER_REPORTED"
+  },
+  "assets": [],
+  "jobs": [
+    {
+      "id": "master-front",
+      "kind": "generate",
+      "action": "new_art",
+      "outputs": 1,
+      "requires_assets": [],
+      "depends_on": [],
+      "intent": "Fill from the actual current user request before freezing.",
+      "user_gate": true,
+      "artifact_contract": {
+        "schema": "petmos.shot/2",
+        "artifact_type": "master",
+        "identity_mode": "new",
+        "character": "new-character",
+        "form": "base",
+        "state": "neutral",
+        "poses": 1,
+        "subjects_per_pose": 1,
+        "forms_in_job": [
+          "base"
+        ],
+        "request_text": null,
+        "appearance": null,
+        "style": null,
+        "beats": [
+          "neutral full character"
+        ],
+        "invariants": [
+          "one identity",
+          "no typography"
+        ],
+        "layout": "single_subject",
+        "background": "transparent",
+        "forbid": [
+          "text",
+          "labels",
+          "poster",
+          "infographic",
+          "UI",
+          "logos",
+          "additional_stages"
+        ],
+        "source_canvas": [
+          1024,
+          1024
+        ],
+        "min_pose_px": [
+          640,
+          640
+        ],
+        "gutter_px": 64,
+        "references": [],
+        "new_identity_evidence": null,
+        "deliverable": "source"
+      }
+    }
+  ]
+}

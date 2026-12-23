@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "forbered-moede",
+  "name": "Forbered møde",
+  "kind": "guided_template",
+  "description": "Skaber en enkel agenda med mål og ønsket resultat.",
+  "template": "Forbered et møde.\nMål: {{goal}}\nDeltagere/kontekst: {{participants}}\nEmner: {{topics}}\nØnsket resultat: {{outcome}}\nMødelængde: {{duration}} minutter.",
+  "variables": [
+    {
+      "id": "goal",
+      "type": "short_text",
+      "label": "Mødets mål",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "participants",
+      "type": "short_text",
+      "label": "Deltagere eller kontekst",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "topics",
+      "type": "long_text",
+      "label": "Emner",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "outcome",
+      "type": "short_text",
+      "label": "Ønsket resultat",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "duration",
+      "type": "number",
+      "label": "Minutter",
+      "required": true,
+      "allowUnknown": false,
+      "min": 5,
+      "max": 240,
+      "step": 5
+    }
+  ],
+  "version": 1
+}

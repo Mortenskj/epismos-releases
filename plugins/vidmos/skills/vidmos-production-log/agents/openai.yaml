@@ -1,0 +1,4 @@
+interface:
+  display_name: "vidMOS Production Log"
+  short_description: "Bevar prompts, takes og produktionsbeslutninger"
+  default_prompt: "Brug $vidmos-production-log til at gemme eller fortsætte min produktion."

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "askmos",
+  "version": "1.0.0",
+  "description": "Finder ud af, hvad du mener, med få klik og ord, og løser så opgaven. Med templates til foto, video, prompt og møde.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "askMOS",
+        "shortDescription": "Få klik fra spørgsmål til svar",
+        "longDescription": "askMOS finder ud af, hvad du mener, med så få klik og ord som muligt, og løser så opgaven. Fire templates følger med: foto, video, prompt og møde. Formularer kræver en app, der kan vise dem.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "askMOS, hjælp mig med at forberede et møde.",
+          "askMOS, byg en fotoprompt sammen med mig.",
+          "askMOS, hvad er det bedste næste skridt her?"
+        ],
+        "logo": "./assets/askmos-icon-512.png",
+        "composerIcon": "./assets/askmos-icon-128.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "id": "realistisk-naturfoto",
+  "name": "Photo template",
+  "kind": "guided_template",
+  "description": "Bygger en sammenhængende billedprompt gennem ti guidede valg.",
+  "template": "Fotografi af {{subject}}. Stil: {{style}}. Miljø: {{environment}}. Handling eller positur: {{action}}. Komposition: {{composition}}. Kamera og optik: {{camera}}. Lys: {{lighting}}. Farvepalette: {{palette}}. Stemning: {{mood}}. Hold alle valg visuelt og tematisk sammenhængende. Format: {{format}}.",
+  "variables": [
+    {
+      "id": "subject",
+      "type": "short_text",
+      "label": "Hvad skal billedet vise?",
+      "required": true,
+      "allowUnknown": true,
+      "description": "Start med motivet; det samles med dine senere valg i den endelige prompt.",
+      "placeholder": "fx et egern",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "style",
+      "type": "single",
+      "label": "Hvilken fotografisk stil passer til motivet?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Naturdokumentarisk",
+          "value": "naturdokumentarisk",
+          "description": "Troværdigt, observerende og detaljebevidst."
+        },
+        {
+          "label": "Filmisk",
+          "value": "filmisk",
+          "description": "Dramatisk lys, dybde og tydelig billedfortælling."
+        },
+        {
+          "label": "Makrofotografisk",
+          "value": "makrofotografisk",
+          "description": "Nærhed, tekstur og små detaljer."
+        }
+      ],
+      "guide": {
+        "mode": "hybrid",
+        "recommendationInstruction": "Bevar de faste stilankre og supplér med motivnære fotografiske stilarter, som passer til tidligere svar.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "environment",
+      "type": "single",
+      "label": "Hvilket miljø hører motivet naturligt hjemme i?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Artskorrekt naturligt habitat",
+          "value": "artskorrekt-naturligt-habitat",
+          "description": "Miljøet tilpasses motivets faktiske levevis, materialer og skala."
+        },
+        {
+          "label": "Årstidspræget nærmiljø",
+          "value": "aarstids-praeget-naermiljoe",
+          "description": "En konkret sæson giver vegetation, vejr og overflader retning."
+        },
+        {
+          "label": "Dokumentarisk hverdagsmiljø",
+          "value": "dokumentarisk-hverdagsmiljoe",
+          "description": "Et troværdigt, observeret sted uden kunstig scenografi."
+        },
+        {
+          "label": "Bevidst kontrastmiljø",
+          "value": "bevidst-kontrastmiljoe",
+          "description": "Et plausibelt miljø, der skaber en klar visuel modsætning til motivet."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg mellem template-mappede miljøretninger, der kan konkretiseres ud fra motivet og den valgte stil.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "action",
+      "type": "single",
+      "label": "Hvad skal motivet gøre?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Rolig, naturlig adfærd",
+          "value": "rolig-naturlig-adfaerd",
+          "description": "Et observeret øjeblik med anatomisk og fysisk troværdighed."
+        },
+        {
+          "label": "Bevægelse i det afgørende øjeblik",
+          "value": "bevaegelse-afgoerende-oejeblik",
+          "description": "En tydelig handling fanget uden overdrevet action-positur."
+        },
+        {
+          "label": "Samspil med omgivelserne",
+          "value": "samspil-med-omgivelserne",
+          "description": "Motivet reagerer konkret på underlag, vejr, planter eller objekter."
+        },
+        {
+          "label": "Uventet, men plausibel handling",
+          "value": "uventet-plausibel-handling",
+          "description": "Et særligt øjeblik, som stadig følger motivets natur og scenens fysik."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg en template-mappet handlingsretning, der kan fortolkes ud fra motiv, miljø og stil.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "composition",
+      "type": "single",
+      "label": "Hvordan skal billedet komponeres?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Miljøportræt i øjenhøjde",
+          "value": "miljoeportraet-oejenhoejde",
+          "description": "Motiv og habitat får begge betydning uden et neutralt katalogudtryk."
+        },
+        {
+          "label": "Lavt perspektiv med dybde",
+          "value": "lavt-perspektiv-med-dybde",
+          "description": "Forgrund og lag skaber fysisk nærvær og tydelig rumlighed."
+        },
+        {
+          "label": "Stramt detaljefokus",
+          "value": "stramt-detaljefokus",
+          "description": "Beskæringen prioriterer tekstur, blik eller handlingens afgørende detalje."
+        },
+        {
+          "label": "Negativ plads og tydelig retning",
+          "value": "negativ-plads-tydelig-retning",
+          "description": "Luft omkring motivet understøtter blik, bevægelse eller fortælling."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg en template-mappet komposition, der passer til motivets skala og den valgte handling.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "camera",
+      "type": "single",
+      "label": "Hvilket kamera- og objektivudtryk passer?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "85–200 mm tele med naturlig kompression",
+          "value": "tele-naturlig-kompression",
+          "description": "Rolig baggrund og respektfuld afstand uden kunstig miniatureeffekt."
+        },
+        {
+          "label": "35–50 mm miljønær normaloptik",
+          "value": "normaloptik-miljoenaer",
+          "description": "Et naturligt perspektiv, hvor omgivelserne fortsat fortæller med."
+        },
+        {
+          "label": "100 mm makro med teksturfokus",
+          "value": "makro-teksturfokus",
+          "description": "Tæt detaljegengivelse med kontrolleret fokusplan."
+        },
+        {
+          "label": "24–35 mm vidvinkel tæt på motivet",
+          "value": "vidvinkel-taet-paa",
+          "description": "Markant rumfornemmelse, når nærhed og miljø skal opleves samtidigt."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg et template-mappet optikudtryk med en synlig effekt, der passer til kompositionen.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "lighting",
+      "type": "single",
+      "label": "Hvordan skal lyset være?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Blødt sidelys i gylden time",
+          "value": "bloedt-sidelys-gylden-time",
+          "description": "Lav solvinkel modellerer formen uden hårde, tilfældige højlys."
+        },
+        {
+          "label": "Diffust overskyet dagslys",
+          "value": "diffust-overskyet-dagslys",
+          "description": "Jævn detaljegengivelse og naturlige farver i en troværdig scene."
+        },
+        {
+          "label": "Kontrolleret modlys med kantlys",
+          "value": "modlys-med-kantlys",
+          "description": "Tydelig separation, mens eksponering og miljø stadig hænger sammen."
+        },
+        {
+          "label": "Åbent skyggelys med rolig kontrast",
+          "value": "aabent-skyggelys",
+          "description": "Et underspillet lys med bløde overgange og bevaret tekstur."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg en template-mappet, fysisk plausibel lysretning ud fra miljø og stemning.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "palette",
+      "type": "single",
+      "label": "Hvilken farvepalette skal dominere?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Dæmpede naturtoner",
+          "value": "daempede-naturtoner",
+          "description": "Farverne følger materialer og miljø uden digital overmætning."
+        },
+        {
+          "label": "Varm jordpalette",
+          "value": "varm-jordpalette",
+          "description": "Okkergule, brune og varme grønne nuancer samler scenen."
+        },
+        {
+          "label": "Kølig cyan-grøn palette",
+          "value": "koelig-cyan-groen-palette",
+          "description": "Kølige toner bruges kontrolleret og forankres i scenens lys."
+        },
+        {
+          "label": "Neutral base med én accent",
+          "value": "neutral-base-en-accent",
+          "description": "Én motivbåret farve får vægt mod en behersket baggrund."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg en template-mappet palette, der kan bindes til motiv, miljø og lys.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "mood",
+      "type": "single",
+      "label": "Hvilken stemning skal billedet have?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Rolig og troværdig",
+          "value": "rolig-og-trovaerdig",
+          "description": "Scenen føles observeret frem for iscenesat."
+        },
+        {
+          "label": "Nysgerrig og levende",
+          "value": "nysgerrig-og-levende",
+          "description": "Energi kommer fra blik, timing og miljøets små reaktioner."
+        },
+        {
+          "label": "Spændt, men naturalistisk",
+          "value": "spaendt-men-naturalistisk",
+          "description": "Visuel spænding uden overdrevet filmplakat eller kunstig dramatik."
+        },
+        {
+          "label": "Poetisk uden drømmefilter",
+          "value": "poetisk-uden-droemmefilter",
+          "description": "Stemningen bæres af observation, lys og komposition frem for effekter."
+        }
+      ],
+      "guide": {
+        "mode": "adaptive",
+        "recommendationInstruction": "Vælg en template-mappet stemning, der samler de foregående visuelle valg.",
+        "recommendationCount": 4,
+        "usePreviousAnswers": true
+      }
+    },
+    {
+      "id": "format",
+      "type": "single",
+      "label": "Hvilket format skal billedet have?",
+      "required": true,
+      "allowUnknown": false,
+      "options": [
+        {
+          "label": "1:1",
+          "value": "1:1"
+        },
+        {
+          "label": "4:5",
+          "value": "4:5"
+        },
+        {
+          "label": "16:9",
+          "value": "16:9"
+        }
+      ],
+      "guide": {
+        "mode": "fixed"
+      }
+    }
+  ],
+  "version": 4
+}
