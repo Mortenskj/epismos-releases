@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "source": "source.mp4",
+  "start": 0,
+  "duration": 2,
+  "fps": 30,
+  "size": [
+    360,
+    640
+  ],
+  "purpose": "Example: a source-led detail reveal; replace with inspected media and actual timing",
+  "camera": [
+    {
+      "time": 0,
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "time": 2,
+      "rect": [
+        0.1,
+        0.1,
+        0.8,
+        0.8
+      ],
+      "ease": "smooth"
+    }
+  ],
+  "titles": [
+    {
+      "id": "title",
+      "text": "YOUR TITLE",
+      "start": 0,
+      "end": 2,
+      "box": [
+        0.08,
+        0.08,
+        0.84,
+        0.12
+      ],
+      "font_size": 32,
+      "animation": "reveal",
+      "enter": 0.25,
+      "exit": 0.15,
+      "purpose": "Name the actual subject without covering it"
+    }
+  ],
+  "audio": {
+    "mode": "source"
+  },
+  "shade": 0
+}

@@ -131,6 +131,36 @@
       "name": "uimos",
       "source": "./plugins/uimos",
       "description": "Evidence-informed UI/UX design, implementation and review with an October 2026 research snapshot and an AI-facing handbook."
+    },
+    {
+      "name": "innomos",
+      "source": "./plugins/innomos",
+      "description": "Udvikl utraditionelle opfindelseskandidater gennem barnlig fantasi, modsigelser og mekanismeoverførsel, efterfulgt af kildeafsøgning og konkrete tests."
+    },
+    {
+      "name": "prismmos",
+      "source": "./plugins/prismmos",
+      "description": "Evidence-led appraisal, bounded UBMA, faithful prompt transformation, skill-package inspection, authorized execution and continuation."
+    },
+    {
+      "name": "vidmos",
+      "source": "./plugins/vidmos",
+      "description": "Commercial-video director and local video renderer with a new source-faithful guided 2D compositing pilot."
+    },
+    {
+      "name": "askmos",
+      "source": "./plugins/askmos",
+      "description": "Finder ud af, hvad du mener, med få klik og ord, og løser så opgaven. Med templates til foto, video, prompt og møde."
+    },
+    {
+      "name": "petmos",
+      "source": "./plugins/petmos",
+      "description": "Advanced character creation in ChatGPT: reference-led animation, bounded image batches, identity protection, measured QA and resumable asset delivery."
+    },
+    {
+      "name": "designmos",
+      "source": "./plugins/designmos",
+      "description": "Planlæg rum og køkkener, bevar valgte designs, og forbedr websites med konkrete krav og kontroller. designMOS skelner mellem målt, set og antaget, og viser resultatet i chatten, hvor det kan lade sig gøre."
     }
   ]
 }

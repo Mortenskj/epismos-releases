@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "video-shot",
+  "name": "Video template",
+  "kind": "guided_template",
+  "description": "Vejledende startpunkt til ét sammenhængende videoshot med tydelig bevægelse og kontinuitet.",
+  "template": "Skab én vejledende, redigerbar videoprompt.\nMålmodel eller værktøj: {{model}}\nShotets opgave: {{goal}}\nSubjekt og handling: {{subject_action}}\nSetting, reference og kontinuitet: {{setting}}\nKamerabevægelse: {{camera_move}}\nLys, lyd og stemning: {{sensory}}\nSaml det som ét sammenhængende shot med én tydelig kamerabevægelse. Bevar angivne referencer og kontinuitetskrav. Brug konkrete, observerbare detaljer frem for generiske kvalitetsord, og returnér en samlet prompt, som kan redigeres.",
+  "variables": [
+    {
+      "id": "model",
+      "type": "short_text",
+      "label": "Hvilken model eller hvilket værktøj?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "fx Veo, Flow, Runway eller ikke valgt",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "goal",
+      "type": "short_text",
+      "label": "Hvad skal shotet opnå?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "fx introducere motivet roligt",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "subject_action",
+      "type": "long_text",
+      "label": "Hvad ser vi, og hvad sker der?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Beskriv subjekt og én tydelig handling",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "setting",
+      "type": "long_text",
+      "label": "Hvad skal setting og kontinuitet fastholde?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Miljø, reference, første frame eller kontinuitetskrav",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "camera_move",
+      "type": "single",
+      "label": "Hvordan skal kameraet bevæge sig?",
+      "required": true,
+      "allowUnknown": true,
+      "unknownLabel": "Jeg ved ikke — hjælp mig",
+      "options": [
+        {
+          "label": "Låst kamera",
+          "value": "laast-kamera",
+          "description": "Ingen kamerabevægelse; handlingen bærer shotet."
+        },
+        {
+          "label": "Langsom push-in",
+          "value": "langsom-push-in",
+          "description": "En rolig bevægelse ind mod motivet."
+        },
+        {
+          "label": "Følgende tracking",
+          "value": "foelgende-tracking",
+          "description": "Kameraet følger subjektets bevægelse."
+        },
+        {
+          "label": "Rolig panorering",
+          "value": "rolig-panorering",
+          "description": "Kameraet afdækker scenen vandret i ét kontrolleret træk."
+        }
+      ],
+      "guide": {
+        "mode": "fixed"
+      }
+    },
+    {
+      "id": "sensory",
+      "type": "long_text",
+      "label": "Hvordan skal lys, lyd og stemning være?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Konkrete lysforhold, reallyd og ønsket stemning",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    }
+  ],
+  "version": 1
+}

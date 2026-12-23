@@ -1,0 +1,4 @@
+interface:
+  display_name: vidMOS Reels
+  short_description: Create and edit real Instagram Reels
+  default_prompt: "Edit these clips into a cinematic 9:16 Instagram Reel with music, meaningful cuts, readable typography and a playable MP4 when tools permit."

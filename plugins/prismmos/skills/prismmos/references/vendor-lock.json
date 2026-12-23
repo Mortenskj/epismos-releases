@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "meaning": "Byte identity to selected locally supplied sources. Not signature, truth, host-read or semantic acceptance.",
+  "files": [
+    {
+      "path": "references/methods/epismos/METHOD.md",
+      "source_path": "SKILL.md",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "e36918fcb87262bbba315902c4b3e90e958e59d269b683eab9dc0bb7eb7763f4",
+      "operation": "unchanged byte-copy; SKILL.md filename becomes METHOD.md only"
+    },
+    {
+      "path": "references/methods/epismos/references/MANIFEST.sha256",
+      "source_path": "references/MANIFEST.sha256",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "584ffdabd1ec68a74e4e6a6775fba039e57fee1028eda5869cfb0b01ef60f633",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/POLICY_KERNEL_v1.2.json",
+      "source_path": "references/POLICY_KERNEL_v1.2.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "4f5485bb48221f932d70d897bd8b2bebd37c4281289ad1bddb8a56a01cd6d25c",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/epismos_custom_gpt_compact.txt",
+      "source_path": "references/epismos_custom_gpt_compact.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "fc61a2366f34cdf9ccfa6d2f05a7a268343f8a0b287a0a166ed9c935fb9791e6",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/epismos_custom_gpt_standard.txt",
+      "source_path": "references/epismos_custom_gpt_standard.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "cbc046d8aef14da43142df645627ce2839ed3278830d7f4d53d4341163202b7e",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/handoff.md",
+      "source_path": "references/handoff.md",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "35fdaa4190129c2f9650a1b1e718d630a859b7d49b41c236fffc7649f00a8b60",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/instructmos_profile_manifest.json",
+      "source_path": "references/instructmos_profile_manifest.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "9447e17de712f17fc77bc32115e44dcd9be4fd5f60e6dcacdffffd523269e0a8",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/integration.md",
+      "source_path": "references/integration.md",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "4c1af82cb7b85ed8db8081405bb8905953a51562e8ee1bf7d217dd162d5a0b19",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/promptmos_current_v1.txt",
+      "source_path": "references/promptmos_current_v1.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "d1df32b47a02d04a98ae68d353269d6f2058092d82a9e17c7c0acb84b1dbb22d",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/registry.json",
+      "source_path": "references/registry.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "7e072e99a99097006204973181e0a9aa1688dd6d5766e5b5302b645f192f1ade",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/review-template.json",
+      "source_path": "references/review-template.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "806ae1912c04b87a0d14cb118867bc11c3bbf155b9aaae115ff850777e8735c0",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/ubmaMOS.full.txt",
+      "source_path": "references/ubmaMOS.full.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "70d72b9db1a525a425ecd63710f12d113268ceadfcda71b5fccafc1a18a56cc7",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/ubmaMOS.pdf",
+      "source_path": "references/ubmaMOS.pdf",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "5eaea420f83f4a0c38c2623a5087d8782fb6effc4a41426f533f4821602616b7",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/ubmaMOS.provenance.json",
+      "source_path": "references/ubmaMOS.provenance.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "bf08f0ee2905f15f19f848bf1d0b92b90546525ade4563dde6cda26cd3f6b207",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/references/ubmamos_quick_reference.md",
+      "source_path": "references/ubmamos_quick_reference.md",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "65c27832465b7040303dc63c5d8b909e6433c3616faac4f820e023be31318771",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/mos.py",
+      "source_path": "scripts/mos.py",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "ddf7a4202a3aea89a82d3e92ebd398c275677604539d676a4c2b1ff8c6d37d29",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/source-lock.json",
+      "source_path": "scripts/source-lock.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "1bca1ae442fcc2da5d7f3fad611f384725bd652d214762b464da0ff0e904a370",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/MANIFEST.sha256",
+      "source_path": "scripts/sources/MANIFEST.sha256",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "584ffdabd1ec68a74e4e6a6775fba039e57fee1028eda5869cfb0b01ef60f633",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/POLICY_KERNEL_v1.2.json",
+      "source_path": "scripts/sources/POLICY_KERNEL_v1.2.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "4f5485bb48221f932d70d897bd8b2bebd37c4281289ad1bddb8a56a01cd6d25c",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/epismos_custom_gpt_compact.txt",
+      "source_path": "scripts/sources/epismos_custom_gpt_compact.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "fc61a2366f34cdf9ccfa6d2f05a7a268343f8a0b287a0a166ed9c935fb9791e6",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/epismos_custom_gpt_standard.txt",
+      "source_path": "scripts/sources/epismos_custom_gpt_standard.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "cbc046d8aef14da43142df645627ce2839ed3278830d7f4d53d4341163202b7e",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/instructmos_profile_manifest.json",
+      "source_path": "scripts/sources/instructmos_profile_manifest.json",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "9447e17de712f17fc77bc32115e44dcd9be4fd5f60e6dcacdffffd523269e0a8",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/promptmos_current_v1.txt",
+      "source_path": "scripts/sources/promptmos_current_v1.txt",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "d1df32b47a02d04a98ae68d353269d6f2058092d82a9e17c7c0acb84b1dbb22d",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/ubmaMOS.pdf",
+      "source_path": "scripts/sources/ubmaMOS.pdf",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "5eaea420f83f4a0c38c2623a5087d8782fb6effc4a41426f533f4821602616b7",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/epismos/scripts/sources/ubmamos_quick_reference.md",
+      "source_path": "scripts/sources/ubmamos_quick_reference.md",
+      "source": "MOS Methods / episMOS 0.5.0",
+      "sha256": "65c27832465b7040303dc63c5d8b909e6433c3616faac4f820e023be31318771",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/harnessmos/METHOD.md",
+      "source_path": "SKILL.md",
+      "source": "harnessMOS Pilot 0.1.0",
+      "sha256": "9a3983ffb37ba931eeaaa0e8819c93b9ae6ac817459496f5c494fd92aba0677a",
+      "operation": "unchanged byte-copy; SKILL.md filename becomes METHOD.md only"
+    },
+    {
+      "path": "references/methods/harnessmos/references/chat-test.md",
+      "source_path": "references/chat-test.md",
+      "source": "harnessMOS Pilot 0.1.0",
+      "sha256": "c2c884bc018656e3e36af3c5eb756fffc1ee38804e62d4be4b9889530a44585b",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/harnessmos/references/checks.md",
+      "source_path": "references/checks.md",
+      "source": "harnessMOS Pilot 0.1.0",
+      "sha256": "d43427e8d9072abd3c545c149bc8fd6f0171d33ec5291d60baa87faa8fb6de23",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/harnessmos/references/semantic-review.md",
+      "source_path": "references/semantic-review.md",
+      "source": "harnessMOS Pilot 0.1.0",
+      "sha256": "73106c984269211691d7f27a8a557bb6e1b62de432d8f7dfb6096225344f0dab",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/harnessmos/scripts/check_harness.py",
+      "source_path": "scripts/check_harness.py",
+      "source": "harnessMOS Pilot 0.1.0",
+      "sha256": "30298fa244a41f0a558694432b2b0b660f73f1b1d1d743a221e45739a37844e3",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/harnessmos/scripts/selftest.py",
+      "source_path": "scripts/selftest.py",
+      "source": "harnessMOS Pilot 0.1.0",
+      "sha256": "bb0e0b35c0a299444e82b563c4566f28ba3a0b64e728734967bb395e434570fc",
+      "operation": "unchanged byte-copy"
+    },
+    {
+      "path": "references/methods/prismmos/METHOD.md",
+      "source_path": "SKILL.md",
+      "source": "MOS Methods / prismMOS current text transport",
+      "sha256": "a5f5d03820ce7f014add3640b86863f00298160c434763763133ccfa7fd8d1b6",
+      "operation": "unchanged byte-copy; SKILL.md filename becomes METHOD.md only"
+    },
+    {
+      "path": "references/methods/prismmos/LEARNINGS.ndjson",
+      "source_path": "payload/core/LEARNINGS.ndjson",
+      "source": "PrismMos core @ b1fd011",
+      "sha256": "62bfb1dcb76946c8a810f702fe8b8dec2654290ef512deb4fdd8f9ec60ed1e08",
+      "operation": "unchanged byte-copy"
+    }
+  ]
+}

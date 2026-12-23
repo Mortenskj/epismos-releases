@@ -1,0 +1,37 @@
+{
+  "schema": "petmos.layered/1",
+  "character_id": "new-character",
+  "form": "coal",
+  "state": "idle_flicker",
+  "profile": "expressive",
+  "geometry": {
+    "canvas": [512, 640],
+    "pivot": [256, 576],
+    "alpha_mode": "straight",
+    "alpha_threshold": 128,
+    "ground_y": 575,
+    "airborne_lift_max": 0,
+    "reference_height_px": null
+  },
+  "timing_ms": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60],
+  "airborne_indices": [],
+  "loop": true,
+  "holds_after": [],
+  "review": {
+    "layer_registration_reviewed": false,
+    "reviewer": "",
+    "evidence": "",
+    "body_face_cleared": false,
+    "body_face_clear_evidence": ""
+  },
+  "tracks": [
+    {
+      "id": "coal",
+      "kind": "coal_base",
+      "z": 0,
+      "keys": [{"path": "REPLACE_WITH_REAL_COAL_BASE.png", "sha256": "REPLACE_WITH_ACTUAL_SHA256"}],
+      "timeline": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "offsets": [[0,0], [0,0], [0,0], [0,0], [0,0], [0,0], [0,0], [0,0], [0,0], [0,0], [0,0], [0,0]]
+    }
+  ]
+}

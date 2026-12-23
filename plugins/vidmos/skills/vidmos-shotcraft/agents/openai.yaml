@@ -1,0 +1,4 @@
+interface:
+  display_name: "vidMOS Shotcraft"
+  short_description: "Byg skud, referencer og præcise prompts"
+  default_prompt: "Brug $vidmos-shotcraft til at gøre min scene klar til videogeneration."

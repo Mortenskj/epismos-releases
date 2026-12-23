@@ -1,0 +1,4 @@
+interface:
+  display_name: "vidMOS Take Review"
+  short_description: "Vurdér takes mod intention og kontinuitet"
+  default_prompt: "Brug $vidmos-take-review til at vurdere dette take mod shot-kontrakten."

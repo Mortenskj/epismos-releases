@@ -1,0 +1,10 @@
+{
+  "name": "vidmos",
+  "version": "0.3.0",
+  "description": "Commercial-video director and local video renderer with a new source-faithful guided 2D compositing pilot.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "icon": "./assets/vidmos-icon-512.png",
+  "license": "MIT"
+}

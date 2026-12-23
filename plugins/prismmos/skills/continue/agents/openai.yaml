@@ -1,0 +1,6 @@
+interface:
+  display_name: "prismMOS Continue"
+  short_description: "Genoptag arbejdet inden for det aftalte mandat."
+  default_prompt: "Brug $continue til at genoptage min opgave fra seneste verificerbare status."
+policy:
+  allow_implicit_invocation: false

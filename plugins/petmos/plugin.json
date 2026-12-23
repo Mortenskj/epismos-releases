@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "description": "Advanced character creation in ChatGPT: reference-led animation, bounded image batches, identity protection, measured QA and resumable asset delivery.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "displayName": "petMOS",
+        "shortDescription": "Character animation production",
+        "longDescription": "Create and finish layered character animations in ordinary ChatGPT with native image and file tools. Resume the current shot, validate references and output scope, register existing source pixels, preview motion and deliver an asset ZIP. No background runner and no interception of the native image tool. How well it works in a new chat, and how good the generated art is, has not been measured.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Use petMOS to finish the current character animation from the existing files, without redesigning or adding stages.",
+          "Use petMOS to create one new character look, then animate the approved design.",
+          "Use petMOS to resume my saved animation, inspect existing output first and deliver the preview and ZIP."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png"
+      }
+    }
+  },
+  "name": "petmos",
+  "version": "0.2.0"
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "prompt-creator",
+  "name": "Prompt Creator",
+  "kind": "guided_template",
+  "description": "Vejledende ramme til at omsætte en opgave til en redigerbar prompt med klare krav.",
+  "template": "Design en vejledende, redigerbar prompt til følgende opgave.\nOpgave: {{task}}\nMålmodel eller brugerflade: {{target}}\nInput og kontekst: {{context}}\nKrav og begrænsninger: {{constraints}}\nVigtigste fejl, der skal undgås: {{failure_mode}}\nØnsket outputkontrakt: {{output_contract}}\nReturnér først den færdige prompt i brugsklar form. Tilføj derefter kort de antagelser eller ukendte forhold, brugeren bør kontrollere. Opfind ikke manglende fakta, og påstå ikke at prompten er valideret eller universelt bedst.",
+  "variables": [
+    {
+      "id": "task",
+      "type": "long_text",
+      "label": "Hvad skal prompten få AI’en til at gøre?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Beskriv opgaven og det ønskede resultat",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "target",
+      "type": "short_text",
+      "label": "Hvor skal prompten bruges?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "fx ChatGPT, Claude, Gemini, Midjourney eller andet",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "context",
+      "type": "long_text",
+      "label": "Hvilket input og hvilken kontekst får den?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Kilder, materiale, rolle, situation eller forudsætninger",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "constraints",
+      "type": "long_text",
+      "label": "Hvilke krav skal den overholde?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Format, tone, længde, regler og det der skal bevares",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "failure_mode",
+      "type": "long_text",
+      "label": "Hvad må den især ikke gøre?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "fx opfinde fakta, blive generisk eller ændre meningen",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    },
+    {
+      "id": "output_contract",
+      "type": "long_text",
+      "label": "Hvordan skal svaret leveres?",
+      "required": true,
+      "allowUnknown": true,
+      "placeholder": "Struktur, felter, rækkefølge og kvalitetskontrol",
+      "unknownLabel": "Jeg ved ikke — hjælp mig"
+    }
+  ],
+  "version": 1
+}

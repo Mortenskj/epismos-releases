@@ -1,0 +1,36 @@
+{
+  "interface": {
+    "displayName": "vidMOS",
+    "shortDescription": "Intent-led commercial video studio with 2D compositor pilot",
+    "longDescription": "Direct brand films, luxury commercials and authentic-footage edits through six complementary skills. Includes a real local supervised 2D compositor with bounded upper-body masking, video occlusion, tracked vector accents, original-audio A/B and measured rendering when the host can execute Python, OpenCV and FFmpeg. This is a reviewed proof-of-concept, NOT automatic rotoscoping, professional 3D VFX, live mobile rendering, creative certification or release clearance.",
+    "developerName": "Morten Oxholm Skjærbæk",
+    "category": "Design",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use my real footage to direct and render a context-faithful commercial, choose the real available editing tools and assess the output.",
+      "Build a short scene compositor test with a reviewed upper-body matte, graphic typography behind the person and a measured marker-following accent. Show the playable file and test evidence.",
+      "Review and compare this video against my approved brief, including motion, sound, subject fidelity, fact scope and recipient access."
+    ],
+    "logo": "./assets/vidmos-icon-512.png",
+    "composerIcon": "./assets/vidmos-icon-128.png"
+  },
+  "name": "vidmos",
+  "version": "0.3.0",
+  "description": "Commercial-video director and local video renderer with a new source-faithful guided 2D compositing pilot.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [
+    "film",
+    "commercial",
+    "branding",
+    "luxury",
+    "video",
+    "reels",
+    "compositing",
+    "production",
+    "epismos"
+  ],
+  "license": "MIT",
+  "skills": "./skills"
+}

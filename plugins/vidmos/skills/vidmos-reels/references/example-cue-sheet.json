@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "action",
+  "fps": 30,
+  "source_duration": 12,
+  "segments": [
+    {
+      "id": "prep",
+      "in": 2,
+      "out": 4
+    },
+    {
+      "id": "lift",
+      "in": 6,
+      "out": 10,
+      "speed": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "peak",
+      "time": 7,
+      "evidence": "EXAMPLE ONLY: replace with inspected source event"
+    }
+  ],
+  "cues": [
+    {
+      "id": "label",
+      "anchor": {
+        "kind": "event",
+        "id": "peak"
+      },
+      "duration": 1,
+      "effect": "title",
+      "text": "APPROVED LABEL",
+      "purpose": "Name the demonstrated action",
+      "box": [
+        0.12,
+        0.15,
+        0.7,
+        0.1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "askmos",
+  "version": "1.0.0",
+  "description": "Finder ud af, hvad du mener, med få klik og ord, og løser så opgaven. Med templates til foto, video, prompt og møde.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "icon": "./assets/askmos-icon-512.png",
+  "license": "MIT"
+}

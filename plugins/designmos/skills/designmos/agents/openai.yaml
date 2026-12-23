@@ -1,0 +1,8 @@
+interface:
+  display_name: designMOS
+  short_description: Planlæg rum, bevar design og vælg den rette metode
+  default_prompt: Brug $designmos til at vælge og udføre den relevante metode ud fra mit brief og mine vedhæftede filer.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: true

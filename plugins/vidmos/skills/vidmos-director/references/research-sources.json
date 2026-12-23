@@ -1,0 +1,222 @@
+[
+  {
+    "id": "S01",
+    "title": "ARRI: three commercial cinematography interviews",
+    "url": "https://www.arri.com/news-en/three-fashionable-commercials-shot-on-arri-s-alexa-35",
+    "published": "2025-12-22",
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Different commercial briefs used vivid lifestyle colour, kinetic movement and precise restrained compositions.",
+    "boundary": "Manufacturer-hosted firsthand cases, not independent camera or luxury-quality benchmark."
+  },
+  {
+    "id": "S02",
+    "title": "ARRI: lighting and filming food",
+    "url": "https://www.arri.com/news-en/filming-and-lighting-food-fast-with-arri",
+    "published": "2018-11-06",
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Food commercial involved styling, controlled lighting, high-speed setups and reaction coverage.",
+    "boundary": "Stable craft example; equipment recommendations are not a current shopping comparison."
+  },
+  {
+    "id": "S03",
+    "title": "Blackmagic Design official training index",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Official curriculum separates editing, colour, Fairlight audio, effects and delivery.",
+    "boundary": "Index read; linked training books and videos were not completed in this run."
+  },
+  {
+    "id": "S04",
+    "title": "Adobe Premiere colour management",
+    "url": "https://helpx.adobe.com/premiere/desktop/correct-color/set-up-color-management/about-color-management.html",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Source/working/output colour management and tone/gamut mapping are distinct from a stylistic grade.",
+    "boundary": "Product documentation, not evidence our renderer implements the same colour pipeline."
+  },
+  {
+    "id": "S05",
+    "title": "FFmpeg filter documentation",
+    "url": "https://www.ffmpeg.org/ffmpeg-filters.html",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "loudnorm supports measured normalization, target loudness/true peak and single/double-pass modes.",
+    "boundary": "Installed-build behavior also tested locally; no complete filter implementation audit."
+  },
+  {
+    "id": "S06",
+    "title": "EBU R128 publication page",
+    "url": "https://tech.ebu.ch/publications/r128",
+    "published": "2023-11-21",
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Broadcast recommendation page states -23 LUFS and loudness range/maximum true peak descriptors.",
+    "boundary": "Publication page only; no claim that -23 or -16 is an Instagram requirement."
+  },
+  {
+    "id": "S07",
+    "title": "W3C WAI captions",
+    "url": "https://www.w3.org/WAI/media/av/captions/",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Captions include meaningful speech and non-speech audio, synchronized to audio; automatic captions need review.",
+    "boundary": "Guidance, not an accessibility conformance certificate for a generated video."
+  },
+  {
+    "id": "S08",
+    "title": "W3C WCAG flashes explanation",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Flash frequency and general/red-flash thresholds matter, including looping video.",
+    "boundary": "Not reduced to a universal three-cut rule; no formal flash analyzer implemented."
+  },
+  {
+    "id": "S09",
+    "title": "Runway image-to-video prompting",
+    "url": "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Image supplies appearance/composition; prompt usually focuses on motion and temporal progression.",
+    "boundary": "Capability guidance, not fidelity guarantee; no provider generation executed."
+  },
+  {
+    "id": "S10",
+    "title": "Google Gemini Veo documentation",
+    "url": "https://ai.google.dev/gemini-api/docs/veo?hl=en",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED_WITH_INTERNAL_CONFLICT",
+    "deciding_evidence": "Reference/first-last/extension controls require current endpoint and model verification.",
+    "boundary": "Page note says generateContent while examples contain generateVideos. Do not infer a working endpoint from one sentence. API execution NOT_RUN."
+  },
+  {
+    "id": "S11",
+    "title": "Remotion agent skills",
+    "url": "https://www.remotion.dev/docs/ai/skills",
+    "published": "2026-08-10",
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Official skills cover compositions, graphics, audio, captions, rendering and editable Studio behavior.",
+    "boundary": "Not installed or executed in this run; instructions are not a render service."
+  },
+  {
+    "id": "S12",
+    "title": "Remotion commercial license index",
+    "url": "https://www.remotion.dev/docs/license",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Official license page links eligibility, pricing, terms and telemetry.",
+    "boundary": "No exact eligibility or price asserted; check the actual license for a deployment."
+  },
+  {
+    "id": "S13",
+    "title": "Hyperframes quickstart",
+    "url": "https://hyperframes.app/docs/1-startup/2-quickstart",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "HTML/GSAP composition and CLI preview/render are documented.",
+    "boundary": "No local install/render executed. Marketing claim of correct output first time is not accepted as evidence."
+  },
+  {
+    "id": "S14",
+    "title": "Palmier Pro maintained README",
+    "url": "https://github.com/palmier-io/palmier-pro/blob/main/README.md",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Agent-connected local timeline/editor route and platform prerequisites are documented.",
+    "boundary": "Host access and license version need live verification; no connection or editor operation executed."
+  },
+  {
+    "id": "S15",
+    "title": "Shotstack official guide",
+    "url": "https://shotstack.io/docs/guide/",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Cloud editing service accepts JSON timelines for arranging media, titles, audio and effects.",
+    "boundary": "Omission-probe alternative to self-hosting; scale/quality claims not benchmarked."
+  },
+  {
+    "id": "S16",
+    "title": "Creatomate create-render API",
+    "url": "https://creatomate.com/docs/api/reference/create-a-render",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Supports templates or RenderScript, scaling controls and completion webhooks.",
+    "boundary": "No account, paid job, delivery or security integration tested."
+  },
+  {
+    "id": "S17",
+    "title": "OpenTimelineIO format specification",
+    "url": "https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-file-format-specification.html",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Editorial interchange represents timeline/track/clip/media references; docs recommend the official library.",
+    "boundary": "Page is a draft specification; no OTIO adapter or round-trip fidelity implemented."
+  },
+  {
+    "id": "S18",
+    "title": "Danish Consumer Ombudsman: social media",
+    "url": "https://forbrugerombudsmanden.dk/alle-emner/forbud-mod-skjult-reklame/sociale-medier",
+    "published": "2024-12-19",
+    "read_date": "2026-10-30",
+    "status": "OPENED",
+    "deciding_evidence": "Commercial intent must be clear; context determines which posts need advertising identification.",
+    "boundary": "General jurisdiction-specific guidance, not legal clearance for this campaign."
+  },
+  {
+    "id": "S19",
+    "title": "Meta Blueprint Reels creative training",
+    "url": "https://www.facebookblueprint.com/student/activity/584573-reels-creative-supercharger-march-19",
+    "published": "2024-01-22",
+    "read_date": "2026-10-30",
+    "status": "SEARCH_CONTENT_READ",
+    "deciding_evidence": "Primary training listing emphasizes vertical format, audio and safe zones.",
+    "boundary": "Training not attended; no universal performance uplift or current pixel margins inferred."
+  },
+  {
+    "id": "S20",
+    "title": "Meta music guidelines",
+    "url": "https://www.facebook.com/legal/music_guidelines",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "BLOCKED_LOGIN",
+    "deciding_evidence": "No current policy text verified in this run.",
+    "boundary": "Returned login/temporarily blocked. Do not cite as read policy; rights must be checked against actual licenses."
+  },
+  {
+    "id": "S21",
+    "title": "Meta safe-zone help",
+    "url": "https://www.facebook.com/business/help/980593475366490",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "BLOCKED_LOGIN",
+    "deciding_evidence": "Exact current platform margins not freshly verified.",
+    "boundary": "Older 14/35/6 guidance remains historical, not fixed organic Reel law."
+  },
+  {
+    "id": "S22",
+    "title": "Google Flow model support",
+    "url": "https://support.google.com/flow/answer/16352836?hl=en",
+    "published": null,
+    "read_date": "2026-10-30",
+    "status": "SEARCH_ONLY_OPEN_429",
+    "deciding_evidence": "Search snapshot lists model-dependent features and tells users to inspect active settings/credits.",
+    "boundary": "Final open returned429; table not promoted to a freshly opened, verified integration contract."
+  }
+]

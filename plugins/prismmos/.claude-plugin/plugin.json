@@ -1,0 +1,15 @@
+{
+  "name": "prismmos",
+  "version": "0.4.1",
+  "description": "Evidence-led appraisal, bounded UBMA, faithful prompt transformation, skill-package inspection, authorized execution and continuation.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [
+    "prismmos",
+    "ubma",
+    "appraisal"
+  ],
+  "icon": "assets/prismmos-icon.png",
+  "license": "MIT"
+}

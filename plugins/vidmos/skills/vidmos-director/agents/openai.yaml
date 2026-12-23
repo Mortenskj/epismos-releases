@@ -1,0 +1,4 @@
+interface:
+  display_name: "vidMOS Director"
+  short_description: "Dirigér film fra idé til shot-pakke"
+  default_prompt: "Brug $vidmos-director til at udvikle min næste film og styre produktionen."

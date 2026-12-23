@@ -24,3 +24,9 @@ plugins/reviewmos/** -text
 plugins/searchmos/** -text
 plugins/soundmos/** -text
 plugins/uimos/** -text
+plugins/innomos/** -text
+plugins/prismmos/** -text
+plugins/vidmos/** -text
+plugins/askmos/** -text
+plugins/petmos/** -text
+plugins/designmos/** -text

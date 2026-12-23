@@ -1,0 +1,420 @@
+{
+  "source": "instructMOS.html / app-data",
+  "source_version": "v1.1.0-final.4",
+  "generated_at": "2026-08-21",
+  "release_id": "InstructMOS Handrail v1.1.0-rc4",
+  "bom_summary": {
+    "counts": {
+      "canonical_profiles": 6,
+      "rendered_bundles": 8,
+      "canonical_artifacts": 20,
+      "presentation_eligible_artifacts": 19
+    },
+    "profiles": {
+      "GENERAL_GLOBAL": {
+        "required": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "variant": "general",
+        "description": "Existing v1.2 general/global profile."
+      },
+      "PROJECT_SELF_CONTAINED": {
+        "required": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "STATE-01",
+          "OWNER-01",
+          "CUR-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "variant": "project",
+        "description": "Existing v1.2 project profile; self-contained all-clause rendering."
+      },
+      "CODING_GLOBAL": {
+        "required": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "variant": "coding",
+        "description": "Existing v1.2 coding-global profile."
+      },
+      "CODING_REPOSITORY": {
+        "required": [
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "STATE-01",
+          "OWNER-01",
+          "CUR-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "variant": "coding",
+        "description": "Existing v1.2 coding-repository profile."
+      },
+      "GEMINI_GLOBAL_EXISTING": {
+        "required": [
+          "AGENT-01",
+          "CUR-01",
+          "EPI-01",
+          "FAL-01",
+          "IMPL-01",
+          "MEM-01",
+          "OUT-01",
+          "PERS-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "SRC-01",
+          "STOP-01",
+          "VER-01"
+        ],
+        "variant": "general",
+        "description": "Preserves the existing v1.2 Gemini semantic selection, rendered as one current Instructions field rather than four cards."
+      },
+      "AGENT_SELF_CONTAINED": {
+        "required": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "STATE-01",
+          "OWNER-01",
+          "CUR-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "variant": "project",
+        "description": "New self-contained agent profile for Custom GPT and Gem because global inheritance is not a supported dependency."
+      }
+    },
+    "bundles": [
+      {
+        "bundle_id": "CODING_GLOBAL",
+        "profile_ids": [
+          "CODING_GLOBAL"
+        ],
+        "artifact_ids": [
+          "claude_code_user",
+          "codex_global"
+        ],
+        "clause_body_sha256s": [
+          "9886c96740bd7eea4adb78074cdd6f2b95e0af9942168750000a442c77468be3"
+        ],
+        "clause_ids": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "CODING_REPOSITORY",
+        "profile_ids": [
+          "CODING_REPOSITORY"
+        ],
+        "artifact_ids": [
+          "claude_code_project",
+          "codex_repo"
+        ],
+        "clause_body_sha256s": [
+          "c93d62f9216c7527dbf33910434233b3647a2ef154c3cae0428e8f6d719b85e9"
+        ],
+        "clause_ids": [
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "STATE-01",
+          "OWNER-01",
+          "CUR-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "GEMINI_GLOBAL_COMPACT",
+        "profile_ids": [
+          "GEMINI_GLOBAL_EXISTING"
+        ],
+        "artifact_ids": [
+          "gemini_compact"
+        ],
+        "clause_body_sha256s": [
+          "7bd89840824a420ce80d27ccc0b5cf8c69407e3357a40f721151bd832c451f64"
+        ],
+        "clause_ids": [
+          "AGENT-01",
+          "CUR-01",
+          "EPI-01",
+          "FAL-01",
+          "IMPL-01",
+          "MEM-01",
+          "OUT-01",
+          "PERS-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "SRC-01",
+          "STOP-01",
+          "VER-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "GEMINI_GLOBAL_STANDARD",
+        "profile_ids": [
+          "GEMINI_GLOBAL_EXISTING"
+        ],
+        "artifact_ids": [
+          "gemini_standard"
+        ],
+        "clause_body_sha256s": [
+          "872f5a154a58d426f8a1bb34a29c8f781eca1cded22eb6e652d5ab5fe00f0551"
+        ],
+        "clause_ids": [
+          "AGENT-01",
+          "CUR-01",
+          "EPI-01",
+          "FAL-01",
+          "IMPL-01",
+          "MEM-01",
+          "OUT-01",
+          "PERS-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "SRC-01",
+          "STOP-01",
+          "VER-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "GENERAL_GLOBAL_COMPACT",
+        "profile_ids": [
+          "GENERAL_GLOBAL"
+        ],
+        "artifact_ids": [
+          "chatgpt_free",
+          "claude_account_compact"
+        ],
+        "clause_body_sha256s": [
+          "b0ea060f4588c0bd597da6b9157d26e384a542186f9d5654b4198cc58da4656a"
+        ],
+        "clause_ids": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "GENERAL_GLOBAL_STANDARD",
+        "profile_ids": [
+          "GENERAL_GLOBAL"
+        ],
+        "artifact_ids": [
+          "chatgpt_paid",
+          "claude_account_standard"
+        ],
+        "clause_body_sha256s": [
+          "5ec09dfddc156dac062903a3bdec7b60d446af1cca2a62747d0753d34e6d8b5d"
+        ],
+        "clause_ids": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "SELF_CONTAINED_COMPACT",
+        "profile_ids": [
+          "AGENT_SELF_CONTAINED",
+          "PROJECT_SELF_CONTAINED"
+        ],
+        "artifact_ids": [
+          "chatgpt_project_compact",
+          "claude_project_compact",
+          "custom_gpt_compact",
+          "gem_compact",
+          "notebook_compact"
+        ],
+        "clause_body_sha256s": [
+          "fc61a2366f34cdf9ccfa6d2f05a7a268343f8a0b287a0a166ed9c935fb9791e6"
+        ],
+        "clause_ids": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "STATE-01",
+          "OWNER-01",
+          "CUR-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      },
+      {
+        "bundle_id": "SELF_CONTAINED_STANDARD",
+        "profile_ids": [
+          "AGENT_SELF_CONTAINED",
+          "PROJECT_SELF_CONTAINED"
+        ],
+        "artifact_ids": [
+          "chatgpt_project_standard",
+          "claude_project_standard",
+          "custom_gpt_standard",
+          "gem_standard",
+          "notebook_standard"
+        ],
+        "clause_body_sha256s": [
+          "cbc046d8aef14da43142df645627ce2839ed3278830d7f4d53d4341163202b7e"
+        ],
+        "clause_ids": [
+          "PERS-01",
+          "EPI-01",
+          "VER-01",
+          "FAL-01",
+          "SRC-01",
+          "MEM-01",
+          "STATE-01",
+          "OWNER-01",
+          "CUR-01",
+          "ROUTE-01",
+          "SCOPE-01",
+          "IMPL-01",
+          "AGENT-01",
+          "STOP-01",
+          "OUT-01"
+        ],
+        "behavioral_equivalence_status": "UNVERIFIED"
+      }
+    ]
+  },
+  "custom_gpt_standard": {
+    "artifact_id": "custom_gpt_standard",
+    "surface_id": "OPENAI_CUSTOM_GPT",
+    "profile_id": "AGENT_SELF_CONTAINED",
+    "variant": "STANDARD",
+    "bundle_id": "SELF_CONTAINED_STANDARD",
+    "required_clause_ids": [
+      "PERS-01",
+      "EPI-01",
+      "VER-01",
+      "FAL-01",
+      "SRC-01",
+      "MEM-01",
+      "STATE-01",
+      "OWNER-01",
+      "CUR-01",
+      "ROUTE-01",
+      "SCOPE-01",
+      "IMPL-01",
+      "AGENT-01",
+      "STOP-01",
+      "OUT-01"
+    ],
+    "artifact_sha256": "cbc046d8aef14da43142df645627ce2839ed3278830d7f4d53d4341163202b7e",
+    "unicode_codepoints": 3622,
+    "behavioral_equivalence_status": "UNVERIFIED"
+  },
+  "custom_gpt_compact": {
+    "artifact_id": "custom_gpt_compact",
+    "surface_id": "OPENAI_CUSTOM_GPT",
+    "profile_id": "AGENT_SELF_CONTAINED",
+    "variant": "COMPACT",
+    "bundle_id": "SELF_CONTAINED_COMPACT",
+    "required_clause_ids": [
+      "PERS-01",
+      "EPI-01",
+      "VER-01",
+      "FAL-01",
+      "SRC-01",
+      "MEM-01",
+      "STATE-01",
+      "OWNER-01",
+      "CUR-01",
+      "ROUTE-01",
+      "SCOPE-01",
+      "IMPL-01",
+      "AGENT-01",
+      "STOP-01",
+      "OUT-01"
+    ],
+    "artifact_sha256": "fc61a2366f34cdf9ccfa6d2f05a7a268343f8a0b287a0a166ed9c935fb9791e6",
+    "unicode_codepoints": 1418,
+    "behavioral_equivalence_status": "UNVERIFIED"
+  }
+}
