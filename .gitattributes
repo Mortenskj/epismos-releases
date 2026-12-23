@@ -22,3 +22,5 @@ plugins/poetmos/** -text
 plugins/reversemos/** -text
 plugins/reviewmos/** -text
 plugins/searchmos/** -text
+plugins/soundmos/** -text
+plugins/uimos/** -text

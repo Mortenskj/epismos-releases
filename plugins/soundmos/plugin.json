@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "soundmos",
+  "version": "0.4.6",
+  "description": "Platform-agnostisk musikværksted med Auto, Mormor, Producer og valgfri Studio Vault med verificeret SAVE/RESUME.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "soundMOS",
+        "shortDescription": "Musik og valgfri Studio Vault",
+        "longDescription": "Musikværksted fra idé, sangtekst og komposition til arrangement, vokal, produktion, generative musikplatforme og relevant udgivelsesforberedelse. To skills: soundMOS og soundMOS Vault. Auto, Mormor og Producer; Signature Pass ved uønsket genericness. Google Drive er valgfrit; SAVE og RESUME kræver faktisk readback. Musikarbejdet fungerer uden Drive. Ingen lydintegration. Et produkt under episMOS.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Jeg kan ikke noget om musikproduktion. Hjælp mig bare med at lave den sang, jeg har i hovedet.",
+          "Den lyder lidt AI-agtig og generisk. Kør Signature Pass og ret kun det stærkeste problem.",
+          "Mit omkvæd føles fladt. Diagnostisér først, og ret kun det svageste lag."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "capabilities": [
+          "Write and revise songs and lyrics",
+          "Diagnose composition, arrangement, vocals, production, and mix",
+          "Adapt explanation depth from guided novice to expert producer",
+          "Translate musical intent into workflows for leading AI music platforms",
+          "Run Signature Pass for unwanted genericness without claiming AI authorship",
+          "Optionally save and resume approved song state, style history, and favorite styles in Google Drive Studio Vault"
+        ],
+        "brandColor": "#B7643B"
+      },
+      "apps": "./.app.json"
+    }
+  }
+}

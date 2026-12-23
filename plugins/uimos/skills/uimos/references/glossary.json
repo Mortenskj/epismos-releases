@@ -1,0 +1,1173 @@
+[
+  {
+    "term": ":has()",
+    "definition": "CSS relational pseudo-class that matches an element according to related element structure.",
+    "source_ids": [
+      "WEB-010"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Acceptance criterion",
+    "definition": "Observable condition for accepting work",
+    "boundary": "Policy; not proof of universal usability",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Accessible name",
+    "definition": "Programmatic name used to identify an interface component to assistive technology.",
+    "source_ids": [
+      "WEB-016"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Aesthetic stigma",
+    "definition": "negative associations attached to visible conventions; it is contextual and can affect human-made artifacts too.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Affordance",
+    "definition": "Possibility for action",
+    "boundary": "Distinct from its visible cue; HUM-010",
+    "source_ids": [
+      "HUM-010"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Affordance/signifier",
+    "definition": "possible action versus the cue communicating it; do not use them interchangeably.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Agent-readable design system",
+    "definition": "system knowledge made retrievable through stable names, explicit rules, examples and implementation contracts.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Anchor positioning",
+    "definition": "Positioning an element relative to a designated anchor element.",
+    "source_ids": [
+      "WEB-013"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "APG",
+    "definition": "W3C's ARIA Authoring Practices Guide; patterns and examples requiring interoperability checks.",
+    "source_ids": [
+      "WEB-003"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "ARIA",
+    "definition": "Roles, states and properties that communicate accessibility semantics; they do not implement behavior.",
+    "source_ids": [
+      "WEB-003"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Assisted digital",
+    "definition": "Support enabling use of a digital service",
+    "boundary": "Support must itself be usable",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Background sync",
+    "definition": "Browser-mediated deferred work after connectivity returns, subject to limits rather than guaranteed execution.",
+    "source_ids": [
+      "WEB-029"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Baseline",
+    "definition": "A dated web-feature availability classification; not proof of support in a product's complete audience.",
+    "source_ids": [
+      "WEB-031",
+      "WEB-032"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Baseline grid",
+    "definition": "A repeated vertical alignment structure; useful where it supports readable rhythm.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Bidi",
+    "definition": "Bidirectional text with runs whose reading directions differ.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Break point",
+    "definition": "A layout change chosen where content requires it; often written breakpoint.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Calibrated trust",
+    "definition": "Proposed design goal: help users rely on AI according to its actual capabilities and limits.",
+    "source_ids": [
+      "WEB-027"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Calibration",
+    "definition": "Relationship between stated uncertainty and observed outcomes; precise-looking scores alone do not establish it.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Card sorting",
+    "definition": "Eliciting possible content groupings",
+    "boundary": "Does not validate complete navigation; HUM-013",
+    "source_ids": [
+      "HUM-013"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Choice overload",
+    "definition": "Possible adverse consequences of demanding choice",
+    "boundary": "Conditional; HUM-007, HUM-030",
+    "source_ids": [
+      "HUM-007",
+      "HUM-030"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Chunking",
+    "definition": "Treating learned elements as meaningful units",
+    "boundary": "Depends on knowledge; HUM-009",
+    "source_ids": [
+      "HUM-009"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "CLS",
+    "definition": "Cumulative Layout Shift: metric of unexpected visual instability.",
+    "source_ids": [
+      "WEB-024"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Cognitive load",
+    "definition": "Processing demands considered against available cognitive resources",
+    "boundary": "Instructional origins; HUM-032",
+    "source_ids": [
+      "HUM-032"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Compound component",
+    "definition": "cooperating parts exposing a shared interaction model.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Conformance claim",
+    "definition": "an assertion about meeting stated criteria; its scope and evidence must be named.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Consent fatigue",
+    "definition": "Burden from repeated consent/approval decisions; avoid unnecessary repeated prompts.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Container query",
+    "definition": "Conditional styling based on attributes of an ancestor container, rather than only the viewport.",
+    "source_ids": [
+      "WEB-008"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Content design",
+    "definition": "Information shaped around a task and context",
+    "boundary": "Includes errors and outcomes",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Content ops",
+    "definition": "Ownership and maintenance of content accuracy, consistency and lifecycle.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Contextual research",
+    "definition": "Studying activity in its normal setting",
+    "boundary": "Observer effects remain; HUM-015",
+    "source_ids": [
+      "HUM-015"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Controlled state",
+    "definition": "a parent or external owner supplies the current value and receives changes.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "CSS pixel",
+    "definition": "Web layout unit used by WCAG target and reflow criteria; not a hardware pixel count.",
+    "source_ids": [
+      "WEB-005",
+      "WEB-017"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Deceptive pattern",
+    "definition": "A design that misleads or steers people through obscured or distorted choices; assess actual mechanism.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Density",
+    "definition": "Amount and proximity of information or controls in an available area.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design debt",
+    "definition": "accumulated inconsistency or unresolved design decisions that increase later work.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design fixation",
+    "definition": "overly anchoring exploration to one example or initial solution.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design justice",
+    "definition": "Normative attention to affected communities and burdens",
+    "boundary": "Values are explicit; HUM-019",
+    "source_ids": [
+      "HUM-019"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Design lint",
+    "definition": "Automated detection of specified design/code inconsistencies; not aesthetic judgment.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design ops",
+    "definition": "Coordination of design work, tools and practices; should reduce meaningful friction.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design system governance",
+    "definition": "How shared patterns are proposed, evidenced, versioned, maintained and retired.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design token",
+    "definition": "a named design decision represented as data and mapped into implementations.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Design-to-code",
+    "definition": "a transformation workflow whose fidelity must be specified, not a guarantee of production readiness.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Digital exclusion",
+    "definition": "Circumstances that obstruct meaningful digital participation",
+    "boundary": "Access is more than connectivity; HUM-021",
+    "source_ids": [
+      "HUM-021"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Distributed cognition",
+    "definition": "Analysis across people, artefacts and coordination",
+    "boundary": "Choose the relevant system boundary; HUM-029",
+    "source_ids": [
+      "HUM-029"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Error budget",
+    "definition": "An agreed tolerance for a defined failure/quality measure, with a decision when exceeded.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Ethnography",
+    "definition": "Situated inquiry into practices and meaning",
+    "boundary": "More than feature extraction; HUM-017",
+    "source_ids": [
+      "HUM-017"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Eventual consistency",
+    "definition": "Different representations may temporarily disagree; the UI needs an honest convergence boundary.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Expertise reversal",
+    "definition": "Guidance benefits can change with expertise",
+    "boundary": "Test audience and task; HUM-032",
+    "source_ids": [
+      "HUM-032"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Feature query",
+    "definition": "A CSS condition testing support for specified syntax, typically using @supports.",
+    "source_ids": [
+      "WEB-030"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Feedback",
+    "definition": "Information following an action or state change",
+    "boundary": "Specify pending, success and failure",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Field data",
+    "definition": "Measurements collected from real visits, contrasted with controlled lab observations.",
+    "source_ids": [
+      "WEB-021"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Finite state machine",
+    "definition": "Explicit set of states and allowed transitions; use when it clarifies relevant behavior.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Fitts's law",
+    "definition": "Aimed-movement relationship involving distance and target tolerance",
+    "boundary": "Not total workflow time; HUM-005",
+    "source_ids": [
+      "HUM-005"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "FLIP",
+    "definition": "First, Last, Invert, Play: geometry-based animation technique.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Fluid typography",
+    "definition": "Text sizing that varies with an available dimension within defined bounds.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Focus management",
+    "definition": "Deliberately placing and restoring keyboard focus when the interface changes.",
+    "source_ids": [
+      "WEB-004"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Focus trap",
+    "definition": "Confinement of keyboard focus; appropriate within a modal but harmful when no exit is provided.",
+    "source_ids": [
+      "WEB-004"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Forced colors",
+    "definition": "A user/environment-controlled palette that can alter page colors and decoration.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Friction",
+    "definition": "Effort or delay in a flow; can be needless burden or useful review at consequential decisions.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Gestalt grouping",
+    "definition": "Perceptual organisation through interacting cues",
+    "boundary": "Cues can conflict; HUM-008",
+    "source_ids": [
+      "HUM-008"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Guardrail metric",
+    "definition": "Outcome a proposed improvement must not unduly harm",
+    "boundary": "Policy; set consequences explicitly",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "HCI",
+    "definition": "Study and design of human interaction with computing systems.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Headless",
+    "definition": "behavior with minimal or no prescribed visual styling.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "HEART",
+    "definition": "Goal-linked user-experience measurement framework",
+    "boundary": "Select relevant dimensions; HUM-027",
+    "source_ids": [
+      "HUM-027"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Heuristic evaluation",
+    "definition": "Expert inspection using usability principles",
+    "boundary": "Findings require context; HUM-011",
+    "source_ids": [
+      "HUM-011"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Hick–Hyman law",
+    "definition": "Choice-reaction relationship involving uncertainty",
+    "boundary": "Not a menu-item quota; HUM-006",
+    "source_ids": [
+      "HUM-006"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "HID",
+    "definition": "Human interface device in hardware contexts; clarify when a brief instead means input/interaction design.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "HMI",
+    "definition": "Operator interface to a machine or process; critical domains require specialist constraints.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Human in the loop",
+    "definition": "A person participates at a defined decision point; specify actual authority and workload.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Hydration",
+    "definition": "Attaching client behavior/state to existing rendered markup in frameworks that use this approach.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Idempotence",
+    "definition": "Repeated identical requests have the same intended effect as one request.",
+    "source_ids": [
+      "WEB-035"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Independent success",
+    "definition": "Completion without facilitator assistance",
+    "boundary": "Define before observation",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Inert",
+    "definition": "Content unavailable for interaction while, for example, a modal dialog is active.",
+    "source_ids": [
+      "WEB-004"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Information architecture",
+    "definition": "Organisation, relationships and retrieval paths",
+    "boundary": "Test against actual tasks",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Information scent",
+    "definition": "Cues suggesting a route's goal relevance",
+    "boundary": "Model has context limits; HUM-012",
+    "source_ids": [
+      "HUM-012"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "INP",
+    "definition": "Interaction to Next Paint: responsiveness metric covering qualifying interactions over a visit.",
+    "source_ids": [
+      "WEB-022"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Internationalization",
+    "definition": "Preparing structures and code to support varied languages and locale rules.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Intrinsic layout",
+    "definition": "Layout that responds to content and available space without enumerating every device.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Job story",
+    "definition": "Situation, motivation and desired outcome",
+    "boundary": "Validate the proposed motivation",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "JTBD",
+    "definition": "Progress sought under particular circumstances",
+    "boundary": "Framing, not mind-reading; HUM-002",
+    "source_ids": [
+      "HUM-002"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "KISS",
+    "definition": "Choose the smallest sufficient design",
+    "boundary": "uiMOS policy, not minimalism",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "LCP",
+    "definition": "Largest Contentful Paint: a loading metric concerning the largest visible image or text block.",
+    "source_ids": [
+      "WEB-023"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Literal request",
+    "definition": "Explicitly requested feature or action",
+    "boundary": "Preserve while investigating intent",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Live status",
+    "definition": "Programmatically exposed update that can be announced without moving keyboard focus.",
+    "source_ids": [
+      "WEB-025"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Localization",
+    "definition": "Adapting content and behavior for a particular language/locale context.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Logical property",
+    "definition": "CSS property expressed by writing-mode axes such as inline/block instead of fixed left/right.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Mental model",
+    "definition": "Person's understanding of system behaviour",
+    "boundary": "Investigate; never infer from demographics",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Microcopy",
+    "definition": "Short interface instructions and feedback",
+    "boundary": "Correctness precedes charm",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Microinteraction",
+    "definition": "A small event-state-feedback sequence around a focused action.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "North-star metric",
+    "definition": "A chosen primary product outcome indicator; protect against harmful proxy optimization.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Occam's razor",
+    "definition": "Parsimony when comparing explanations",
+    "boundary": "Not an aesthetic rule; HUM-003",
+    "source_ids": [
+      "HUM-003"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "OKLCH",
+    "definition": "A cylindrical representation of Oklab color; not a substitute for WCAG contrast computation.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Optical alignment",
+    "definition": "Adjusting apparent alignment rather than relying only on geometric boxes.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Optimistic UI",
+    "definition": "Proposed pattern that presents a tentative update before authoritative success, with explicit reconciliation.",
+    "source_ids": [],
+    "status": "DESIGN_VOCABULARY",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Optimistic update",
+    "definition": "UI provisionally reflects a requested change before authoritative completion; needs reconciliation.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Participatory design",
+    "definition": "Affected people influence design decisions",
+    "boundary": "Specify actual decision authority; HUM-018",
+    "source_ids": [
+      "HUM-018"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Pattern drift",
+    "definition": "implementation departs from an established interaction convention even while components match.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Pointer capture",
+    "definition": "Routing a pointer's subsequent events to a chosen element during an interaction.",
+    "source_ids": [
+      "WEB-020"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Popover",
+    "definition": "Non-modal top-layer content exposed through a standard API or declarative attributes.",
+    "source_ids": [
+      "WEB-011"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Positionality",
+    "definition": "Researcher's standpoint and influence",
+    "boundary": "Critical lens; HUM-031",
+    "source_ids": [
+      "HUM-031"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Practical significance",
+    "definition": "Effect large enough to matter operationally",
+    "boundary": "Distinct from statistical significance",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Preference test",
+    "definition": "A comparison of expressed preference; does not alone establish task performance.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Primitive",
+    "definition": "a lower-level building block used to construct a richer component.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Progressive autonomy",
+    "definition": "Delegation changes with demonstrated capability and authorized scope, with inspectable boundaries.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Progressive disclosure",
+    "definition": "Revealing detail when it becomes relevant",
+    "boundary": "Keep task-critical information discoverable",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Progressive enhancement",
+    "definition": "Providing a usable base experience and adding supported capabilities above it.",
+    "source_ids": [
+      "WEB-030"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Provenance",
+    "definition": "origin, version and transformation history of reused material.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Proxy metric",
+    "definition": "a measurable substitute for the actual goal; appearance similarity and component count can both be misleading proxies.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Pseudolocalization",
+    "definition": "Synthetic text changes that expose expansion/direction/layout defects; not translation validation.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Qualitative signal",
+    "definition": "an account that can reveal a mechanism or question without establishing population prevalence.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Randomisation unit",
+    "definition": "Entity assigned to an experimental condition",
+    "boundary": "Match interference and analysis; HUM-028",
+    "source_ids": [
+      "HUM-028"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Reduced motion",
+    "definition": "User preference to remove, reduce or replace non-essential animated movement.",
+    "source_ids": [
+      "WEB-019"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Reflow",
+    "definition": "Adapting content to available space without losing information or requiring unnecessary two-dimensional scrolling.",
+    "source_ids": [
+      "WEB-017"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Registry",
+    "definition": "a distribution index for reusable components or related resources.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Rival explanation",
+    "definition": "Alternative mechanism accounting for an observation",
+    "boundary": "Seek a discriminating test",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Round-trip fidelity",
+    "definition": "how well meaning and structure survive transformations between tools.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Scroll timeline",
+    "definition": "An animation timeline driven by scroll progress instead of ordinary elapsed time.",
+    "source_ids": [
+      "WEB-015"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Semantic color",
+    "definition": "Color named by role such as warning or surface rather than raw hue.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Semantic HTML",
+    "definition": "Markup whose meaning matches the content or action.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Semantic token",
+    "definition": "a token named for a role such as error text rather than a raw color.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Server rendering",
+    "definition": "Producing initial interface markup on a server; not by itself a performance guarantee.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Service blueprint",
+    "definition": "A map connecting user-facing steps with backstage processes and dependencies.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Severity",
+    "definition": "Consequence of a failure in its task context, considered with reach and recoverability.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Showcase bias",
+    "definition": "selection toward attractive demos rather than maintained, adverse-state or long-running workflows.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Signifier",
+    "definition": "Perceivable cue indicating possible action",
+    "boundary": "May promise an action incorrectly",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Skeleton",
+    "definition": "A loading placeholder resembling the anticipated content structure.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Slot/composition",
+    "definition": "supplying another element or component inside a behavior contract.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Source available",
+    "definition": "inspectable source with rights that may differ from an open-source license.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Stale data",
+    "definition": "Data whose freshness no longer satisfies the task contract.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "State machine",
+    "definition": "A proposed explicit model of states, events, permitted transitions and effects.",
+    "source_ids": [],
+    "status": "DESIGN_VOCABULARY",
+    "boundary": "Read source scope and relevant platform chapter.",
+    "alternate_definition": "explicit states and permitted transitions for interaction behavior."
+  },
+  {
+    "term": "Subgrid",
+    "definition": "Nested grid that uses parent grid tracks for coordinated alignment.",
+    "source_ids": [
+      "WEB-009"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "SUS",
+    "definition": "Standard questionnaire score about perceived usability",
+    "boundary": "Score is not a percentage; HUM-026",
+    "source_ids": [
+      "HUM-026"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Synthetic participant",
+    "definition": "Model-generated simulation of a possible response",
+    "boundary": "Hypothesis, never observed human evidence",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Task analysis",
+    "definition": "Decomposition of activity, decisions and dependencies",
+    "boundary": "Include exceptions and recovery",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Task success rate",
+    "definition": "Proportion meeting a predefined task success criterion and denominator.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Taxonomy",
+    "definition": "Named classification structure",
+    "boundary": "Classification need not equal navigation",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Tesler's law",
+    "definition": "Lens on who handles complexity",
+    "boundary": "Practitioner heuristic; HUM-004",
+    "source_ids": [
+      "HUM-004"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Think-aloud",
+    "definition": "Participant verbalisation during task execution",
+    "boundary": "Consider effects on behaviour and timing",
+    "source_ids": [],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Tree testing",
+    "definition": "Testing retrieval through a proposed hierarchy, usually with presentation stripped back.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Typographic scale",
+    "definition": "A set of text sizes and roles, chosen for content and task.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "UI",
+    "definition": "Interface controls, content and presentation through which a person interacts with a system.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Uncontrolled state",
+    "definition": "the component manages its own value, usually with initialization inputs.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Usability test",
+    "definition": "Observation of people attempting realistic tasks",
+    "boundary": "No population prevalence by default; HUM-024",
+    "source_ids": [
+      "HUM-024"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "User intent",
+    "definition": "Outcome sought in particular circumstances",
+    "boundary": "Infer provisionally; HUM-001",
+    "source_ids": [
+      "HUM-001"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "UX",
+    "definition": "The experience of pursuing goals through a product or service in context.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "View transition",
+    "definition": "Animated visual continuity between document or application views.",
+    "source_ids": [
+      "WEB-014"
+    ],
+    "status": "SOURCE_SUPPORTED_DEFINITION",
+    "boundary": "Read source scope and relevant platform chapter."
+  },
+  {
+    "term": "Virtualization",
+    "definition": "Rendering a relevant subset of a large collection while preserving access to its meaningful content.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Visual hierarchy",
+    "definition": "Relative emphasis that helps people perceive structure and priority.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "Visual regression",
+    "definition": "comparison of rendered output against an accepted baseline.",
+    "boundary": "Working terminology; use the associated chapter for evidence.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  },
+  {
+    "term": "WEIRD",
+    "definition": "Western, Educated, Industrialised, Rich, Democratic sampling shorthand",
+    "boundary": "Generalisation caution; HUM-020",
+    "source_ids": [
+      "HUM-020"
+    ],
+    "status": "SOURCE_LINKED_OR_UIMOS_POLICY"
+  },
+  {
+    "term": "Whitespace",
+    "definition": "Unoccupied visual space that can separate or group information; not a goal to maximize.",
+    "boundary": "Working definition. Consult relevant chapter; verify technical claims before implementation.",
+    "source_ids": [],
+    "status": "WORKING_DEFINITION"
+  }
+]

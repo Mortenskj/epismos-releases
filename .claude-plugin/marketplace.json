@@ -121,6 +121,16 @@
       "name": "searchmos",
       "source": "./plugins/searchmos",
       "description": "Skarpere researchprompts, kildebaseret research og efterprøvning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed."
+    },
+    {
+      "name": "soundmos",
+      "source": "./plugins/soundmos",
+      "description": "Platform-agnostisk musikværksted med Auto, Mormor, Producer og valgfri Studio Vault med verificeret SAVE/RESUME."
+    },
+    {
+      "name": "uimos",
+      "source": "./plugins/uimos",
+      "description": "Evidence-informed UI/UX design, implementation and review with an October 2026 research snapshot and an AI-facing handbook."
     }
   ]
 }

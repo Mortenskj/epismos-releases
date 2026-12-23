@@ -1,0 +1,12 @@
+interface:
+  display_name: "soundMOS"
+  short_description: "Musikværksted med Auto, Mormor og Producer"
+  default_prompt: "Brug $soundmos til min musik. Match mit niveau, bevar locks og gem kun ved et konkret gemmeønske."
+  icon_small: "./assets/mos-copper-icon-128.png"
+  icon_large: "./assets/mos-copper-icon-512.png"
+  brand_color: "#B7643B"
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

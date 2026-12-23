@@ -1,0 +1,257 @@
+verified_at: '2026-09-27'
+rule: Capability documentation does not establish user-account access or optimal workflow.
+  Reverify FAST_MOVING fields after material releases.
+platforms:
+  suno:
+    current_product: v6 family
+    models:
+    - v6
+    - v6-wild
+    - v6-mini
+    status: CURRENT
+    primary_sources:
+    - id: SRC-SUNO-V6
+      title: Introducing v6
+      url: https://about.suno.com/release-notes/introducing-v6
+      verified_at: '2026-09-27'
+    - id: SRC-SUNO-V6-FAQ
+      title: v6 FAQ
+      url: https://help.suno.com/en/articles/13924481
+      verified_at: '2026-10-24'
+    - id: SRC-SUNO-NEW
+      title: What's new in v6?
+      url: https://help.suno.com/en/articles/13924801
+      verified_at: '2026-09-27'
+    capabilities:
+      full_song_generation: true
+      custom_lyrics: true
+      multimodal_inputs:
+      - text
+      - audio
+      - image
+      - video
+      local_edit: true
+      replace_section: true
+      extend: true
+      cover: true
+      stems: paid; up to 12 in Auto Split
+      midi: Studio-created songs; Premier download
+      max_single_generation: up to 8 minutes
+      variety_slider: documented; 0 retains full style-tag control
+      max_mode: documented in v6 FAQ; higher credit use; provider positions for longer/reference-sensitive work, not a universal quality guarantee
+    input_architecture: Simple/Custom creation plus v6 multimodal prompting; adapter
+      must not treat sliders/tags as universal AI-music syntax.
+    documented_constraints:
+    - v6 and v6-wild paid; v6-mini all plans
+    - download limits/plan rules are mutable
+    revalidation_triggers:
+    - new model family
+    - editing UI/model change
+    - download/plan change
+  mureka:
+    current_product: Mureka V9.5 / Mureka tools / Mureka Co
+    status: CURRENT_WITH_ONE_CONFLICT
+    primary_sources:
+    - id: SRC-MUREKA-V95
+      title: What Changed in the Mureka V9.5 Model?
+      url: https://www.mureka.ai/blog_en/mureka-v9-5-model-changes.html
+      verified_at: '2026-09-27'
+    - id: SRC-MUREKA-FEAT
+      title: What Features Does Mureka Have?
+      url: https://www.mureka.ai/blog_en/mureka-features.html
+      verified_at: '2026-09-27'
+    - id: SRC-MUREKA-KNOW
+      title: Knowledge
+      url: https://www.mureka.ai/knowledge_en.html
+      verified_at: '2026-09-27'
+    capabilities:
+      full_song_generation: true
+      audio_reference: true
+      remix: true
+      extend: true
+      local_edit: true
+      voice_clone: true
+      splitter: up to 12 tracks depending on detection
+      midi_export: true
+      image_video_soundtrack: true
+    input_architecture: Natural language + platform UI/workflows; Mureka Co exposes
+      conversational orchestration.
+    documented_constraints:
+    - Voice Clone requires detected vocals in input
+    - Local Edit recommended 4-32 bars in current knowledge page
+    - exact DAW host support has conflicting current surfaces; do not promise Reaper
+    revalidation_triggers:
+    - new Mureka model
+    - Mureka Co compatibility page update
+  google_lyria:
+    current_product: Lyria 3.5
+    status: CURRENT
+    primary_sources:
+    - id: SRC-LYRIA35
+      title: Lyria 3.5
+      url: https://ai.google.dev/gemini-api/docs/models/lyria-3.5
+      verified_at: '2026-09-27'
+    - id: SRC-LYRIA-GEN
+      title: Generate music with Lyria 3.5
+      url: https://ai.google.dev/gemini-api/docs/music-generation
+      verified_at: '2026-09-27'
+    capabilities:
+      inputs:
+      - text
+      - image
+      outputs:
+      - MP3 audio
+      - lyrics
+      sample_rate: 44.1 kHz stereo
+      full_song_structure: true
+    input_architecture: Text/image music generation through Gemini API/AI Studio;
+      audio input not currently listed.
+    documented_constraints:
+    - Duration described as a couple of minutes and prompt-controllable; do not freeze
+      older 3-minute claim
+    revalidation_triggers:
+    - model index update
+  google_lyria_realtime:
+    current_product: Lyria RealTime
+    status: EXPERIMENTAL
+    primary_sources:
+    - id: SRC-LYRIA-RT
+      title: Real-time music generation using Lyria RealTime
+      url: https://ai.google.dev/gemini-api/docs/realtime-music-generation
+      verified_at: '2026-09-27'
+    capabilities:
+      realtime_streaming: true
+      interactive_steering: true
+      instrumental_music: true
+      transport: persistent bidirectional WebSocket
+    input_architecture: Real-time weighted/interactive steering; separate from Lyria
+      3.5 song workflow.
+    documented_constraints:
+    - experimental
+    - instrumental focus
+    revalidation_triggers:
+    - graduation from experimental
+    - API/control changes
+  eleven_music:
+    current_product: Music v2.5 (Music v2 also available)
+    status: CURRENT
+    primary_sources:
+    - id: SRC-EL-MUSIC
+      title: Music overview
+      url: https://elevenlabs.io/docs/eleven-creative/products/music
+      verified_at: '2026-09-27'
+    - id: SRC-EL-PLAN
+      title: Composition plans
+      url: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans
+      verified_at: '2026-09-27'
+    - id: SRC-EL-INPAINT
+      title: Music inpainting
+      url: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/inpainting
+      verified_at: '2026-09-27'
+    - id: SRC-EL-AUDIOREF
+      title: Eleven Music - Audio Reference
+      url: https://elevenlabs.io/docs/overview/capabilities/music
+      verified_at: '2026-09-27'
+    capabilities:
+      text_prompt: true
+      composition_plans: true
+      audio_reference: true
+      inpainting: true
+      multilingual_vocals: true
+      max_plan_duration: 10 minutes
+      max_chunks: 30
+    input_architecture: Use text prompt OR composition plan; plans use chunk text/lyrics/styles/durations/context
+      adherence.
+    documented_constraints:
+    - prompt and composition_plan mutually exclusive
+    - Audio Reference rights/compliance screening
+    revalidation_triggers:
+    - new model version
+    - plan schema change
+  stable_audio:
+    current_product: Stable Audio 3.0 family; Stable Audio 2.5 also documented in
+      API
+    status: CURRENT_VERSION_SPLIT
+    primary_sources:
+    - id: SRC-STABLE-30
+      title: Meet Stable Audio 3.0
+      url: https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models
+      verified_at: '2026-09-27'
+    - id: SRC-STABLE-API
+      title: Stability AI Developer Platform - Audio API
+      url: https://platform.stability.ai/docs/api-reference
+      verified_at: '2026-09-27'
+    capabilities:
+      stable_audio_3_0:
+        variable_length: up to 6 minutes
+        open_weights:
+        - Small
+        - Medium
+        api_enterprise: Large
+      stable_audio_2_5:
+        text_to_audio: true
+        audio_to_audio: true
+        inpaint: true
+        duration: up to 3 minutes
+        sample_rate: 44.1 kHz stereo
+    input_architecture: Natural-language text and model-scoped audio workflows.
+    documented_constraints:
+    - Do not merge 2.5 and 3.0 specs
+    - blanket no-vocal claim not verified
+    revalidation_triggers:
+    - API model replacement
+    - 3.0 API docs change
+  udio:
+    current_product: Udio transition service
+    models:
+    - v1
+    - v1.5
+    - v1.5 Allegro
+    status: CURRENT_TRANSITION
+    primary_sources:
+    - id: SRC-UDIO-WMG
+      title: Udio - Warner Music Group partnership
+      url: https://help.udio.com/en/articles/12874375-udio-warner-music-group-wmg-partnership
+      verified_at: '2026-09-27'
+    - id: SRC-UDIO-UMG
+      title: Changes associated with the UMG partnership
+      url: https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership
+      verified_at: '2026-09-27'
+    - id: SRC-UDIO-STYLES
+      title: Styles
+      url: https://help.udio.com/en/articles/11003046-styles
+      verified_at: '2026-09-27'
+    - id: SRC-UDIO-AUDIO
+      title: Create Music with Your Own Audio
+      url: https://help.udio.com/en/articles/10754328-create-music-with-your-own-audio
+      verified_at: '2026-09-27'
+    - id: SRC-UDIO-EXTEND
+      title: Extend Your Song
+      url: https://help.udio.com/en/articles/10732568-extend-your-song
+      verified_at: '2026-09-27'
+    - id: SRC-UDIO-REMIX
+      title: Remixing Your Music
+      url: https://help.udio.com/en/articles/10694179-remixing-your-music
+      verified_at: '2026-09-27'
+    capabilities:
+      create: true
+      extend: true
+      remix: true
+      styles: true
+      audio_upload_workflows:
+      - extend
+      - inpaint
+      - session
+      - remix
+      - style
+      downloads: audio/video/stems disabled during current transition
+    input_architecture: Prompt-based creation plus model-/feature-specific editing/reference
+      workflows.
+    documented_constraints:
+    - Transition ToS/current licensing state
+    - downloads disabled
+    - mobile feature set differs from web
+    revalidation_triggers:
+    - next-generation licensed service launch
+    - download policy change
+    - model lineup change

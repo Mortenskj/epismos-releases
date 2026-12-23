@@ -1,0 +1,25 @@
+{
+  "interface": {
+    "displayName": "uiMOS",
+    "shortDescription": "Design, build and audit UI",
+    "longDescription": "Turn user intent into coherent, working interfaces. Includes scoped guidance on visual design, responsive layout, accessibility, interaction states, AI control, human context, open-source tools and verification. Uses a dated October 2026 evidence snapshot and rechecks changing facts when needed.",
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use uiMOS to design and build this interface around its main user task.",
+      "Audit this UI with uiMOS, repair the most consequential problems, and verify the critical journey.",
+      "Use uiMOS to choose a practical UI approach and explain its evidence, tradeoffs and limits."
+    ],
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png"
+  },
+  "name": "uimos",
+  "version": "0.2.0",
+  "description": "Evidence-informed UI/UX design, implementation and review with an October 2026 research snapshot and an AI-facing handbook.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

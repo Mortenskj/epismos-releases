@@ -1,0 +1,17 @@
+{
+  "base_version": "example-1",
+  "symptom": "one phrase loses stress",
+  "evidence_basis": "user_report",
+  "preserve": [
+    "meaning",
+    "composition",
+    "voice_roles"
+  ],
+  "allowed_delta": [
+    "target-language wording of one phrase"
+  ],
+  "candidate_version": "example-1-test-a",
+  "acceptance": "source stress and target stress fit actual phrase; no unintended meaning change",
+  "next_evidence": "listen to that occurrence or review supplied note map",
+  "write_authorized": false
+}

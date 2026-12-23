@@ -1,0 +1,25 @@
+{
+  "song_id": "example-song",
+  "working_version": "draft-1",
+  "language": "en",
+  "task": "revise_chorus",
+  "adaptation_mode": "original",
+  "selected_reference": null,
+  "reference_candidates": [],
+  "decisions": [
+    {
+      "field": "chorus_hook",
+      "value": "user-selected phrase",
+      "status": "SELECTED",
+      "source": "user message: replace this example before use"
+    }
+  ],
+  "allowed_changes": [
+    "/lyrics/chorus"
+  ],
+  "music_evidence": {
+    "audio_observed": false,
+    "notation_observed": false
+  },
+  "external_write_authorized": false
+}

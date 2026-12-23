@@ -47,6 +47,8 @@ These plugins are packaged for Claude Code and Codex. Each README holds the inst
 | [reverseMOS](https://mortenskj.github.io/epismos-releases/plugins/reversemos/) | reverseMOS adapts existing software or a workflow into something you can use, by integration, extension, source reuse or reconstruction. | [README](plugins/reversemos/) |
 | [reviewMOS](https://mortenskj.github.io/epismos-releases/plugins/reviewmos/) | reviewMOS reviews HTML, text, images and instructions. Each reviewer looks at one question and ties its findings to the material. | [README](plugins/reviewmos/) |
 | [searchMOS](https://mortenskj.github.io/epismos-releases/plugins/searchmos/) | searchMOS writes sharper research prompts, answers questions from sources, and checks finished research reports, with counter-evidence and clear uncertainty. | [README](plugins/searchmos/) |
+| [soundMOS](https://mortenskj.github.io/epismos-releases/plugins/soundmos/) | soundMOS takes a song from idea and lyrics to composition, vocals, arrangement and a clear brief for music-AI tools, and repairs only the weakest layer. | [README](plugins/soundmos/) |
+| [uiMOS](https://mortenskj.github.io/epismos-releases/plugins/uimos/) | uiMOS turns user intent into a working web or app interface: visual design, layout, accessibility, interaction states and checks of the result. | [README](plugins/uimos/) |
 
 ## Plugin catalogue
 

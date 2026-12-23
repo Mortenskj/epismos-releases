@@ -1,0 +1,8 @@
+interface:
+  display_name: uiMOS
+  short_description: Design, build and audit useful UI
+  default_prompt: Use $uimos to improve this interface around the user task, implement the changes, and verify the critical journey.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: true

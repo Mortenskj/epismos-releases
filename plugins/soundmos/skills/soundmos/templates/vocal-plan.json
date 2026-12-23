@@ -1,0 +1,64 @@
+{
+  "mic": "clean",
+  "excludes": [
+    "male_backing_vocals",
+    "choir",
+    "mic_distortion"
+  ],
+  "sections": [
+    {
+      "id": "chorus_1",
+      "must_be_sung": true,
+      "roles": [
+        {
+          "voice": "male",
+          "role": "lead",
+          "delivery": "sung"
+        }
+      ]
+    },
+    {
+      "id": "chorus_2",
+      "must_be_sung": true,
+      "roles": [
+        {
+          "voice": "male",
+          "role": "lead",
+          "delivery": "sung"
+        },
+        {
+          "voice": "female",
+          "role": "harmony",
+          "delivery": "sung"
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "must_be_sung": true,
+      "roles": [
+        {
+          "voice": "female",
+          "role": "lead",
+          "delivery": "sung"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "must_be_sung": true,
+      "roles": [
+        {
+          "voice": "male",
+          "role": "lead",
+          "delivery": "sung"
+        },
+        {
+          "voice": "female",
+          "role": "lead",
+          "delivery": "sung"
+        }
+      ]
+    }
+  ]
+}

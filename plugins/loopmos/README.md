@@ -1,4 +1,4 @@
-# loopMOS 0.6.6
+# loopMOS 0.6.7
 
 loopMOS runs bounded loops where each round uses the feedback from the one before: an exact number of rounds, or until agreed checks pass.
 

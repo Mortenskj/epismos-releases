@@ -1,0 +1,24 @@
+{
+  "required_units": [
+    "relationship",
+    "action",
+    "negation_or_choice"
+  ],
+  "units": {
+    "relationship": {
+      "anchor": "replace with actual line",
+      "reviewer_basis": "manual comparison to approved meaning"
+    },
+    "action": {
+      "anchor": "replace with actual line",
+      "reviewer_basis": "manual comparison to source"
+    },
+    "negation_or_choice": {
+      "anchor": "replace with actual line",
+      "reviewer_basis": "check both permission and negation"
+    }
+  },
+  "new_fiction": [],
+  "meaning_changed": false,
+  "warning": "Placeholders are not valid evidence. Anchors prove text presence, not entailment. Review actual meanings."
+}

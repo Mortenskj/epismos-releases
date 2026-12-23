@@ -1,0 +1,52 @@
+{
+  "task": "Improve the account recovery form",
+  "actor": "A returning customer who cannot sign in",
+  "outcome": "Request a recovery message and understand what happens next",
+  "constraints": [
+    "Use existing form components",
+    "Avoid disclosing whether an account exists"
+  ],
+  "primary_journey": [
+    "Enter email address",
+    "Submit request",
+    "Read confirmation and recovery options"
+  ],
+  "evidence_class": "assumed",
+  "states": [
+    {
+      "name": "ready",
+      "feedback": "Labeled email field and request action",
+      "recovery": "Edit the address before sending"
+    },
+    {
+      "name": "invalid",
+      "feedback": "Inline format error linked to the email field",
+      "recovery": "Correct the email address and retry"
+    },
+    {
+      "name": "sending",
+      "feedback": "Request progress is announced",
+      "recovery": "Preserve the address and show unknown completion after timeout; offer retry only under the service's duplicate-safe and rate-limited request policy."
+    },
+    {
+      "name": "complete",
+      "feedback": "Neutral confirmation with next steps",
+      "recovery": "Correct the address or request another message after the stated interval"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Keyboard operation",
+      "status": "NOT_TESTED"
+    },
+    {
+      "name": "Error announcement",
+      "status": "NOT_TESTED"
+    },
+    {
+      "name": "Chart data alternative",
+      "status": "NOT_APPLICABLE",
+      "reason": "This proposed form contains no chart"
+    }
+  ]
+}

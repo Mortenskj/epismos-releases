@@ -1,0 +1,12 @@
+interface:
+  display_name: "soundMOS Vault"
+  short_description: "Gem og genoptag godkendt musik med readback"
+  default_prompt: "Brug $soundmos-vault til min SAVE/RESUME-opgave. Verificér målroot og faktisk readback."
+  icon_small: "./assets/mos-copper-icon-128.png"
+  icon_large: "./assets/mos-copper-icon-512.png"
+  brand_color: "#B7643B"
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true
