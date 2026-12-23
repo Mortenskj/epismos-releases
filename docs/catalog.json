@@ -17,9 +17,9 @@
     },
     "epismos": {
       "status": "stable",
-      "version": "0.6.5",
-      "sha256": "f9ddddd3fea27fa4530ac22ddd7eee8ef0f2e8901a9ee371957cd4e70bb6425c",
-      "file": "epismos-0.6.5.zip",
+      "version": "0.6.6",
+      "sha256": "8a5846ba3e09bc7a35f0e76ab902a070262faa0ce110a85b3594c33958522cb1",
+      "file": "epismos-0.6.6.zip",
       "clients": "Claude Code, Codex"
     },
     "expertmos": {
