@@ -14,7 +14,7 @@ Use an explicit top-level `OPERATION: transform`, `execute`, `audit`, `inspect` 
 | Operation | Read and apply |
 | --- | --- |
 | workflow / kortlæg en arbejdsgang eller lav et produkt-, brand- eller animationsstoryboard | [Workflowkortets seks spørgsmål og storyboardforløbet](references/workflow.md). Kortlægning alene stopper ved kortet. En direkte storyboardbestilling giver mandat til storyboardet. |
-| transform / promptMOS | [promptMOS](references/promptmos_current_v1.txt); transform only, then stop |
+| transform / promptMOS | [promptMOS](references/promptmos_current_v1.txt); transform only, then stop. When the finished prompt is in English, use the names `[GOAL AND CONTEXT]`, `[CONSTRAINTS]`, `[OUTPUT FORMAT]`, `[SOURCE DATA]`, in that order, instead of the four Danish names in the baseline and integration.md; every rule about a Danish section applies to its English counterpart. All other languages keep the Danish names. Never mix the two sets |
 | execute / episMOS | [standard baseline](references/epismos_custom_gpt_standard.txt); use [compact](references/epismos_custom_gpt_compact.txt) only if the owner chooses it |
 | audit / UBMA, 2-Line or Minimal, Danish | Read the requested layer in the [Danish short reference](references/ubmamos_quick_reference.md) |
 | audit / UBMA, 2-Line or Minimal, English | Read the requested layer in the [English short reference](references/ubma_short_en.md) |

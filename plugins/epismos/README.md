@@ -1,4 +1,4 @@
-# episMOS 0.6.5
+# episMOS 0.6.6
 
 episMOS turns a request into a clear prompt, runs bounded UBMA audits of a plan or text, and points to the MOS plugin that fits a task.
 
