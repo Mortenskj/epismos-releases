@@ -20,7 +20,9 @@ python "$SKILL_DIR/scripts/from_drawings.py" pose1.png pose2.png pose3.png --out
 
 It removes a flat background from the outside in, keeps the height of each pose
 in the picture, and writes frames, `draft/animation-NAME.png` (an animated PNG),
-`draft/preview.html` and a DRAFT ZIP. It redraws nothing. `enclosed_background_pixels`
+`draft/preview.html` and a DRAFT ZIP. Above 64 million pixels in one animation
+the animated PNG is left out to save memory (`"animation": null`); the preview
+still plays. It redraws nothing. `enclosed_background_pixels`
 above 0 means background colour is left inside the drawing, for example between
 an arm and the body: look, and use `--holes` only if it is not part of the
 drawing. A photo or a patterned background is refused. Look at the edges and

@@ -136,7 +136,7 @@ def build(sources, output, *, poses=None, name='animation', timing=(120,), backg
     archive = bundle.zip_new(output / f'{name}-DRAFT.zip', files)
     return {'status': 'DRAFT', 'geometry_ok': preview['geometry_ok'], 'poses': len(cells), 'canvas': canvas,
             'lift_px': lift, 'pictures': [note for _, note in cut],
-            'animation': str(output / 'draft' / f'animation-{name}.png'),
+            'animation': None if preview['animated_png_skipped_too_large'] else str(output / 'draft' / f'animation-{name}.png'),
             'preview': str(output / 'draft' / 'preview.html'), 'zip': archive['path'],
             'visual_review': 'NOT_RUN'}
 

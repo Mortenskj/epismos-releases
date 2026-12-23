@@ -117,11 +117,18 @@ def contact_sheet(output:Path,manifest:dict,frame_bytes:dict) -> None:
         draw.text((x+4,y+150),f'{sid[:17]} / {i+1}',fill='black')
     sheet.save(output,format='PNG')
 
-def animation_file(output:Path,frames:list[bytes],timing:list[int],loop:bool) -> None:
-    """One animated PNG with full transparency; browsers and most picture viewers play it."""
+ANIMATION_PIXELS=64_000_000  # every frame of one state is decoded at once: 4 bytes a pixel, 256 MB
+
+def animation_file(output:Path,frames:list[bytes],timing:list[int],loop:bool) -> bool:
+    """One animated PNG with full transparency; browsers and most picture viewers play it.
+
+    False, and no file, when the frames together are too large to hold decoded."""
     import io
-    images=[Image.open(io.BytesIO(body)).convert('RGBA') for body in frames]
+    opened=[Image.open(io.BytesIO(body)) for body in frames]  # reads the size only
+    if sum(image.width*image.height for image in opened)>ANIMATION_PIXELS:return False
+    images=[image.convert('RGBA') for image in opened]
     images[0].save(output,format='PNG',save_all=True,append_images=images[1:],duration=timing,loop=0 if loop else 1,disposal=1,blend=0)
+    return True
 
 def make_preview(root:Path,character_path:str,target:str,output:Path) -> dict:
     root=Path(root).resolve();output=Path(output)
@@ -134,11 +141,12 @@ def make_preview(root:Path,character_path:str,target:str,output:Path) -> dict:
     write_json(output/'petmos.animation.json',manifest);write_json(output/'technical-qa.json',report)
     (output/'preview.html').write_text(preview_html(manifest,dict(files)),encoding='utf8')
     contact_sheet(output/'contact-sheet.png',manifest,dict(files))
+    skipped=[]
     for state in manifest['states']:
-        if len(state['frames'])>1:animation_file(output/f"animation-{state['id']}.png",[dict(files)[f['path']] for f in state['frames']],state['timing_ms'],state['loop'])
+        if len(state['frames'])>1 and not animation_file(output/f"animation-{state['id']}.png",[dict(files)[f['path']] for f in state['frames']],state['timing_ms'],state['loop']):skipped.append(state['id'])
     index={'schema':'petmos.package-index/1','status':'DRAFT','files':[q.file_ref(output,p.relative_to(output).as_posix()) for p in sorted(output.rglob('*')) if p.is_file()]}
     write_json(output/'package-index.json',index)
-    return {'status':'DRAFT','geometry_ok':report['ok'],'index_sha256':q.digest((output/'package-index.json').read_bytes()),'path':str(output),'visual_review':'NOT_RUN','runtime_acceptance':'NOT_RUN'}
+    return {'status':'DRAFT','geometry_ok':report['ok'],'animated_png_skipped_too_large':skipped,'index_sha256':q.digest((output/'package-index.json').read_bytes()),'path':str(output),'visual_review':'NOT_RUN','runtime_acceptance':'NOT_RUN'}
 
 def require_motion_ack(temporal,approval):
     """An unusual loop seam cannot be silently approved by generic PASS."""
