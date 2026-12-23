@@ -27,11 +27,13 @@ def propose(source:Path,poses:int,padding:int=4,min_gap:int=4)->dict:
  if len(bands)!=poses:
   return {'status':'NEEDS_MANUAL_CROP','reason':f'Found {len(bands)} nonempty column islands for {poses} poses; merged glows/sparks must be reviewed','observed_column_islands':bands,'approved':False,'source_sha256':px.ref(Path(source))['sha256']}
  crops=[];empty=[]
+ # One shared ground line: a per-pose lowest pixel would pull every jump down to the floor.
+ ground=a.getbbox()[3]
  for i,(left,right) in enumerate(bands):
   x0=max(0,left-padding);x1=min(w,right+padding)
   sub_bbox=a.crop((left,0,right,h)).getbbox()
   q.require(sub_bbox is not None,'Empty crop island')
-  y0=max(0,sub_bbox[1]-padding);y1=min(h,sub_bbox[3]+padding)
+  y0=max(0,sub_bbox[1]-padding);y1=min(h,ground+padding)
   if not (x0>0 and x1<w and y0>0 and y1<h):
    return {'status':'NEEDS_MANUAL_CROP','reason':'Candidate touches source edge; safe crop padding unavailable','approved':False}
   if i>0:
@@ -41,7 +43,7 @@ def propose(source:Path,poses:int,padding:int=4,min_gap:int=4)->dict:
    mid_start=last_right+padding;mid_end=left-padding
    empty.append([mid_start,0,mid_end,h])
   # Anchor is an estimate, not a validated foot/contact landmark.
-  crops.append({'box':[x0,y0,x1,y1],'reference_anchor':[int((left+right)//2),int(y1-padding)]})
+  crops.append({'box':[x0,y0,x1,y1],'reference_anchor':[int((left+right)//2),ground]})
  return {'status':'REVIEW_REQUIRED','schema':'petmos.crop-map/1', 'reviewed':False,
          'source_sha256':px.ref(Path(source))['sha256'],'crops':crops,'empty_regions':empty,
          'registration_policy':'reference_anchor_preserve_motion','shared_scale':1,

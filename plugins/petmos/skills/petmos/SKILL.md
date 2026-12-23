@@ -22,6 +22,7 @@ an image. Review is read-only; stop means stop.
 | Request | Route |
 |---|---|
 | One new look or explicit concept board | Create the requested still from the brief; get look approval before mass production. |
+| Finished drawings of the poses, on a flat or transparent background | Run `from_drawings.py` ([how](references/tools.md)); look at the result and deliver the animation, preview and ZIP. No queue or shot contract is needed. |
 | Existing character or ordinary animation | Inspect approved artwork; run `production.py next RUN`. |
 | Independent eyes, mouth, FX, a fixed base or denser layered motion | Read [layered animation](references/layered-animation.md); run `production.py next RUN --layered-spec SPEC --layered-output OUTPUT`. |
 | Continue/resume | Resolve saved files and use the matching next command. Reconcile unresolved or returned output before another generation. |

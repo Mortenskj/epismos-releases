@@ -1,4 +1,4 @@
-# designMOS 0.6.4
+# designMOS 0.6.5
 
 designMOS plans rooms and kitchens, protects a design you have already chosen, and improves a website one tested step at a time.
 

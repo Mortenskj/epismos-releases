@@ -1,4 +1,4 @@
-# petMOS 0.2.0
+# petMOS 0.2.1
 
 petMOS creates and animates a character from its brief or existing artwork, and delivers real frames, a playable preview and a ZIP.
 

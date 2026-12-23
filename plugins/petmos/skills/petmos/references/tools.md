@@ -9,6 +9,25 @@ included. Tests/receipts about host behavior are statements, not trusted oracles
 `RUN` is a new or resumed authorized directory. Keep snapshots and outputs
 inside it. Do not reconstruct unseen scripts from memory.
 
+## Finished drawings: one command
+
+When the user already has the poses, skip the production queue:
+
+```sh
+python "$SKILL_DIR/scripts/from_drawings.py" sheet.png --poses 4 --name hop --timing 140,110,160,110 --output NEW_FOLDER
+python "$SKILL_DIR/scripts/from_drawings.py" pose1.png pose2.png pose3.png --output NEW_FOLDER
+```
+
+It removes a flat background from the outside in, keeps the height of each pose
+in the picture, and writes frames, `draft/animation-NAME.png` (an animated PNG),
+`draft/preview.html` and a DRAFT ZIP. Above 64 million pixels in one animation
+the animated PNG is left out to save memory (`"animation": null`); the preview
+still plays. It redraws nothing. `enclosed_background_pixels`
+above 0 means background colour is left inside the drawing, for example between
+an arm and the body: look, and use `--holes` only if it is not part of the
+drawing. A photo or a patterned background is refused. Look at the edges and
+the motion before you deliver.
+
 ## 1. Resolve before starting again
 
 ```sh
@@ -20,7 +39,8 @@ retry blindly. GENERATED means inspect the existing image. ACCEPTED animation
 source means extract/register/preview. REVIEW_DELIVERY means inspect the saved
 playback. DELIVER_RELEASE means deliver existing files. PREPARE_AND_REVIEW_SHOT
 means a ready generation job—not permission to bypass review or reservation.
-DERIVE_EXISTING_PIXELS is a supplied-pixel task, not an image-generation task.
+DERIVE_EXISTING_PIXELS is a supplied-pixel task, not an image-generation task;
+for plain finished poses use the one command above.
 `--mode review` does not mutate; `--mode stop` performs no work.
 
 For new work, start with [the plan template](../templates/queue-plan.json), fill

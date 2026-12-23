@@ -1,4 +1,4 @@
-# vidMOS 0.3.0
+# vidMOS 0.3.1
 
 vidMOS directs a video from the brief to the finished cut: story, shot cards, editing of your own footage, review of takes and delivery.
 

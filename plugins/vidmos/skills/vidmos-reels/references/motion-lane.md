@@ -7,6 +7,8 @@ python scripts/motion_scene.py scene.json --validate-only
 python scripts/motion_scene.py scene.json --output review.mp4
 ```
 
+The script uses `chromium` or `google-chrome` from PATH, then the browser Playwright installed. Give another Chromium or Chrome with `--chromium PATH`.
+
 ## Input
 `schema_version:1`, local relative `source`, source `start` seconds, `duration` 0.2..12 seconds, exact `fps`, even output `size:[width,height]`, a concrete `purpose`, and `camera` with 2..24 ordered keys spanning time zero to duration. Each key has `time`, normalized upright-source `rect:[x,y,width,height]`, and incoming `ease` (`smooth` quintic, `linear`, or `ease-out`). All supported easing stays within the endpoint rectangles. Frame state is calculated from frame index/FPS, independent of real-time playback and seek order.
 

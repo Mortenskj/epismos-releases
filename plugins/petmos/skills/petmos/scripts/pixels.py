@@ -29,7 +29,7 @@ def load_rgba(path: Path) -> Image.Image:
     need(path.stat().st_size <= 64*1024*1024, 'Image file exceeds local limit')
     with Image.open(path) as im:
         need(im.width*im.height <= MAX_PIXELS, 'Image exceeds pixel budget')
-        need(im.mode == 'RGBA', 'Expected RGBA; do not silently hide an RGB/palette encoding error')
+        need(im.mode == 'RGBA', 'Expected RGBA; do not silently hide an RGB/palette encoding error. For finished drawings on a flat background use from_drawings.py')
         need(getattr(im, 'n_frames', 1)==1, 'Use separate still frames, not an animated source container')
         im.load()
         return im.copy()

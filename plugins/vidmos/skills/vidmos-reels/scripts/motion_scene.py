@@ -188,8 +188,12 @@ def render(project:Path,output:Path,chromium:str|None=None)->dict:
     if output.exists() or output.with_suffix('.receipt.json').exists():raise FileExistsError('output/receipt already exists')
     started=time.monotonic()
     p=validate(load_json(project));m=media_plan(p,root);output.parent.mkdir(parents=True,exist_ok=True)
-    browser_exe=chromium or shutil.which('chromium') or shutil.which('chromium-browser')
-    if not browser_exe:raise RuntimeError('Chromium not found; no installation attempted')
+    browser_exe=chromium or next(filter(None,map(shutil.which,('chromium','chromium-browser','google-chrome','google-chrome-stable'))),None)
+    if not browser_exe:
+        # Playwright keeps its own browser outside PATH.
+        with sync_playwright() as pw:own=Path(pw.chromium.executable_path)
+        if own.is_file():browser_exe=str(own)
+    if not browser_exe:raise RuntimeError('Chromium not found; no installation attempted. Pass --chromium PATH to an installed Chromium or Chrome, or let the user run: python -m playwright install chromium')
     # Snapshot data/bytes before execution. Input is owner-authored JSON, never arbitrary HTML.
     source_sha=sha(Path(m['source']));plan_sha=sha(project);layout=[]
     extraction_crop,view_plan=extraction_geometry(p,m['upright'])

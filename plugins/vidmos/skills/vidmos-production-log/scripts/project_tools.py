@@ -20,8 +20,8 @@ def validate(d):
  require(isinstance(d.get('brief'),dict),'Missing brief')
  for k in ['idea','audience','mood','product','voice','lock']:require(isinstance(d['brief'].get(k),str),'Invalid brief '+k)
  require(d['brief'].get('format') in ['16:9','9:16','1:1','4:5'],'Invalid format')
- require(type(d['brief'].get('duration')) is int and 6<=d['brief']['duration']<=120,'Invalid duration')
- require(d['brief'].get('provider') in ['seedance','veo','runway','kling','luma','ltx'],'Invalid provider')
+ v=d['brief'].get('duration');require(type(v) in (int,float) and math.isfinite(v) and 1<=v<=120,'Invalid duration: 1 to 120 seconds')
+ providers=['none','seedance','veo','runway','kling','luma','ltx'];require(d['brief'].get('provider') in providers,'Invalid provider: use one of '+', '.join(providers)+' (none = own footage, no AI video service)')
  sets={}
  for k,limit in [('references',100),('shots',30),('prompts',500),('takes',500),('events',1500)]:
   a=d.get(k);require(isinstance(a,list) and len(a)<=limit,'Invalid '+k)
@@ -51,8 +51,10 @@ def validate(d):
   require(d['release'].get('finalReview') in ['pending','hold','ready'],'Invalid final review')
  return d
 def export(d):
- out=[f"# {d['title']}",'',f"vidMOS project {d['projectId']} · {d['updatedAt']}",'',d['brief']['idea'],'','## References']
+ out=[f"# {d['title']}",'',f"vidMOS project {d['projectId']} · {d['updatedAt']}",'',d['brief']['idea'],'',f"Format {d['brief']['format']} · {d['brief']['duration']} s · provider {d['brief']['provider']}",'','## References']
  for r in d['references']:out.append(f"- {r['id']} · {r.get('role')} · {r.get('label')} · declared rights: {r.get('rights')}")
+ out.extend(['','## Shots'])
+ for s in d['shots']:out.append(f"- {s['id']} · {s['title']} · {s['seconds']} s · {s['storyJob']} · references: {', '.join(s['referenceIds']) or 'none'}")
  for p in d['prompts']:out.extend(['',f"## Prompt {p['id']} · shot {p['shotId']}",'',p['text']])
  out.extend(['','## Takes'])
  for t in d['takes']:out.append(f"- {t['id']} · {t['rating']} · prompt {t['promptId']} · cost {t.get('cost') if t.get('cost') is not None else 'UNKNOWN'} {t.get('currency') or 'UNKNOWN UNIT'} · {t.get('notes','')}")
