@@ -9,7 +9,11 @@
       "clients": "Claude Code, Codex"
     },
     "askmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "1.0.0",
+      "sha256": "f69122ff4f729d5b570612d187d607afcb37e08b088c4931b685c0db5d7d085d",
+      "file": "askmos-1.0.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "epismos": {
       "status": "stable",
@@ -26,7 +30,11 @@
       "clients": "Claude Code, Codex"
     },
     "innomos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.6.0",
+      "sha256": "be45a9161fde74a661f034b5ea264429e64540210e0ea55fb9126ac6ff093b93",
+      "file": "innomos-0.6.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "promptmos": {
       "status": "stable",
@@ -70,10 +78,18 @@
       "clients": "Claude Code, Codex"
     },
     "petmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.2.0",
+      "sha256": "dcb760c7daaa32e0f784060e2b285d73fb9acc3f9f10f0fbbe2c4ea7fdc515be",
+      "file": "petmos-0.2.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "vidmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.3.0",
+      "sha256": "8671f244103bf659ac3feb9781710b381fab6a19077ed86b17fdd55cad39dedb",
+      "file": "vidmos-0.3.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "soundmos": {
       "status": "stable",
@@ -83,7 +99,11 @@
       "clients": "Claude Code, Codex"
     },
     "designmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.6.4",
+      "sha256": "5d346f27e590e35b1536b4ce79aa92493caa069f2d9aa9dd352f48cbc0e1dbe1",
+      "file": "designmos-0.6.4.zip",
+      "clients": "Claude Code, Codex"
     },
     "uimos": {
       "status": "stable",
@@ -175,7 +195,11 @@
       "status": "none"
     },
     "prismmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.4.1",
+      "sha256": "54347d50738f2691ee9bb50b4b915857440356ba88823810392c96bc7d912946",
+      "file": "prismmos-0.4.1.zip",
+      "clients": "Claude Code, Codex"
     },
     "ubmamos": {
       "status": "stable",
