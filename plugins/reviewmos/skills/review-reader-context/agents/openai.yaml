@@ -1,0 +1,5 @@
+interface:
+  display_name: review-reader-context
+  short_description: Find det første sted, hvor en tiltænkt ny læser mangler en nødvendig
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

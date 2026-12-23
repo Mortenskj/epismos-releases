@@ -39,6 +39,14 @@ These plugins are packaged for Claude Code and Codex. Each README holds the inst
 | [ubmaMOS](https://mortenskj.github.io/epismos-releases/plugins/ubmamos/) | ubmaMOS runs bounded audits of a plan, text or result in three sizes: 2-Line, Minimal and Full. | [README](plugins/ubmamos/) |
 | [vibeMOS](https://mortenskj.github.io/epismos-releases/plugins/vibemos/) | vibeMOS helps you build software with an AI assistant. It holds four skills: Core, Governed Execution, Diagnostic Probe and Visual Auditor. | [README](plugins/vibemos/) |
 | [loopMOS](https://mortenskj.github.io/epismos-releases/plugins/loopmos/) | loopMOS runs bounded loops where each round uses the feedback from the one before: an exact number of rounds, or until agreed checks pass. | [README](plugins/loopmos/) |
+| [episMOS](https://mortenskj.github.io/epismos-releases/plugins/epismos/) | episMOS turns a request into a clear prompt, runs bounded UBMA audits of a plan or text, and points to the MOS plugin that fits a task. | [README](plugins/epismos/) |
+| [harnessMOS](https://mortenskj.github.io/epismos-releases/plugins/harnessmos/) | harnessMOS checks a skill or plugin without changing it: it inspects the files, runs a bounded check where the host can run code, and says what was not covered. | [README](plugins/harnessmos/) |
+| [picMOS](https://mortenskj.github.io/epismos-releases/plugins/picmos/) | picMOS helps you create, edit and review images with concise art direction, and keeps the details you have locked. | [README](plugins/picmos/) |
+| [plugMOS](https://mortenskj.github.io/epismos-releases/plugins/plugmos/) | plugMOS finds the smallest skill, agent plugin or MCP integration that solves a concrete task, and says which layer was actually tested. | [README](plugins/plugmos/) |
+| [poetMOS](https://mortenskj.github.io/epismos-releases/plugins/poetmos/) | poetMOS is an editor for people who have no editor: it finds what a text and its sources can carry, and what still has to be settled. | [README](plugins/poetmos/) |
+| [reverseMOS](https://mortenskj.github.io/epismos-releases/plugins/reversemos/) | reverseMOS adapts existing software or a workflow into something you can use, by integration, extension, source reuse or reconstruction. | [README](plugins/reversemos/) |
+| [reviewMOS](https://mortenskj.github.io/epismos-releases/plugins/reviewmos/) | reviewMOS reviews HTML, text, images and instructions. Each reviewer looks at one question and ties its findings to the material. | [README](plugins/reviewmos/) |
+| [searchMOS](https://mortenskj.github.io/epismos-releases/plugins/searchmos/) | searchMOS writes sharper research prompts, answers questions from sources, and checks finished research reports, with counter-evidence and clear uncertainty. | [README](plugins/searchmos/) |
 
 ## Plugin catalogue
 

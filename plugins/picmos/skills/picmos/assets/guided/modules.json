@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "id": "picmos-guided-modules",
+  "version": "0.3.0-rc.1",
+  "policy": {
+    "entry": "opt_in_only",
+    "workflow": "local_first_one_final_submit",
+    "mcp_required": false,
+    "fresh_model_same_panel_claim": false,
+    "no_user_selection_defaults": true,
+    "native_preview_required": false,
+    "max_unanswered_visible_per_group": 4
+  },
+  "phases": [
+    "create",
+    "edit",
+    "review",
+    "prompt_only",
+    "deliver"
+  ],
+  "modules": [
+    {
+      "id": "objective",
+      "label": "Motiv og formål",
+      "modes": [
+        "create",
+        "edit",
+        "review",
+        "prompt_only",
+        "deliver"
+      ],
+      "fields": [
+        {
+          "id": "objective",
+          "label": "Hvad skal billedet bruges til?",
+          "type": "short_text",
+          "required": false
+        },
+        {
+          "id": "subject",
+          "label": "Hvad skal motivet vise?",
+          "type": "long_text",
+          "required": true,
+          "modes": [
+            "create",
+            "prompt_only"
+          ],
+          "allowUnknown": false
+        },
+        {
+          "id": "target_change",
+          "label": "Hvad præcist skal ændres?",
+          "type": "long_text",
+          "required": true,
+          "modes": [
+            "edit"
+          ],
+          "allowUnknown": false
+        },
+        {
+          "id": "review_goal",
+          "label": "Hvad skal vurderes?",
+          "type": "long_text",
+          "required": false,
+          "modes": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art_direction",
+      "label": "Art Direction",
+      "modes": [
+        "create",
+        "prompt_only"
+      ],
+      "fields": [
+        {
+          "id": "style",
+          "label": "Visuelt udtryk",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "photo",
+              "label": "Naturfoto"
+            },
+            {
+              "value": "watercolor",
+              "label": "Akvarel"
+            },
+            {
+              "value": "storybook",
+              "label": "Børnebog"
+            },
+            {
+              "value": "editorial",
+              "label": "Redaktionelt"
+            },
+            {
+              "value": "custom",
+              "label": "Andet"
+            }
+          ]
+        },
+        {
+          "id": "composition",
+          "label": "Komposition",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "eye_level",
+              "label": "Øjenhøjde"
+            },
+            {
+              "value": "macro",
+              "label": "Nærbillede / makro"
+            },
+            {
+              "value": "wide",
+              "label": "Miljø og dybde"
+            },
+            {
+              "value": "graphic",
+              "label": "Grafisk opbygning"
+            },
+            {
+              "value": "delegate",
+              "label": "Vælg for mig"
+            }
+          ]
+        },
+        {
+          "id": "lighting",
+          "label": "Lys og atmosfære",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "natural",
+              "label": "Naturligt dagslys"
+            },
+            {
+              "value": "golden",
+              "label": "Gylden time"
+            },
+            {
+              "value": "studio",
+              "label": "Studielys"
+            },
+            {
+              "value": "dramatic",
+              "label": "Dramatisk"
+            },
+            {
+              "value": "delegate",
+              "label": "Vælg for mig"
+            }
+          ]
+        },
+        {
+          "id": "intensity",
+          "label": "Intensitet",
+          "type": "slider",
+          "required": false,
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "default_role": "provisional_only"
+        },
+        {
+          "id": "style_other",
+          "label": "Anden stil",
+          "type": "short_text",
+          "required": true,
+          "depends_on": {
+            "style": "custom"
+          },
+          "allowUnknown": false
+        },
+        {
+          "id": "preset_id",
+          "label": "Valgfrit preset (1–50)",
+          "type": "integer",
+          "required": false,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "activate_only_if": "preset_requested"
+        }
+      ]
+    },
+    {
+      "id": "creative_lab",
+      "label": "Creative Lab",
+      "modes": [
+        "create",
+        "prompt_only"
+      ],
+      "fields": [
+        {
+          "id": "concept_route",
+          "label": "Hvilken idéretning?",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "observed",
+              "label": "Observerende"
+            },
+            {
+              "value": "metaphor",
+              "label": "Visuel metafor"
+            },
+            {
+              "value": "graphic",
+              "label": "Grafisk idé"
+            },
+            {
+              "value": "delegate",
+              "label": "Vælg for mig"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision_edit",
+      "label": "Precision Edit",
+      "modes": [
+        "edit"
+      ],
+      "fields": [
+        {
+          "id": "preserve",
+          "label": "Hvad skal bevares præcist?",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "id": "integration",
+          "label": "Må nødvendige lokale overgange justeres?",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "only_necessary",
+              "label": "Kun det nødvendige"
+            },
+            {
+              "value": "strict",
+              "label": "Ingen udvidelser"
+            }
+          ]
+        },
+        {
+          "id": "crop_policy",
+          "label": "Beskæring",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "locked",
+              "label": "Bevar udsnit præcist"
+            },
+            {
+              "value": "allow",
+              "label": "Ændring tilladt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Levering",
+      "modes": [
+        "create",
+        "edit",
+        "review",
+        "prompt_only",
+        "deliver"
+      ],
+      "fields": [
+        {
+          "id": "aspect",
+          "label": "Format",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "square",
+              "label": "1:1"
+            },
+            {
+              "value": "portrait",
+              "label": "3:4"
+            },
+            {
+              "value": "a4",
+              "label": "A4 (1:√2)"
+            },
+            {
+              "value": "landscape",
+              "label": "16:9"
+            },
+            {
+              "value": "wide",
+              "label": "2.2:1"
+            },
+            {
+              "value": "custom",
+              "label": "Andet"
+            }
+          ]
+        },
+        {
+          "id": "aspect_other",
+          "label": "Andet format",
+          "type": "short_text",
+          "required": true,
+          "depends_on": {
+            "aspect": "custom"
+          },
+          "allowUnknown": false
+        },
+        {
+          "id": "text_policy",
+          "label": "Tekst i billedet",
+          "type": "single",
+          "required": false,
+          "options": [
+            {
+              "value": "none",
+              "label": "Ingen tekst"
+            },
+            {
+              "value": "preserve",
+              "label": "Bevar eksisterende tekst"
+            },
+            {
+              "value": "exact",
+              "label": "Kun den præcise tekst jeg angiver"
+            },
+            {
+              "value": "unspecified",
+              "label": "Ikke fastlagt"
+            }
+          ]
+        },
+        {
+          "id": "exact_text",
+          "label": "Præcis tekst",
+          "type": "long_text",
+          "required": true,
+          "depends_on": {
+            "text_policy": "exact"
+          },
+          "allowUnknown": false
+        },
+        {
+          "id": "quantity",
+          "label": "Antal billeder",
+          "type": "integer",
+          "required": false,
+          "min": 1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "id": "extra",
+          "label": "Øvrige ønsker",
+          "type": "long_text",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

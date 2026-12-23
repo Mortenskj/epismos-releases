@@ -14,3 +14,11 @@ plugins/statusmos/** -text
 plugins/ubmamos/** -text
 plugins/vibemos/** -text
 plugins/loopmos/** -text
+plugins/epismos/** -text
+plugins/harnessmos/** -text
+plugins/picmos/** -text
+plugins/plugmos/** -text
+plugins/poetmos/** -text
+plugins/reversemos/** -text
+plugins/reviewmos/** -text
+plugins/searchmos/** -text

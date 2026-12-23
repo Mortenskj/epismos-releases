@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "poetmos",
+  "version": "0.1.0",
+  "description": "Redaktionel hjælp til dig, der mangler adgang til en redaktør eller faglæser.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "poetMOS",
+        "shortDescription": "Fortælling med dømmekraft",
+        "longDescription": "Få konkret hjælp til at skrive og redigere, når budgettet eller adgangen til en redaktør eller faglæser mangler. Se, hvad teksten og kilderne bærer, og hvad der stadig skal afklares.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Find det sted i denne tekst, hvor læseren mister sit grundlag for at vælge. Skriv stedet om.",
+          "Byg en kort prøve, hvor en ny bruger kan vælge, forklare og bruge idéen i en ny situation.",
+          "Læs dette udkast som redaktør. Bevar stemmen og gør det tydeligt, hvad der faktisk ændrer sig."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png"
+      }
+    }
+  }
+}

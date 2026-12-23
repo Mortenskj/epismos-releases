@@ -1,0 +1,5 @@
+interface:
+  display_name: review-text-contrast
+  short_description: Review only the contrast of text against its background for an
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

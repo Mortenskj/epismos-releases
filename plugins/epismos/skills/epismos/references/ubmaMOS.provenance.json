@@ -1,0 +1,9 @@
+{
+  "canonical": "ubmaMOS.pdf",
+  "canonical_sha256": "5eaea420f83f4a0c38c2623a5087d8782fb6effc4a41426f533f4821602616b7",
+  "projection": "ubmaMOS.full.txt",
+  "projection_sha256": "70d72b9db1a525a425ecd63710f12d113268ceadfcda71b5fccafc1a18a56cc7",
+  "pages": 12,
+  "extractor": "pypdf 6.10.0",
+  "status": "complete page-by-page text extraction, not a rewritten methodology"
+}

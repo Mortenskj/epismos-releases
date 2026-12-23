@@ -1,0 +1,5 @@
+interface:
+  display_name: searchmos-check
+  short_description: 'Efterprøv et eksisterende researchresultat: deep research-rapporter'
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

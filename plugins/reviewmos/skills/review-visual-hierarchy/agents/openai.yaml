@@ -1,0 +1,5 @@
+interface:
+  display_name: review-visual-hierarchy
+  short_description: Vurdér om et aftalt hovedbudskab eller en primær handling har tydelig
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

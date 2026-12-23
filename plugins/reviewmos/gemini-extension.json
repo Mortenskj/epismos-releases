@@ -1,0 +1,5 @@
+{
+  "name": "reviewmos",
+  "version": "0.1.1",
+  "description": "Målrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer undersøger ét afgrænset spørgsmål og knytter fund til det gennemgåede materiale."
+}

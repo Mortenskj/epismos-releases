@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Use reverseMOS to adapt an existing feature for my task.",
+      "Use reverseMOS with my selected builder to deliver a usable adaptation."
+    ],
+    "developerName": "Morten Oxholm Skjærbæk",
+    "displayName": "reverseMOS",
+    "longDescription": "Turn an existing implementation into a useful adaptation. Choose integration, extension, source reuse or reconstruction, preserve evidence and continue with a selected partner when appropriate. Includes an editable SVG component example. REA is optional and requires a separate live connection.",
+    "shortDescription": "Reuse. Adapt. Build.",
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "capabilities": []
+  },
+  "name": "reversemos",
+  "version": "0.1.2",
+  "description": "Adapt existing software and workflows into usable MOS implementations, independently or with another selected skill.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

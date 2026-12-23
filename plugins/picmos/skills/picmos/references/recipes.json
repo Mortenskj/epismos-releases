@@ -1,0 +1,1210 @@
+{
+  "source": "50_ChatGPT_Image_Prompts(1).pdf",
+  "source_sha256": "ddd8967fb999caa6fbf2814d73a8de2f0419e563bc8035b2f75f31180a9c61e4",
+  "count": 50,
+  "recipes": [
+    {
+      "id": 1,
+      "source_title": "Premium editorial headshot",
+      "source_page": 1,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "headshot",
+      "family": "portraits",
+      "purpose": "Present a specific person for a defined publication or role.",
+      "resolve_when_relevant": [
+        "framing",
+        "expression",
+        "wardrobe",
+        "backdrop",
+        "light softness"
+      ],
+      "craft_checks": [
+        "face identity",
+        "natural skin",
+        "eye direction",
+        "neck and collar geometry"
+      ],
+      "distinctive_lever": "Credibility through a role-specific expression or context, not generic success symbols.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 2,
+      "source_title": "Cinematic character close-up",
+      "source_page": 1,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "character-closeup",
+      "family": "portraits",
+      "purpose": "Communicate a particular story beat through a face.",
+      "resolve_when_relevant": [
+        "story moment",
+        "motivated light",
+        "camera distance",
+        "environment clue"
+      ],
+      "craft_checks": [
+        "expression matches moment",
+        "readable shadow detail",
+        "coherent light source"
+      ],
+      "distinctive_lever": "Choose the moment before or after the obvious action rather than a stock poster pose.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 3,
+      "source_title": "Natural-light lifestyle portrait",
+      "source_page": 1,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "observed-portrait",
+      "family": "portraits",
+      "purpose": "Show a person acting naturally in a relevant environment.",
+      "resolve_when_relevant": [
+        "actual activity",
+        "camera presence",
+        "environmental detail",
+        "daylight direction"
+      ],
+      "craft_checks": [
+        "believable posture",
+        "fabric tension",
+        "hand-object contact",
+        "source likeness"
+      ],
+      "distinctive_lever": "Let one real action or relationship explain the person without invented biography.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 4,
+      "source_title": "High-contrast black-and-white portrait",
+      "source_page": 2,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "monochrome-portrait",
+      "family": "portraits",
+      "purpose": "Use tone and shape to emphasize a chosen human quality.",
+      "resolve_when_relevant": [
+        "tonal range",
+        "hard/soft key",
+        "negative space",
+        "expression"
+      ],
+      "craft_checks": [
+        "retained meaningful shadow/highlight detail",
+        "no accidental tint"
+      ],
+      "distinctive_lever": "Change tonal organization or viewing distance, not only desaturate a colour portrait.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 5,
+      "source_title": "Epic fantasy character portrait",
+      "source_page": 2,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "fantasy-character",
+      "family": "portraits",
+      "purpose": "Make an original character belong to a coherent invented culture.",
+      "resolve_when_relevant": [
+        "function",
+        "clothing construction",
+        "artifact",
+        "setting",
+        "visual medium"
+      ],
+      "craft_checks": [
+        "anatomy",
+        "material and wear logic",
+        "coherent cultural cues"
+      ],
+      "distinctive_lever": "Derive costume from how the character lives and works rather than piling on ornaments.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 6,
+      "source_title": "Street-style fashion editorial",
+      "source_page": 2,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "fashion-editorial",
+      "family": "people-fashion",
+      "purpose": "Show clothing through a deliberate human movement and setting.",
+      "resolve_when_relevant": [
+        "walk/pause/action",
+        "garment motion",
+        "viewpoint",
+        "weather"
+      ],
+      "craft_checks": [
+        "shoe-ground contact",
+        "clothing construction",
+        "purposeful background motion"
+      ],
+      "distinctive_lever": "Make the garment alter the silhouette or action; avoid unrelated urban spectacle.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 7,
+      "source_title": "Founder portrait with context",
+      "source_page": 2,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "founder-at-work",
+      "family": "people-fashion",
+      "purpose": "Show a person engaged with the actual work or prototype.",
+      "resolve_when_relevant": [
+        "real task",
+        "relevant object",
+        "context density",
+        "gaze"
+      ],
+      "craft_checks": [
+        "source-supported role",
+        "hands",
+        "product geometry",
+        "no invented claims"
+      ],
+      "distinctive_lever": "Use a specific decision or work gesture instead of folded arms and generic office props.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 8,
+      "source_title": "Beauty campaign image",
+      "source_page": 2,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "beauty-campaign",
+      "family": "people-fashion",
+      "purpose": "Make a defined beauty idea visible through skin, makeup and material.",
+      "resolve_when_relevant": [
+        "crop",
+        "texture intention",
+        "makeup",
+        "specular treatment",
+        "motif"
+      ],
+      "craft_checks": [
+        "anatomy",
+        "skin texture appropriate to medium",
+        "controlled highlights"
+      ],
+      "distinctive_lever": "Choose a material relationship that expresses the actual product idea.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 9,
+      "source_title": "Nostalgic 1990s film portrait",
+      "source_page": 2,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "period-candid",
+      "family": "people-fashion",
+      "purpose": "Evokes a chosen period through plausible capture and ordinary life.",
+      "resolve_when_relevant": [
+        "era",
+        "place",
+        "capture character",
+        "wardrobe",
+        "mundane detail"
+      ],
+      "craft_checks": [
+        "period consistency",
+        "believable artifacts",
+        "avoid false documentary provenance"
+      ],
+      "distinctive_lever": "Let one understated era-specific behaviour carry the period rather than a retro filter alone.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 10,
+      "source_title": "Stylized 3D avatar",
+      "source_page": 3,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "stylized-avatar",
+      "family": "people-fashion",
+      "purpose": "Translate a character into a deliberate stylized material language.",
+      "resolve_when_relevant": [
+        "identity anchors",
+        "abstraction",
+        "proportions",
+        "pose",
+        "rendering medium"
+      ],
+      "craft_checks": [
+        "consistent simplification",
+        "recognizable chosen anchors",
+        "complete silhouette"
+      ],
+      "distinctive_lever": "Choose a specific shape grammar instead of a generic collectible mascot.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 11,
+      "source_title": "Seamless studio product shot",
+      "source_page": 3,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "catalog-product",
+      "family": "products",
+      "purpose": "Describe a product clearly and accurately for its intended use.",
+      "resolve_when_relevant": [
+        "viewpoint",
+        "background",
+        "reflection shape",
+        "crop",
+        "reference role"
+      ],
+      "craft_checks": [
+        "exact product identity when supplied",
+        "contact",
+        "edges",
+        "label placement"
+      ],
+      "distinctive_lever": "Product-specific material and construction can provide all necessary distinctiveness.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 12,
+      "source_title": "Luxury still life",
+      "source_page": 3,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "still-life",
+      "family": "products",
+      "purpose": "Build a coherent relationship between an object, surface and light.",
+      "resolve_when_relevant": [
+        "object placement",
+        "support",
+        "surface",
+        "shadow shape",
+        "density"
+      ],
+      "craft_checks": [
+        "plausible support and reflections",
+        "no arbitrary luxury garnish"
+      ],
+      "distinctive_lever": "Use a meaningful material contrast or physical trace rather than standard stone-and-gold codes.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 13,
+      "source_title": "Cosmetic macro shot",
+      "source_page": 3,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "material-macro",
+      "family": "products",
+      "purpose": "Reveal a specific material behaviour at close distance.",
+      "resolve_when_relevant": [
+        "hero detail",
+        "focus plane",
+        "scale",
+        "translucency",
+        "light size"
+      ],
+      "craft_checks": [
+        "credible scale",
+        "texture",
+        "focus transition",
+        "package geometry"
+      ],
+      "distinctive_lever": "Show what this substance does, not only an attractive random swirl.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 14,
+      "source_title": "Minimal technology launch render",
+      "source_page": 3,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "technology-render",
+      "family": "products",
+      "purpose": "Communicate the actual device form and material transitions.",
+      "resolve_when_relevant": [
+        "angle",
+        "scale cue",
+        "grounded/floating intent",
+        "lighting",
+        "backdrop"
+      ],
+      "craft_checks": [
+        "ports and controls",
+        "thickness",
+        "seams",
+        "support/shadow logic"
+      ],
+      "distinctive_lever": "Make a real design feature the focal idea instead of holograms or neon.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 15,
+      "source_title": "Packaging hero image",
+      "source_page": 3,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "packaging-view",
+      "family": "products",
+      "purpose": "Present the actual package artwork and physical construction.",
+      "resolve_when_relevant": [
+        "required views",
+        "substrate",
+        "arrangement",
+        "supplied copy",
+        "supporting objects"
+      ],
+      "craft_checks": [
+        "exact artwork",
+        "box/glass geometry",
+        "legible label",
+        "no invented seals"
+      ],
+      "distinctive_lever": "Use package function or an ingredient relationship, not arbitrary decorative staging.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 16,
+      "source_title": "Restaurant-quality food editorial",
+      "source_page": 4,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "food-editorial",
+      "family": "food-interiors-lifestyle",
+      "purpose": "Make a particular dish and serving moment convincing.",
+      "resolve_when_relevant": [
+        "portion",
+        "vessel",
+        "light direction",
+        "moment",
+        "supporting ingredient"
+      ],
+      "craft_checks": [
+        "edibility cues",
+        "ingredient anatomy",
+        "steam/melting only when appropriate"
+      ],
+      "distinctive_lever": "Build the image around a meaningful serving action or texture contrast.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 17,
+      "source_title": "Cozy interior with a point of view",
+      "source_page": 4,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "lived-in-interior",
+      "family": "food-interiors-lifestyle",
+      "purpose": "Show a room that fits its use, daylight and circulation.",
+      "resolve_when_relevant": [
+        "room facts",
+        "storage",
+        "openings",
+        "camera position",
+        "materials"
+      ],
+      "craft_checks": [
+        "clearances",
+        "plausible dimensions",
+        "window access",
+        "coherent views"
+      ],
+      "distinctive_lever": "Let how the room is used determine the arrangement; styling follows function.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 18,
+      "source_title": "Aspirational lifestyle campaign",
+      "source_page": 4,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "lifestyle-action",
+      "family": "food-interiors-lifestyle",
+      "purpose": "Show a product or activity in a believable human situation.",
+      "resolve_when_relevant": [
+        "specific action",
+        "place",
+        "product prominence",
+        "movement",
+        "audience"
+      ],
+      "craft_checks": [
+        "human anatomy",
+        "grip/contact",
+        "appropriate product scale"
+      ],
+      "distinctive_lever": "Use an identifiable practical moment rather than a generic aspiration pose.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 19,
+      "source_title": "Top-down flat lay",
+      "source_page": 4,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "flat-lay",
+      "family": "food-interiors-lifestyle",
+      "purpose": "Explain a theme through a deliberate overhead relationship.",
+      "resolve_when_relevant": [
+        "hero/supporting objects",
+        "ordering",
+        "density",
+        "surface",
+        "light"
+      ],
+      "craft_checks": [
+        "consistent scale",
+        "overlaps",
+        "shadows",
+        "no unintended duplicates"
+      ],
+      "distinctive_lever": "Arrange by a useful relation such as preparation order, wear, or material contrast.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 20,
+      "source_title": "Boutique hospitality scene",
+      "source_page": 4,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "hospitality-scene",
+      "family": "food-interiors-lifestyle",
+      "purpose": "Communicate the guest experience from a human viewpoint.",
+      "resolve_when_relevant": [
+        "entrance/seated view",
+        "scale",
+        "signs of use",
+        "time",
+        "architecture"
+      ],
+      "craft_checks": [
+        "plausible circulation",
+        "verticals",
+        "furniture scale",
+        "supplied signage"
+      ],
+      "distinctive_lever": "Choose a small guest-facing detail that makes this place specific.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 21,
+      "source_title": "Soft watercolor illustration",
+      "source_page": 5,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "watercolour",
+      "family": "art-processes",
+      "purpose": "Use watercolour behaviour to interpret a selected subject.",
+      "resolve_when_relevant": [
+        "pigment range",
+        "edge control",
+        "paper",
+        "focus",
+        "composition"
+      ],
+      "craft_checks": [
+        "transparent washes",
+        "intentional blooms",
+        "coherent selective detail"
+      ],
+      "distinctive_lever": "Let lost/found edges and pigment pooling explain form rather than a digital paint filter.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 22,
+      "source_title": "Minimal single-line art",
+      "source_page": 5,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "continuous-line",
+      "family": "art-processes",
+      "purpose": "Express a subject through a deliberate continuous contour.",
+      "resolve_when_relevant": [
+        "recognition anchor",
+        "line rhythm",
+        "negative space",
+        "accent use"
+      ],
+      "craft_checks": [
+        "continuity if required",
+        "readable silhouette",
+        "intentional simplification"
+      ],
+      "distinctive_lever": "Use a subject-specific contour event rather than a familiar stock outline.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 23,
+      "source_title": "Layered paper-cut artwork",
+      "source_page": 5,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "paper-cut",
+      "family": "art-processes",
+      "purpose": "Build spatial meaning through layered cut-paper construction.",
+      "resolve_when_relevant": [
+        "layer hierarchy",
+        "paper thickness",
+        "palette",
+        "edge character",
+        "view"
+      ],
+      "craft_checks": [
+        "occlusion order",
+        "shadow direction",
+        "credible layer relationships"
+      ],
+      "distinctive_lever": "Let the cut edges and depth layers carry the story instead of adding texture to flat shapes.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 24,
+      "source_title": "Retro pixel-art scene",
+      "source_page": 5,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "pixel-art",
+      "family": "art-processes",
+      "purpose": "Create a scene with an intentional pixel grid and readable silhouettes.",
+      "resolve_when_relevant": [
+        "pixel scale",
+        "palette",
+        "depth",
+        "story detail",
+        "scene function"
+      ],
+      "craft_checks": [
+        "crisp chosen grid",
+        "deliberate clusters",
+        "no accidental smoothing"
+      ],
+      "distinctive_lever": "Use a clear interaction or environmental story within the grid.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 25,
+      "source_title": "Editorial collage",
+      "source_page": 5,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "editorial-collage",
+      "family": "art-processes",
+      "purpose": "Explain a concept through a purposeful collision of elements.",
+      "resolve_when_relevant": [
+        "focal concept",
+        "source fragments",
+        "scale contrast",
+        "texture",
+        "reading order"
+      ],
+      "craft_checks": [
+        "concept clarity",
+        "purposeful edges",
+        "supplied text only"
+      ],
+      "distinctive_lever": "Choose one meaningful contradiction, not a collection of unrelated cutouts.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 26,
+      "source_title": "Tactile clay 3D scene",
+      "source_page": 5,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "clay-scene",
+      "family": "illustration-worlds",
+      "purpose": "Make a tactile scene through coherent sculpted forms.",
+      "resolve_when_relevant": [
+        "sculpture language",
+        "stage",
+        "palette",
+        "gesture",
+        "material finish"
+      ],
+      "craft_checks": [
+        "contact",
+        "consistent clay scale",
+        "intentional fingerprints/dents"
+      ],
+      "distinctive_lever": "Make the way clay deforms support the action, not a generic toy rendering.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 27,
+      "source_title": "Isometric miniature world",
+      "source_page": 6,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "isometric-world",
+      "family": "illustration-worlds",
+      "purpose": "Explain a place or process through a consistent miniature system.",
+      "resolve_when_relevant": [
+        "essential elements",
+        "routes",
+        "hierarchy",
+        "scale",
+        "view convention"
+      ],
+      "craft_checks": [
+        "consistent projection",
+        "connected paths",
+        "functional relationships"
+      ],
+      "distinctive_lever": "Organize the world around one real flow instead of an arbitrary building collection.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 28,
+      "source_title": "Retro-futurist travel poster",
+      "source_page": 6,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "travel-poster",
+      "family": "illustration-worlds",
+      "purpose": "Advertise an invented destination through one memorable visual idea.",
+      "resolve_when_relevant": [
+        "landmark",
+        "composition",
+        "print character",
+        "exact title",
+        "palette"
+      ],
+      "craft_checks": [
+        "original forms",
+        "exact requested text",
+        "coherent print treatment"
+      ],
+      "distinctive_lever": "Make the destination mechanism or landscape shape drive the poster.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 29,
+      "source_title": "Children’s-book story scene",
+      "source_page": 6,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "story-illustration",
+      "family": "illustration-worlds",
+      "purpose": "Show one legible narrative moment for the intended reader.",
+      "resolve_when_relevant": [
+        "character goal",
+        "setting",
+        "action",
+        "medium",
+        "discoverable details"
+      ],
+      "craft_checks": [
+        "character continuity",
+        "age-appropriate tone",
+        "readable action"
+      ],
+      "distinctive_lever": "Use a small meaningful obstacle or interaction, not decorative busyness.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 30,
+      "source_title": "Surreal conceptual artwork",
+      "source_page": 6,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "surreal-concept",
+      "family": "illustration-worlds",
+      "purpose": "Express an abstract idea through one purposeful impossibility.",
+      "resolve_when_relevant": [
+        "metaphor",
+        "ordinary context",
+        "realism level",
+        "framing",
+        "palette"
+      ],
+      "craft_checks": [
+        "supporting rules coherent",
+        "central paradox understandable"
+      ],
+      "distinctive_lever": "Connect the impossible relationship to the message, not random dream objects.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 31,
+      "source_title": "Golden-hour landscape",
+      "source_page": 6,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "landscape",
+      "family": "landscapes-places",
+      "purpose": "Make a particular landscape and weather moment spatially convincing.",
+      "resolve_when_relevant": [
+        "location facts",
+        "viewpoint",
+        "foreground anchor",
+        "depth",
+        "light"
+      ],
+      "craft_checks": [
+        "geology",
+        "weather",
+        "scale",
+        "sun/shadow relation when physical"
+      ],
+      "distinctive_lever": "Use local structure or an observed relationship rather than a generic dramatic sunset.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 32,
+      "source_title": "Rainy city at night",
+      "source_page": 6,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "night-street",
+      "family": "landscapes-places",
+      "purpose": "Show a believable street moment under motivated practical lights.",
+      "resolve_when_relevant": [
+        "single action",
+        "weather",
+        "practical sources",
+        "signs",
+        "palette"
+      ],
+      "craft_checks": [
+        "reflections follow geometry",
+        "rain visibility",
+        "scene scale"
+      ],
+      "distinctive_lever": "Let one specific interaction define the city scene rather than endless neon.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 33,
+      "source_title": "Aerial coastal photograph",
+      "source_page": 7,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "aerial-coast",
+      "family": "landscapes-places",
+      "purpose": "Reveal the large-scale shape and material transition of a coastline.",
+      "resolve_when_relevant": [
+        "view height",
+        "shoreline form",
+        "water depth",
+        "geology",
+        "light"
+      ],
+      "craft_checks": [
+        "plausible waves and scale",
+        "natural irregularity",
+        "no invented location facts"
+      ],
+      "distinctive_lever": "Choose a meaningful boundary or pattern that belongs to the actual coast type.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 34,
+      "source_title": "Misty enchanted forest",
+      "source_page": 7,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "forest-scene",
+      "family": "landscapes-places",
+      "purpose": "Create depth and a discoverable subject in a coherent forest.",
+      "resolve_when_relevant": [
+        "tree structure",
+        "path",
+        "moisture",
+        "time",
+        "realism/fantasy balance"
+      ],
+      "craft_checks": [
+        "natural scale",
+        "species consistency",
+        "atmosphere supports depth"
+      ],
+      "distinctive_lever": "Ground any magical detail in a clear focal relationship instead of glowing everything.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 35,
+      "source_title": "Minimal desert composition",
+      "source_page": 7,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "desert-study",
+      "family": "landscapes-places",
+      "purpose": "Use dune geometry and light to organize a sparse or dense scene.",
+      "resolve_when_relevant": [
+        "ridge",
+        "scale cue",
+        "light",
+        "horizon",
+        "intended density"
+      ],
+      "craft_checks": [
+        "sand and shadow logic",
+        "plausible footprint behaviour"
+      ],
+      "distinctive_lever": "Let a particular ridge or wind trace create the visual idea.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 36,
+      "source_title": "Underwater city",
+      "source_page": 7,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "underwater-world",
+      "family": "speculative-worlds",
+      "purpose": "Make an invented underwater settlement function in its environment.",
+      "resolve_when_relevant": [
+        "depth",
+        "habitat",
+        "transport",
+        "marine life",
+        "viewpoint"
+      ],
+      "craft_checks": [
+        "light falloff",
+        "pressure/structure cues when relevant",
+        "coherent scale"
+      ],
+      "distinctive_lever": "Derive habitat and transit from underwater constraints, not generic domes.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 37,
+      "source_title": "Orbital habitat interior",
+      "source_page": 7,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "orbital-habitat",
+      "family": "speculative-worlds",
+      "purpose": "Show how an invented habitat supports life at a chosen scale.",
+      "resolve_when_relevant": [
+        "gravity convention",
+        "curvature",
+        "neighborhoods",
+        "light",
+        "human foreground"
+      ],
+      "craft_checks": [
+        "consistent gravity/scale",
+        "clear engineered support",
+        "labelled speculation"
+      ],
+      "distinctive_lever": "Make a daily function visible inside the larger engineering idea.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 38,
+      "source_title": "Tiny world inside an object",
+      "source_page": 7,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "miniature-in-object",
+      "family": "speculative-worlds",
+      "purpose": "Integrate a tiny world with the host object structure.",
+      "resolve_when_relevant": [
+        "host object",
+        "tiny activity",
+        "scale",
+        "material",
+        "focus"
+      ],
+      "craft_checks": [
+        "recognizable host",
+        "consistent tiny scale",
+        "credible contact"
+      ],
+      "distinctive_lever": "Use the host object geometry as infrastructure for the miniature world.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 39,
+      "source_title": "Dream architecture",
+      "source_page": 8,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "impossible-architecture",
+      "family": "speculative-worlds",
+      "purpose": "Make one deliberate architectural paradox readable.",
+      "resolve_when_relevant": [
+        "paradox",
+        "materials",
+        "circulation",
+        "scale",
+        "camera"
+      ],
+      "craft_checks": [
+        "supporting geometry coherent",
+        "no accidental tangled structures"
+      ],
+      "distinctive_lever": "Isolate the paradox so it communicates rather than merely confuses.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 40,
+      "source_title": "Bioluminescent cave ecosystem",
+      "source_page": 8,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "cave-ecosystem",
+      "family": "speculative-worlds",
+      "purpose": "Show an invented luminous ecosystem within geological space.",
+      "resolve_when_relevant": [
+        "species/functions",
+        "emission sources",
+        "moisture",
+        "depth",
+        "scale"
+      ],
+      "craft_checks": [
+        "controlled emission",
+        "visible ecology relationships",
+        "plausible rock forms"
+      ],
+      "distinctive_lever": "Use an ecological interaction as the light logic instead of neon decoration.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 41,
+      "source_title": "Scroll-stopping video thumbnail",
+      "source_page": 8,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "video-thumbnail",
+      "family": "marketing",
+      "purpose": "Make one truthful focal idea legible at actual thumbnail size.",
+      "resolve_when_relevant": [
+        "topic",
+        "dominant subject",
+        "contrast relation",
+        "exact headline",
+        "crop"
+      ],
+      "craft_checks": [
+        "small-size hierarchy",
+        "factual honesty",
+        "no invented UI or reactions"
+      ],
+      "distinctive_lever": "Use a conceptually relevant contrast rather than generic arrows and shock faces.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 42,
+      "source_title": "Bold event poster",
+      "source_page": 8,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "event-poster",
+      "family": "marketing",
+      "purpose": "Organize exact event information around a clear visual idea.",
+      "resolve_when_relevant": [
+        "event/date/place text",
+        "distance",
+        "format",
+        "concept",
+        "typography"
+      ],
+      "craft_checks": [
+        "copy exactness",
+        "reading order",
+        "usable hierarchy"
+      ],
+      "distinctive_lever": "Derive the image from the event premise, not a stock poster layout.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 43,
+      "source_title": "Website hero visual",
+      "source_page": 8,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "website-hero",
+      "family": "marketing",
+      "purpose": "Create an image that works with real content and responsive crops.",
+      "resolve_when_relevant": [
+        "benefit",
+        "subject side",
+        "overlay-safe areas",
+        "breakpoints",
+        "medium"
+      ],
+      "craft_checks": [
+        "crop survival",
+        "product preservation",
+        "non-competing copy zone"
+      ],
+      "distinctive_lever": "Let the single user benefit determine the image relationship.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 44,
+      "source_title": "Quote-card graphic",
+      "source_page": 8,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "quote-graphic",
+      "family": "marketing",
+      "purpose": "Make exact text readable within an appropriate visual context.",
+      "resolve_when_relevant": [
+        "quote",
+        "attribution",
+        "typography",
+        "format",
+        "supporting image role"
+      ],
+      "craft_checks": [
+        "exact quote",
+        "no invented attribution",
+        "legibility at use size"
+      ],
+      "distinctive_lever": "Choose a relevant visual association that stays subordinate to the words.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 45,
+      "source_title": "App icon family",
+      "source_page": 9,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "icon-family",
+      "family": "marketing",
+      "purpose": "Create related icons that remain distinct at their smallest use.",
+      "resolve_when_relevant": [
+        "functions",
+        "family grammar",
+        "stroke/material",
+        "touchpoint",
+        "delivered count"
+      ],
+      "craft_checks": [
+        "recognition",
+        "shared construction",
+        "individual deliverables when ordered"
+      ],
+      "distinctive_lever": "Use a category-specific structural motif without copying existing marks.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 46,
+      "source_title": "Logo direction board",
+      "source_page": 9,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "logo-directions",
+      "family": "brand-systems",
+      "purpose": "Explore genuinely different marks for a defined brand task.",
+      "resolve_when_relevant": [
+        "brand meaning",
+        "category",
+        "concept axes",
+        "required lockups",
+        "exact name"
+      ],
+      "craft_checks": [
+        "small-use survival",
+        "meaningful difference",
+        "no legal-clearance claim"
+      ],
+      "distinctive_lever": "Change the core mark idea, not only its palette or mockup.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 47,
+      "source_title": "Campaign key visual",
+      "source_page": 9,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "campaign-keyvisual",
+      "family": "brand-systems",
+      "purpose": "Express one message in an adaptable visual relationship.",
+      "resolve_when_relevant": [
+        "message",
+        "audience",
+        "metaphor",
+        "supplied product",
+        "crops"
+      ],
+      "craft_checks": [
+        "message clarity",
+        "preserved product",
+        "crop-safe focal structure"
+      ],
+      "distinctive_lever": "Use one project-specific metaphor rather than trend-driven stock imagery.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 48,
+      "source_title": "Clean information-rich infographic",
+      "source_page": 9,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "information-graphic",
+      "family": "brand-systems",
+      "purpose": "Explain supplied data or steps accurately and readably.",
+      "resolve_when_relevant": [
+        "source facts",
+        "exact labels",
+        "relations",
+        "reading order",
+        "output format"
+      ],
+      "craft_checks": [
+        "no invented numbers",
+        "correct relations",
+        "text accuracy",
+        "legibility"
+      ],
+      "distinctive_lever": "Make the explanatory structure the visual idea, not decorative charts.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 49,
+      "source_title": "Seamless brand pattern",
+      "source_page": 9,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "repeat-pattern",
+      "family": "brand-systems",
+      "purpose": "Build an actual repeat from a coherent motif system.",
+      "resolve_when_relevant": [
+        "motifs",
+        "repeat topology",
+        "scale",
+        "palette",
+        "intended substrate"
+      ],
+      "craft_checks": [
+        "opposite-edge continuity",
+        "repeat test",
+        "no unrequested mockup"
+      ],
+      "distinctive_lever": "Derive motif and spacing from the specific category or process.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    },
+    {
+      "id": 50,
+      "source_title": "Complete visual moodboard",
+      "source_page": 9,
+      "source_status": "COMMUNITY_RECIPE_NOT_VERIFIED_BEST_PRACTICE",
+      "slug": "moodboard",
+      "family": "brand-systems",
+      "purpose": "Communicate a coherent direction through useful varied references.",
+      "resolve_when_relevant": [
+        "purpose",
+        "chosen tile types",
+        "image logic",
+        "palette roles",
+        "labels"
+      ],
+      "craft_checks": [
+        "no duplicates",
+        "consistent intent",
+        "clear contrast between directions"
+      ],
+      "distinctive_lever": "Include a relevant non-obvious reference that changes the direction rather than a token surprise.",
+      "defaults": {},
+      "authority": "EDITORIAL_ADAPTATION_NOT_VISUAL_BENCHMARK"
+    }
+  ],
+  "status": "50_EDITORIAL_RECIPES",
+  "global_rule": "User brief, chosen medium, count, exact copy and actual source locks override illustrative recipe settings. No automatic aesthetic, count or aspect defaults."
+}

@@ -1,0 +1,11 @@
+interface:
+  display_name: harnessMOS
+  short_description: Skill-diagnose med evidens
+  default_prompt: Brug harnessMOS til at kontrollere det udpegede materiale uden at ændre det. Adskil faktiske fund fra ufuldstændig kontrol og semantiske hypoteser.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

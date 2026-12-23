@@ -1,0 +1,42 @@
+[
+  {
+    "role": "K1",
+    "source_path": "02_AKTIVE_VIDENSMODULER/02_PICMOS_VISUAL_BRAND_UI_KNOWLEDGE(1)(2).md",
+    "archive_sha256": "5c97a95cffb714cb43a4ee3686374dadedd55a46861f8c66a5af069d3109ca7a",
+    "plugin_path": "skills/picmos/references/sources/K1.md",
+    "status": "OWNER_SUPPLIED_OPERATIONAL_GUIDANCE",
+    "effectiveness": "NOT_BENCHMARKED"
+  },
+  {
+    "role": "K2",
+    "source_path": "02_AKTIVE_VIDENSMODULER/03_PICMOS_PRODUCTION_EDIT_DELIVERY_KNOWLEDGE(1).md",
+    "archive_sha256": "afd4811cc859093d222d06718d491bf86948528f5a0525e0491a1221d32d3b18",
+    "plugin_path": "skills/picmos/references/sources/K2.md",
+    "status": "OWNER_SUPPLIED_OPERATIONAL_GUIDANCE",
+    "effectiveness": "NOT_BENCHMARKED"
+  },
+  {
+    "role": "K3",
+    "source_path": "02_AKTIVE_VIDENSMODULER/04_PICMOS_QUALITY_FAILURE_EPISTEMIC_KNOWLEDGE(1).md",
+    "archive_sha256": "7cdc4090a84ee7ba0f393e37eb5c1768cefcd0f343a291b1dc10b70edf1877fe",
+    "plugin_path": "skills/picmos/references/sources/K3.md",
+    "status": "OWNER_SUPPLIED_OPERATIONAL_GUIDANCE",
+    "effectiveness": "NOT_BENCHMARKED"
+  },
+  {
+    "role": "K4",
+    "source_path": "02_AKTIVE_VIDENSMODULER/05_PICMOS_LEGAL_PROVENANCE_VOLATILITY(1).md",
+    "archive_sha256": "5e3d1a47493a05a77f02479bf9bf27bb4c3eb425acc515523e7737c091b1875a",
+    "plugin_path": "skills/picmos/references/sources/K4.md",
+    "status": "OWNER_SUPPLIED_OPERATIONAL_GUIDANCE",
+    "effectiveness": "NOT_BENCHMARKED"
+  },
+  {
+    "role": "K5",
+    "source_path": "02_AKTIVE_VIDENSMODULER/06_PICMOS_BENCHMARK_MAINTENANCE(1).md",
+    "archive_sha256": "67bbe42d50a6b967676a5b2f3c932dfe8c925c89216356666930aafdc1f31e01",
+    "plugin_path": "skills/picmos/references/sources/K5.md",
+    "status": "OWNER_SUPPLIED_OPERATIONAL_GUIDANCE",
+    "effectiveness": "NOT_BENCHMARKED"
+  }
+]

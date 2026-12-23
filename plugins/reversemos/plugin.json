@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "description": "Adapt existing software and workflows into usable MOS implementations, independently or with another selected skill.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Use reverseMOS to adapt an existing feature for my task.",
+          "Use reverseMOS with my selected builder to deliver a usable adaptation."
+        ],
+        "developerName": "Morten Oxholm Skjærbæk",
+        "displayName": "reverseMOS",
+        "longDescription": "Turn an existing implementation into a useful adaptation. Choose integration, extension, source reuse or reconstruction, preserve evidence and continue with a selected partner when appropriate. Includes an editable SVG component example. REA is optional and requires a separate live connection.",
+        "shortDescription": "Reuse. Adapt. Build.",
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png"
+      }
+    }
+  },
+  "name": "reversemos",
+  "version": "0.1.2"
+}

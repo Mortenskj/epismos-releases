@@ -1,0 +1,5 @@
+interface:
+  display_name: review-keyboard
+  short_description: Review one user journey for keyboard-only operation and focus, for a
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

@@ -1,0 +1,5 @@
+interface:
+  display_name: review-touch-targets
+  short_description: Measure only pointer hit area and spacing for an explicit touch
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

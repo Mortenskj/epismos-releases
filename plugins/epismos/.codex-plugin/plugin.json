@@ -1,0 +1,25 @@
+{
+  "interface": {
+    "displayName": "episMOS",
+    "shortDescription": "PromptMOS og alle UBMA-former",
+    "longDescription": "Transformér med promptMOS, kør 2-Line, Minimal eller Full UBMA på dansk eller engelsk, og brug eksplicit audit efterfulgt af en prompt. Udfør accepterede handoffs; mekaniske checks er valgfrie. Guiden mos-guide peger på den rette MOS til en opgave og viser, hvordan den bruges.",
+    "developerName": "Morten Oxholm Skjærbæk",
+    "category": "Productivity",
+    "capabilities": [
+      "Prompt transformation",
+      "Bounded UBMA audit",
+      "Accepted task execution",
+      "Choosing the right MOS"
+    ],
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "logo": "./assets/mos-copper-icon-512.png"
+  },
+  "name": "epismos",
+  "version": "0.6.5",
+  "description": "episMOS methodology: promptMOS, accepted execution and bounded UBMA audits without mandatory MCP.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

@@ -1,0 +1,26 @@
+{
+  "interface": {
+    "displayName": "picMOS",
+    "shortDescription": "Skab og redig\u00e9r billeder",
+    "longDescription": "Billedpartner til skabere, designere og sm\u00e5 teams. Skab, redig\u00e9r, vurder eller klarg\u00f8r billeder med konkret retning, korte svar og respekt for aftalte detaljer. Guided Mode er valgfri. Bruger v\u00e6rtsmilj\u00f8ets billedv\u00e6rkt\u00f8jer.",
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "defaultPrompt": [
+      "Skab \u00e9t billede med picMOS ud fra mit brief.",
+      "Redig\u00e9r kun det angivne i mit vedh\u00e6ftede billede.",
+      "Gennemg\u00e5 billedet for de vigtigste visuelle fejl uden at \u00e6ndre det."
+    ],
+    "logo": "./assets/mos-copper-icon-512.png",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "brandColor": "#F2773F",
+    "category": "Other",
+    "capabilities": []
+  },
+  "name": "picmos",
+  "version": "0.4.0",
+  "description": "Create, edit, review, prompt or deliver images with concise art direction, explicit preservation boundaries and optional guided choices.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

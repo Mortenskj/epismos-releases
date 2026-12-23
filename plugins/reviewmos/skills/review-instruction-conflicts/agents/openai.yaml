@@ -1,0 +1,5 @@
+interface:
+  display_name: review-instruction-conflicts
+  short_description: Find indbyrdes uforenelige operative krav i et instruktionssæt, en
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

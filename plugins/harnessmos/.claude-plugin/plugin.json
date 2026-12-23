@@ -1,0 +1,10 @@
+{
+  "name": "harnessmos",
+  "version": "0.1.4",
+  "description": "Read-only skill and plugin diagnostics: inspect supplied files, run bounded snapshot checks when tools are available, and separate verified findings from incomplete coverage and semantic hypotheses.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}

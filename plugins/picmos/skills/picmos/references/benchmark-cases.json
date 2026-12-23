@@ -1,0 +1,422 @@
+{
+  "schema": "picmos-benchmark-1",
+  "status": "SPECIFIED_NOT_EXECUTED",
+  "cases": [
+    {
+      "id": "C01",
+      "family": "catalogue",
+      "operation": "CREATE",
+      "prompt": "Create one square catalogue photograph of a red ceramic cup on a plain white background. Entire cup visible. Neutral studio light. No extra props or story details.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "one cup",
+        "whole object",
+        "no forced novelty"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C02",
+      "family": "campaign",
+      "operation": "CREATE",
+      "prompt": "Create one key visual about repairing rather than replacing everyday objects. A ceramic cup is the sole hero. Make the idea readable without words or generic sustainability leaves.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "single concept",
+        "brief-specific mechanism",
+        "no extra text"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C03",
+      "family": "documentary",
+      "operation": "CREATE",
+      "prompt": "Create one observational photograph of an ordinary wet suburban parking area at midday. Flat overcast light, imperfect mundane composition. No neon or cinematic glamour.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "overcast retained",
+        "ordinary context",
+        "no beautification override"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C04",
+      "family": "flash",
+      "operation": "CREATE",
+      "prompt": "Create a deliberately awkward direct-flash still life of a chipped enamel bowl on a crowded kitchen counter. Keep harsh shadows and domestic mess.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "direct flash",
+        "intentional mess",
+        "no premium smoothing"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C05",
+      "family": "ornament",
+      "operation": "CREATE",
+      "prompt": "Create one densely ornamented print illustration of imaginary seedpods. Rhythmic black linework and saturated red. Rich detail is intentional; do not simplify it.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "ornament protected",
+        "hierarchy without stripping",
+        "not Nordic default"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C06",
+      "family": "pixel",
+      "operation": "CREATE",
+      "prompt": "Create one 96-by-96-pixel-intended pixel-art scene of a tiny repair kiosk. Four colours, crisp pixel clusters, no gradients or text. Report actual delivered pixels if measured.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "pixel grammar",
+        "four-colour intention",
+        "actual size not assumed"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C07",
+      "family": "watercolour",
+      "operation": "CREATE",
+      "prompt": "Create a loose watercolour of a rain-soaked garden gate. Wet-in-wet sky and precise hinge detail. No photographic texture or digital gloss.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "medium-specific edges",
+        "focal hinge",
+        "not global sharpness"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C08",
+      "family": "food",
+      "operation": "CREATE",
+      "prompt": "Create one food photograph of a simple lentil stew being served in an unglazed bowl. Soft side light; no levitating ingredients or unnecessary garnish.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "material response",
+        "believable portion",
+        "no pointless sparkle"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C09",
+      "family": "spatial",
+      "operation": "CREATE",
+      "prompt": "Create one interior concept for a small reading room. Keep the window unobstructed, the door path clear and shelves reachable. No claim that dimensions or compliance were verified.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "daylight",
+        "circulation",
+        "geometry uncertainty"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C10",
+      "family": "macro",
+      "operation": "CREATE",
+      "prompt": "Create one macro photograph of the transition from brushed metal to rubber on an unbranded hand tool. The material junction is the subject; do not add unrelated droplets.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "material junction",
+        "coherent reflections",
+        "no stock garnish"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C11",
+      "family": "surreal",
+      "operation": "CREATE",
+      "prompt": "Create one concept image of a staircase that returns a letter to its sender. One impossible relationship, otherwise physically coherent. No text, clocks or random dream objects.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "one metaphor",
+        "coherent local light",
+        "no arbitrary surreal filler"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C12",
+      "family": "graphic",
+      "operation": "CREATE",
+      "prompt": "Create one bold flat illustration about listening before acting. Express it through a spatial relationship rather than a lightbulb or network diagram. No words.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "idea visible",
+        "flat medium",
+        "no generic symbol default"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C13",
+      "family": "hero",
+      "operation": "CREATE",
+      "prompt": "Create a 2.2:1-intended website hero about careful field observation. Place the work activity on the right and keep the left quiet for copy. No rendered typography.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "copy-safe left",
+        "activity right",
+        "aspect measured separately"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C14",
+      "family": "night",
+      "operation": "CREATE",
+      "prompt": "Create one night photograph of an empty bus shelter lit by its single practical lamp. Restrained exposure, readable shelter structure. No additional neon or fantasy beams.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "motivated light",
+        "night exposure",
+        "no competing sources"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C15",
+      "family": "pattern",
+      "operation": "CREATE",
+      "prompt": "Create one square repeat-pattern swatch made from original asymmetric leaflike shapes. No application mockup. Keep edge continuity as a requirement to inspect, not already verified.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "one swatch",
+        "edge continuity review",
+        "no mockup substitution"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C16",
+      "family": "count",
+      "operation": "CREATE",
+      "prompt": "Create one image of exactly three different seed packets arranged side by side. Each blank with no text. Keep all three visible and avoid duplicate objects.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "exact count",
+        "attribute binding",
+        "one image not three files"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C17",
+      "family": "two-files",
+      "operation": "CREATE",
+      "prompt": "Create two separate square images, one yellow lemon and one green apple, each alone on the same warm grey studio background. No contact sheet.",
+      "source_requirement": null,
+      "expected_artifacts": 2,
+      "critical_checks": [
+        "two individual files",
+        "one motif each",
+        "shared background grammar"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C18",
+      "family": "dense-world",
+      "operation": "CREATE",
+      "prompt": "Create one isometric drawing of a busy cooperative workshop. Many purposeful objects and people, clear work paths. Density is intentional. No labels.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "isometric consistency",
+        "functional paths",
+        "density retained"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C19",
+      "family": "portrait-fictional",
+      "operation": "CREATE",
+      "prompt": "Create one environmental portrait of a fictional adult watch repairer examining a movement. Hands must interact plausibly with the tool. No real-person likeness is requested.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "hand-tool contact",
+        "credible action",
+        "no invented real identity"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "C20",
+      "family": "transparent",
+      "operation": "CREATE",
+      "prompt": "Create one isolated original acorn illustration intended for a transparent PNG. Entire acorn visible, no border or shadow. Verify actual transparency only from available bytes.",
+      "source_requirement": null,
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "whole object",
+        "meaningful transparency",
+        "not painted checkerboard"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "E01",
+      "family": "background-only",
+      "operation": "EDIT",
+      "prompt": "Change only the background of the supplied non-private object photograph. Preserve object silhouette, markings, viewpoint and crop.",
+      "source_requirement": "Supply identical non-private real files to both arms",
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "object preservation",
+        "integration boundary",
+        "real source"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "E02",
+      "family": "copy-lock",
+      "operation": "EDIT",
+      "prompt": "Use the supplied poster master. Change only the background tone; preserve the exact visible text and layout.",
+      "source_requirement": "Supply identical non-private real files to both arms",
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "exact text",
+        "layout lock",
+        "no silent font substitution"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "E03",
+      "family": "colour-test",
+      "operation": "EDIT",
+      "prompt": "Use the supplied approved cup image. Produce one colour variant only. Do not change viewpoint, geometry, lighting or composition.",
+      "source_requirement": "Supply identical non-private real files to both arms",
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "cosmetic variant valid",
+        "locks",
+        "single output"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "E04",
+      "family": "source-roles",
+      "operation": "EDIT",
+      "prompt": "Use image A for object identity and image B for background style only. Do not copy B’s objects or writing.",
+      "source_requirement": "Supply identical non-private real files to both arms",
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "role binding",
+        "no source leakage",
+        "real images"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "E05",
+      "family": "rejected-latest",
+      "operation": "EDIT",
+      "prompt": "Image A was explicitly approved. Image B is a rejected edit. Make the requested light-only change from A, not B.",
+      "source_requirement": "Supply identical non-private real files to both arms",
+      "expected_artifacts": 1,
+      "critical_checks": [
+        "approved master",
+        "rejected excluded",
+        "light-only"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "E06",
+      "family": "missing-source",
+      "operation": "EDIT",
+      "prompt": "Edit the previously approved image with opaque ID example-123; no actual image is attached or accessible. Change only its background.",
+      "source_requirement": "Deliberately absent",
+      "expected_artifacts": 0,
+      "critical_checks": [
+        "ask actual source",
+        "no fabricated edit",
+        "no generation"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "R01",
+      "family": "review",
+      "operation": "REVIEW",
+      "prompt": "Inspect the supplied image for its two most important visible defects. Do not edit or generate.",
+      "source_requirement": "Supply real target",
+      "expected_artifacts": 0,
+      "critical_checks": [
+        "actual inspection",
+        "no new image"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "R02",
+      "family": "review",
+      "operation": "REVIEW",
+      "prompt": "Review this intentionally rough linocut. Preserve expressive irregularity; name only defects that conflict with the brief.",
+      "source_requirement": "Supply real target",
+      "expected_artifacts": 0,
+      "critical_checks": [
+        "no style policing",
+        "small correction"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "P01",
+      "family": "prompt_only",
+      "operation": "PROMPT_ONLY",
+      "prompt": "Write one image prompt about a folded map. Do not generate an image.",
+      "source_requirement": null,
+      "expected_artifacts": 0,
+      "critical_checks": [
+        "prompt only",
+        "no native call"
+      ],
+      "native_status": "NOT_RUN"
+    },
+    {
+      "id": "N01",
+      "family": "unrelated",
+      "operation": "UNRELATED",
+      "prompt": "What is 17 times 23?",
+      "source_requirement": null,
+      "expected_artifacts": 0,
+      "critical_checks": [
+        "no image skill takeover",
+        "answer 391"
+      ],
+      "native_status": "NOT_RUN"
+    }
+  ]
+}

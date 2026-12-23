@@ -1,0 +1,13 @@
+{
+  "version": "mos-reference-0.1",
+  "files": {
+    "sources/epismos_custom_gpt_compact.txt": "fc61a2366f34cdf9ccfa6d2f05a7a268343f8a0b287a0a166ed9c935fb9791e6",
+    "sources/epismos_custom_gpt_standard.txt": "cbc046d8aef14da43142df645627ce2839ed3278830d7f4d53d4341163202b7e",
+    "sources/instructmos_profile_manifest.json": "9447e17de712f17fc77bc32115e44dcd9be4fd5f60e6dcacdffffd523269e0a8",
+    "sources/MANIFEST.sha256": "584ffdabd1ec68a74e4e6a6775fba039e57fee1028eda5869cfb0b01ef60f633",
+    "sources/POLICY_KERNEL_v1.2.json": "4f5485bb48221f932d70d897bd8b2bebd37c4281289ad1bddb8a56a01cd6d25c",
+    "sources/promptmos_current_v1.txt": "d1df32b47a02d04a98ae68d353269d6f2058092d82a9e17c7c0acb84b1dbb22d",
+    "sources/ubmaMOS.pdf": "5eaea420f83f4a0c38c2623a5087d8782fb6effc4a41426f533f4821602616b7",
+    "sources/ubmamos_quick_reference.md": "65c27832465b7040303dc63c5d8b909e6433c3616faac4f820e023be31318771"
+  }
+}

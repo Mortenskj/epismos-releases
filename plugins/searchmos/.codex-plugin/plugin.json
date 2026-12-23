@@ -1,0 +1,27 @@
+{
+  "interface": {
+    "displayName": "searchMOS",
+    "shortDescription": "Research med kilder og klare beslutninger",
+    "longDescription": "Unders\u00f8g sp\u00f8rgsm\u00e5l, sammenlign muligheder og efterpr\u00f8v p\u00e5stande med afg\u00f8rende kilder, relevant modbevis og tydelig usikkerhed. Indeholder ogs\u00e5 searchmos-check til at efterpr\u00f8ve f\u00e6rdige rapporter fra andre AI-v\u00e6rkt\u00f8jer. Bruger v\u00e6rtens tilg\u00e6ngelige v\u00e6rkt\u00f8jer.",
+    "developerName": "Morten Oxholm Skj\u00e6rb\u00e6k",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Hj\u00e6lp mig med at unders\u00f8ge et sp\u00f8rgsm\u00e5l og n\u00e5 frem til en kildebaseret beslutning.",
+      "Efterpr\u00f8v en p\u00e5stand: find afg\u00f8rende kilder, det st\u00e6rkeste modargument og det, der stadig er usikkert.",
+      "Efterpr\u00f8v denne deep research-rapport: holder kilderne, tallene og datoerne?"
+    ],
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "logo": "./assets/mos-copper-icon-512.png"
+  },
+  "name": "searchmos",
+  "version": "0.4.3",
+  "description": "Skarpere researchprompts, kildebaseret research og efterpr\u00f8vning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed.",
+  "author": {
+    "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

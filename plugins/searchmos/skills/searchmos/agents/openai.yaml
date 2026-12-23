@@ -1,0 +1,5 @@
+interface:
+  display_name: searchMOS
+  short_description: Undersøg spørgsmål og efterprøv påstande med kilder. Brug til
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

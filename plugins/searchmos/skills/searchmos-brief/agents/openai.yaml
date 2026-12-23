@@ -1,0 +1,5 @@
+interface:
+  display_name: searchmos-brief
+  short_description: Gør en researchanmodning skarp, før den sendes til deep research
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "O01",
+      "family": "Indgang",
+      "title": "Læserens arbejdsopgave",
+      "use_when": "Siden åbner med interne navne eller en funktionsliste.",
+      "avoid_when": "Læseren allerede kender opgaven og søger en bestemt reference.",
+      "why": "Den kendte situation giver ukendte begreber et sted at lande.",
+      "how": "Skriv hvem der forsøger at gøre hvad under hvilken betingelse. Navngiv funktionen, når navnet hjælper.",
+      "example": "Skal arbejdsreglen med i dine almindelige chats, eller hører den til i ét projekt?",
+      "check": "Kan en ny læser fortælle, hvem siden hjælper, uden at gentage titlen?",
+      "sources": [
+        "GOV",
+        "KLAR",
+        "JTBD"
+      ]
+    },
+    {
+      "id": "O02",
+      "family": "Indgang",
+      "title": "Fortjent velvilje",
+      "use_when": "Læseren skal kunne genkende sin situation og give teksten tid.",
+      "avoid_when": "Læseren har brug for en pris, en frist eller et andet direkte svar.",
+      "why": "En præcis iagttagelse kan vise, at afsenderen kender situationen.",
+      "how": "Vælg én genkendelig vanskelighed og giv den hurtigt en konsekvens eller et svar.",
+      "example": "Du fik reglerne til at virke i én chat. Næste gang starter du forfra.",
+      "check": "Ville linjen også passe til hundrede andre produkter? Find et mere præcist tegn.",
+      "sources": [
+        "CICE",
+        "ARIR",
+        "KLAR"
+      ]
+    },
+    {
+      "id": "O03",
+      "family": "Indgang",
+      "title": "Et spørgsmål med en vej til svar",
+      "use_when": "Læseren har nok baggrund til at genkende det, de mangler.",
+      "avoid_when": "Hullet vedrører pris, binding, adgang, risiko eller en presserende konklusion.",
+      "why": "Nysgerrighed kræver et synligt hul og et svar, der er værd at få.",
+      "how": "Giv en kendt detalje, åbn ét spørgsmål, og indfri det inden for den læseenhed du lover.",
+      "example": "Du skifter projekt. Hvilken arbejdsregel følger faktisk med?",
+      "check": "Dæk afsløringen. Kan en læser formulere spørgsmålet og bagefter finde svaret?",
+      "sources": [
+        "LOEW",
+        "BORD"
+      ]
+    },
+    {
+      "id": "O04",
+      "family": "Indgang",
+      "title": "Et link der forudsiger indholdet",
+      "use_when": "Links og knapper har ens etiketter eller interne ord.",
+      "avoid_when": "En kunstnerisk hemmelighed er pointen, og ingen væsentlige vilkår skjules.",
+      "why": "Nærliggende spor gør det muligt at vurdere værdien af en destination.",
+      "how": "Skriv handling og genstand. Angiv, hvad brugeren kommer frem til. Sammenhold med det faktiske linkmål.",
+      "example": "Se forskellen på konto og projekt.",
+      "check": "Vis knappen alene. Hvad forventer en læser, at den åbner?",
+      "sources": [
+        "FORA",
+        "WCAG",
+        "DISC"
+      ]
+    },
+    {
+      "id": "O05",
+      "family": "Indgang",
+      "title": "Vilkår ved valget",
+      "use_when": "Et klik kan koste, binde, offentliggøre eller ændre adgang og indstillinger.",
+      "avoid_when": "Kun valgfrie detaljer eller eksempler konkurrerer om pladsen.",
+      "why": "Læseren behøver konsekvensen før handling. En prøve kan udfolde oplevelsen bagefter.",
+      "how": "Stil muligheder side om side med samme dimensioner. Vis scope, byrde og næste tilstand. Gør udvejen synlig.",
+      "example": "Prøven ændrer ingen indstillinger. Du vælger selv, om du vil åbne projektindstillinger bagefter.",
+      "check": "Peg på pris, rækkevidde, virkning og udvej før klikket.",
+      "sources": [
+        "DISC",
+        "DARK",
+        "FRAM",
+        "INK",
+        "WCAG"
+      ]
+    },
+    {
+      "id": "O06",
+      "family": "Indgang",
+      "title": "Svaret i første linje",
+      "use_when": "Brugeren skal handle nu eller spørger efter status, fejl, frist eller et konkret svar.",
+      "avoid_when": "Formålet er kontemplation eller en fiktiv afsløring med fri exit.",
+      "why": "Et tidligt svar gør den videre forklaring valgfri.",
+      "how": "Skriv resultat eller første nødvendige handling. Læg begrundelse, kilde og eksempel bagefter.",
+      "example": "Fristen er fredag klokken 12. Send formularen, før du bestiller en tid.",
+      "check": "Kan man handle korrekt efter første linje, og er frist og betingelse verificeret?",
+      "sources": [
+        "KLAR",
+        "GOV",
+        "PRES"
+      ]
+    },
+    {
+      "id": "O07",
+      "family": "Indgang",
+      "title": "Hvorfor hændelsen er værd at fortælle",
+      "use_when": "En kronologi viser et forløb uden at vise, hvad der er på spil.",
+      "avoid_when": "Opgaven kun er at levere en instruktion eller kort status.",
+      "why": "Det, der bryder forventningen, kan gøre fortællingens relevans tydelig.",
+      "how": "Vælg det brud, der ændrer noget for nogen. Lad den konkrete følge vise, hvorfor det betyder noget.",
+      "example": "De fire underskrifter så ens ud. Først den sidste gav holdet adgang til hallen.",
+      "check": "Kan en læser pege på den konkrete forskel efter hændelsen?",
+      "sources": [
+        "LABO",
+        "BRUN",
+        "NUTG"
+      ]
+    },
+    {
+      "id": "S01",
+      "family": "Scene og struktur",
+      "title": "Den ene bærende detalje",
+      "use_when": "En abstraktion mangler form, sted eller et sansepunkt.",
+      "avoid_when": "Detaljen skal opfindes i journalistik eller dokumentarisk stof.",
+      "why": "En iagttagelig ting kan bære en større betydning uden lang forklaring.",
+      "how": "Vælg noget, som påvirker handlingen eller bærer temaet. Mærk fiktive illustrationer.",
+      "example": "Hun lægger nøglen på disken med tænderne mod døren.",
+      "check": "Hvilket tab giver det at fjerne detaljen? Kan den i faktastof føres til en kilde?",
+      "sources": [
+        "NPS",
+        "QUIR",
+        "NIEM"
+      ]
+    },
+    {
+      "id": "S02",
+      "family": "Scene og struktur",
+      "title": "Synsvinkel som vidensgrænse",
+      "use_when": "Fortælleren ved for meget, eller stemmer glider sammen.",
+      "avoid_when": "Et officielt svar skal være entydigt og upersonligt.",
+      "why": "Hvem der fortæller, og hvad fortællingen lader os vide, er to forskellige valg.",
+      "how": "Markér hvem der taler, hvad de kan vide, og hvad de kan aflæse af andre.",
+      "example": "Jeg så hans hånd over låsen. Om han ville åbne, vidste jeg ikke.",
+      "check": "Understreg private tanker. Kræver nogen en ny kilde eller et signaleret perspektivskift?",
+      "sources": [
+        "FOCA",
+        "BARO"
+      ]
+    },
+    {
+      "id": "S03",
+      "family": "Scene og struktur",
+      "title": "Følge frem for rækkefølge",
+      "use_when": "Begivenheder virker tilfældige, eller årsagen er svær at finde.",
+      "avoid_when": "Kilderne kun belægger rækkefølgen. Angiv usikkerhed om årsagen.",
+      "why": "Forskellen på hvad der følger, og hvad der faktisk forårsager det, er læserens holdepunkt.",
+      "how": "I fiktion gør en tidligere handling den næste mulig. I fakta skriv kun fordi, når belægget bærer det.",
+      "example": "Efter mødet blev nøglerne afleveret. Referatet angiver ingen begrundelse.",
+      "check": "Kan næste handling stadig ske, hvis det foregående led forsvinder? Hvilken kilde afgør årsagen?",
+      "sources": [
+        "ARIP",
+        "BRUN",
+        "TOUL"
+      ]
+    },
+    {
+      "id": "S04",
+      "family": "Scene og struktur",
+      "title": "Omslaget der ændrer betydningen",
+      "use_when": "En scene leverer aktivitet uden ændring, eller et twist føles vilkårligt.",
+      "avoid_when": "En guide kun skal forklare et valg eller vise en handling.",
+      "why": "Erkendelse kan ændre betydningen af tidligere detaljer, når den udspringer af dem.",
+      "how": "Skriv førtilstanden og eftertilstanden. Placer et redeligt forvarsel, og lad ændringen få en mærkbar følge.",
+      "example": "Hun afleverer nøglen, så hun kan gå. Han stiller en ekstra stol frem.",
+      "check": "Kan man se, hvad der gjorde omslaget muligt, når man læser tilbage?",
+      "sources": [
+        "ARIP",
+        "BORD",
+        "STOR"
+      ]
+    },
+    {
+      "id": "S05",
+      "family": "Scene og struktur",
+      "title": "Spænding eller overraskelse",
+      "use_when": "En scene mister energi, fordi publikum intet har at holde øje med.",
+      "avoid_when": "Oplysningen er et væsentligt vilkår før et faktuelt valg.",
+      "why": "Viden om en risiko kan skabe forventning. En sent vist oplysning kan overraske.",
+      "how": "Skriv hvad publikum og figur ved i hvert øjeblik. Flyt kun én oplysning mellem de to varianter.",
+      "example": "Seeren har set vandet stige under gulvet. Figuren lægger øret mod væggen for at høre musikken.",
+      "check": "Kan en læser ane en relevant fare, selv om løsningen er åben?",
+      "sources": [
+        "BORD",
+        "LOEW",
+        "FOCA"
+      ]
+    },
+    {
+      "id": "S06",
+      "family": "Scene og struktur",
+      "title": "Scenens ændring",
+      "use_when": "Mange scener har den samme funktion.",
+      "avoid_when": "En pause ændrer tempo, betydning eller karakterforståelse på en ønsket måde.",
+      "why": "En mærkbar ændring giver en redigerbar grund til at beholde scenen.",
+      "how": "Navngiv handling, modstand og ny tilstand. Fortæl de tilstødende scener uden den midterste.",
+      "example": "Før middagen kan Lea bede om hjælp. Efter den ved hun, hvem der kommer til at betale.",
+      "check": "Hvad bliver uforklarligt eller mærkbart fladere, når scenen udgår?",
+      "sources": [
+        "AUGU",
+        "STOR",
+        "ARIP"
+      ]
+    },
+    {
+      "id": "S07",
+      "family": "Scene og struktur",
+      "title": "Scene, sammendrag og spring",
+      "use_when": "Små hændelser får lige meget plads, eller tidsforløbet er uklart.",
+      "avoid_when": "Dokumentation kræver fuld rækkefølge.",
+      "why": "Fortælletid lader redaktøren prioritere, hvad publikum oplever og hvad de orienteres om.",
+      "how": "Scenelæg vendepunktet. Sammenfat gentagelse. Sæt tid og sted ved et spring, hvis læseren ellers må gætte.",
+      "example": "Hun tog samme tog i tre måneder. Mandag sad nogen på hendes plads.",
+      "check": "Kan læseren lokalisere hvert spring og forstå, hvorfor netop nu får plads?",
+      "sources": [
+        "FOCA",
+        "BARO"
+      ]
+    },
+    {
+      "id": "S08",
+      "family": "Scene og struktur",
+      "title": "Det underforståede",
+      "use_when": "Dialogen forklarer det, figurerne allerede ved, eller et sandt udsagn leder til en forkert antagelse.",
+      "avoid_when": "Vilkår, tilladelser eller sikkerhed afhænger af fortolkningen.",
+      "why": "Konteksten kan få de samme ord til at bære en ekstra betydning.",
+      "how": "Skriv det bogstavelige og den sandsynlige læsning hver for sig. Behold undertekst i scenen. Udfold afgørende betydning i guiden.",
+      "example": "“Du har jo stadig nøglen,” siger hun og flytter hånden fra låsen.",
+      "check": "Skriv den stærkeste fejludlægning. Ret teksten, hvis konsekvensen er reel.",
+      "sources": [
+        "GRIC",
+        "FRAM",
+        "DARK"
+      ]
+    },
+    {
+      "id": "S09",
+      "family": "Scene og struktur",
+      "title": "Motiv der vender forandret tilbage",
+      "use_when": "En sang, tale eller bog har enkeltdele uden forbindelse.",
+      "avoid_when": "Gentagelsen fungerer som en tom markør eller antyder en garanti.",
+      "why": "En genkendelig detalje kan vise udvikling uden endnu en forklaring.",
+      "how": "Plant et tegn. Lad det optræde igen, når en anden situation giver det en ny betydning.",
+      "example": "Først brænder lyset, fordi nogen ventes. Senere, så de kan finde hjem.",
+      "check": "Hvad giver anden forekomst, selv med de samme ord?",
+      "sources": [
+        "POE",
+        "PATT",
+        "QUIR"
+      ]
+    },
+    {
+      "id": "S10",
+      "family": "Scene og struktur",
+      "title": "Slutningens arbejde",
+      "use_when": "Teksten dør ud eller forklarer efter den stærkeste linje.",
+      "avoid_when": "En sidste kvalifikation eller handlingsvej er nødvendig for korrekt brug.",
+      "why": "En slutning kan indfri det første spørgsmål eller efterlade et præcist næste spørgsmål.",
+      "how": "Læs indledning og slutning sammen. Behold den sidste vending, som ændrer, indfrier eller åbner den aftalte handling.",
+      "example": "Du ved nu, hvor reglen hører til. Prøv at placere én af dine egne.",
+      "check": "Kan læseren finde det lovede svar eller det næste skridt?",
+      "sources": [
+        "POE",
+        "QUIR",
+        "LABO"
+      ]
+    },
+    {
+      "id": "V01",
+      "family": "Stemme og rytme",
+      "title": "Brud mellem to billeder",
+      "use_when": "Et digt, fotoessay eller en sang kan lade billeder skabe en relation.",
+      "avoid_when": "Bruddet fjerner en betingelse eller gør et sagsforløb uklart.",
+      "why": "Et snit kan ændre, hvordan det ene billede kaster lys på det andet.",
+      "how": "Vælg to selvstændige billeder. Prøv pause og sammenknytning højt. Overfør funktionen uden at kopiere japansk metrik.",
+      "example": "Lyset går ud. / På bordet tørrer en cirkel af kaffe.",
+      "check": "Kan begge billeder ses, og ændrer pausen deres relation?",
+      "sources": [
+        "HAIK",
+        "CAES"
+      ]
+    },
+    {
+      "id": "V02",
+      "family": "Stemme og rytme",
+      "title": "Mundprøven",
+      "use_when": "En tekst er tung, monoton eller skal tales højt.",
+      "avoid_when": "Læsere først og fremmest skal skanne tavst efter én præcis oplysning.",
+      "why": "Højtlæsning kan afsløre, hvor rytmen trækker trykket væk fra meningen.",
+      "how": "Læs uden at rette. Markér åndedrag og betonede ord. Ret dér, hvor en lytter kan miste handling eller adresse.",
+      "example": "Sæt reglen her. / Den gælder, mens du arbejder i dette projekt.",
+      "check": "Lyt uden at se teksten. Hørte du hvilken regel der gælder hvor?",
+      "sources": [
+        "CAES",
+        "PATT",
+        "KLAR"
+      ]
+    },
+    {
+      "id": "V03",
+      "family": "Stemme og rytme",
+      "title": "Ordtryk mod musiktryk",
+      "use_when": "En sangtekst er klar på papir, men kan være svær at synge.",
+      "avoid_when": "Der mangler en melodi. Hold en sangbarhedsdom åben.",
+      "why": "Taleaccent, melodisk vægt og pauser kan støtte eller bevidst modsige sangens mening.",
+      "how": "Markér naturligt tryk og stærke slag hver for sig. Syng begge muligheder til melodien og notér, hvad der høres.",
+      "example": "Trykket i “lad LYS-et stå” er en hypotese, indtil linjen er prøvet med musikken.",
+      "check": "Optag en guidevokal. Hvilket ord hører en lytter forkert uden tekstblad?",
+      "sources": [
+        "PATT",
+        "CAES"
+      ]
+    },
+    {
+      "id": "V04",
+      "family": "Stemme og rytme",
+      "title": "Omkvæd med udvikling",
+      "use_when": "Omkvædet er generisk, eller verset allerede siger det samme.",
+      "avoid_when": "Gentagelse gør en funktionel tekst mindre tydelig.",
+      "why": "Den samme linje kan få ny betydning efter et nyt vilkår i verset.",
+      "how": "Vælg en bærende linje. Lad hvert vers ændre dens hvem, hvorfor eller indsats.",
+      "example": "Lad lyset stå. Først til én, der kan nå hjem. Siden til én, der ikke kommer.",
+      "check": "Hvad ændrer andet vers, selv hvis du ikke citerer omkvædet?",
+      "sources": [
+        "PATT",
+        "POE"
+      ]
+    },
+    {
+      "id": "V05",
+      "family": "Stemme og rytme",
+      "title": "Fast stemme, fleksibel tone",
+      "use_when": "Samme brand møder både en nysgerrig og en frustreret bruger.",
+      "avoid_when": "Afsenderens stemme er ukendt, og et stærkt tonegreb ville opfinde et mandat.",
+      "why": "Læseren kan genkende afsenderens holdning til fakta, selv når tempo og varme varierer.",
+      "how": "Fasthold ordvalg og redelighed. Vælg tone efter situation og genre.",
+      "example": "Fejl. “Prøven blev ikke gemt. Kopiér din tekst, før du lukker.” Invitation. “Prøv en af dine egne regler.”",
+      "check": "Vil begge svar føles som samme afsender, også for en bruger på en dårlig dag?",
+      "sources": [
+        "MAIL",
+        "KLAR"
+      ]
+    },
+    {
+      "id": "V06",
+      "family": "Stemme og rytme",
+      "title": "Konkret og abstrakt i veksel",
+      "use_when": "En tekst har mange detaljer uden mening eller idéer uden noget at se.",
+      "avoid_when": "En nøgledefinition skal stå selvstændigt uden et billede, der kan fejlstyre.",
+      "why": "Vekslen mellem iagttagelse og betydning kan bære læseren begge veje.",
+      "how": "Følg en detalje med én linje om betydningen. Vend tilbage til en konsekvens eller ny situation.",
+      "example": "Nøglen lå under måtten. Adgangen var fælles i praksis. Kun bestyrelsen stod på aftalen.",
+      "check": "Kan du skelne tolkningen fra belægget, og er begge nødvendige?",
+      "sources": [
+        "NUTG",
+        "NPS",
+        "TOUL"
+      ]
+    },
+    {
+      "id": "L01",
+      "family": "Læring og handling",
+      "title": "Analogi med synlig kant",
+      "use_when": "En ukendt funktion har en præcis lighed med noget kendt.",
+      "avoid_when": "Billedet antyder en anden pris, garanti eller teknisk virkning.",
+      "why": "En analogi kan transportere en bestemt relation.",
+      "how": "Navngiv hvad der svarer til hvad, og hvor billedet stopper. Vis den bogstavelige forklaring ved siden af.",
+      "example": "Tænk på et notat i en projektmappe. Det bliver i mappen. Billedet forklarer kun rækkevidden, så forrang står særskilt.",
+      "check": "Hvilken forkert teknisk konsekvens kunne billedet få en læser til at udlede?",
+      "sources": [
+        "NPS",
+        "THOU",
+        "GROU"
+      ]
+    },
+    {
+      "id": "L02",
+      "family": "Læring og handling",
+      "title": "Gennemarbejdet første eksempel",
+      "use_when": "Førstegangsbrugeren ved ikke, hvor valget begynder.",
+      "avoid_when": "En erfaren læser søger en hurtig reference.",
+      "why": "Et eksempel viser, hvilke dele af problemet der betyder noget, før brugeren prøver selv.",
+      "how": "Vis reglen og gennemfør én konkret case. Giv derpå en tilsvarende opgave med nye detaljer.",
+      "example": "En litteraturliste er kun nødvendig i ét studieprojekt. Derfor hører kravet til i det projekt.",
+      "check": "Forklarer eksemplet kriteriet, eller kan læseren kun huske facit?",
+      "sources": [
+        "MAYE",
+        "WOOD"
+      ]
+    },
+    {
+      "id": "L03",
+      "family": "Læring og handling",
+      "title": "Fjern støtten i trin",
+      "use_when": "Brugeren lykkes med instruktionen i hånden og mister retning uden den.",
+      "avoid_when": "Fejl er irreversible, eller støtten er nødvendig som tilgængelighed.",
+      "why": "Guidet handling og selvstændig brug stiller forskellige krav.",
+      "how": "Vis et eksempel, giv en ledetråd ved næste forsøg, og bed til sidst om et selvstændigt valg i en sikker prøve.",
+      "example": "Vis først placeringen af én regel. Giv derefter et nyt behov, som brugeren selv kan placere.",
+      "check": "Hvor stopper personen, når ledetråden fjernes? Giv støtte dér.",
+      "sources": [
+        "WOOD",
+        "MAYE"
+      ]
+    },
+    {
+      "id": "L04",
+      "family": "Læring og handling",
+      "title": "Egne ord efter valget",
+      "use_when": "Det betyder noget, om modtageren kan forklare virkningen.",
+      "avoid_when": "En tvungen quiz eller et ydmygende format svækker frivilligheden.",
+      "why": "En forklaring med egne ord kan vise, hvor afsenderen skal blive tydeligere.",
+      "how": "Stil ét åbent spørgsmål om konsekvensen. Gør svaret til feedback på teksten og giv mulighed for at springe over.",
+      "example": "Hvad forventer du, når du åbner en chat uden for det projekt?",
+      "check": "Dækker svaret både rækkevidde og afgrænsning? Led uden om svarordene.",
+      "sources": [
+        "TEAC",
+        "GROU"
+      ]
+    },
+    {
+      "id": "L05",
+      "family": "Læring og handling",
+      "title": "Overførsel til en ny situation",
+      "use_when": "Effekten, du søger, er forståelse, som kan bruges igen.",
+      "avoid_when": "Opgaven kun skal tjekke, om et link eller en instruktion kan findes.",
+      "why": "En ny situation kan afsløre, om princippet er forstået uden at gentage de kendte ord.",
+      "how": "Skift person, omstændigheder og ordvalg. Behold beslutningsprincippet. Vurder valg og begrundelse separat.",
+      "example": "Du vil have korte svar i almindelige chats, mens dit studieprojekt kræver lange kildehenvisninger. Hvor hører reglerne til?",
+      "check": "Kan brugeren begrunde begge placeringer uden at få ledetråde?",
+      "sources": [
+        "BUTL",
+        "MAYE",
+        "TEAC"
+      ]
+    },
+    {
+      "id": "P01",
+      "family": "Værdi og valg",
+      "title": "Fremskridtet i situationen",
+      "use_when": "Produktteksten lister egenskaber, men viser ikke hvorfor nogen vil bruge dem.",
+      "avoid_when": "Opgaven alene er teknisk dokumentation af en kendt funktion.",
+      "why": "En konkret opgave viser, hvornår redskabet har værdi.",
+      "how": "Find en brugerobservation eller mærk en antagelse. Skriv situation, ønsket fremskridt og brugerens nuværende vej.",
+      "example": "Når reglerne ligger i fem chats, vil du samle dem ét sted, hvor du kan finde dem igen.",
+      "check": "Genkender brugeren sin situation uden et ledende spørgsmål?",
+      "sources": [
+        "JTBD",
+        "GOV",
+        "SOME"
+      ]
+    },
+    {
+      "id": "P02",
+      "family": "Værdi og valg",
+      "title": "Løfte med synlig mekanisme",
+      "use_when": "Copy lover klarhed, kvalitet eller tid uden at vise hvordan.",
+      "avoid_when": "Belægget for løftet mangler. Gå ned til det, der faktisk kan vises.",
+      "why": "Et demonstreret arbejdstrin gør løftet afprøveligt.",
+      "how": "Skriv resultat, funktion og synligt bevis. Adskil funktion, hensigt og målt effekt.",
+      "example": "Se et eksempel på, hvordan en arbejdsregel placeres i det projekt, hvor den skal gælde.",
+      "check": "Hvilken aktuel funktion, demonstration eller måling bærer hvert løfte?",
+      "sources": [
+        "ARIR",
+        "TOUL",
+        "JTBD"
+      ]
+    },
+    {
+      "id": "P03",
+      "family": "Værdi og valg",
+      "title": "Sammenlignelige valg",
+      "use_when": "Salg eller onboarding gør den foretrukne mulighed konkret og de andre diffuse.",
+      "avoid_when": "En mulighed faktisk ikke findes. Angiv betingelsen eller fjern den.",
+      "why": "Ens målepunkter gør sproglig asymmetri lettere at få øje på.",
+      "how": "Vis mål, pris, rækkevidde og konsekvens i samme rækkefølge. Skriv en neutral udvej.",
+      "example": "Se et eksempel · Læs forskellen · Spring over.",
+      "check": "Byt rækkefølgen. Er et reelt alternativ blevet sværere at forstå?",
+      "sources": [
+        "FRAM",
+        "DARK",
+        "CHOI",
+        "MODS",
+        "WCAG"
+      ]
+    },
+    {
+      "id": "P04",
+      "family": "Værdi og valg",
+      "title": "Det bedste modargument",
+      "use_when": "En konklusion virker uundgåelig, fordi de andre forklaringer er beskåret.",
+      "avoid_when": "Læseren skal reagere nu. Vis den nødvendige handling først.",
+      "why": "En reel indvending viser, hvornår en anbefaling holder.",
+      "how": "Skriv den stærkeste rival. Peg på den observation, der kunne skelne, og opdatér konklusionen hvis belægget kræver det.",
+      "example": "Et fast format kan hjælpe flere redaktører. Prøv det både på en fejlbesked og i en længere guide.",
+      "check": "Kan en fortaler for det andet valg genkende sin bedste grund?",
+      "sources": [
+        "TOUL",
+        "PLAT",
+        "MODS"
+      ]
+    },
+    {
+      "id": "P05",
+      "family": "Værdi og valg",
+      "title": "Vend forklaringsretningen",
+      "use_when": "To påstande lyder ens, men gør forskellige ting til årsag eller kriterium.",
+      "avoid_when": "Et tænkt dilemma skjuler faktiske muligheder, eller data afgør allerede spørgsmålet.",
+      "why": "En vendt præmis kan vise, hvilken del af argumentet der bærer resultatet.",
+      "how": "Formulér begge retninger. Hold resten af scenariet fast. Angiv, hvad der kan skelne.",
+      "example": "Valgte læseren korrekt, fordi guiden var forstået? Vi har kun set selve valget.",
+      "check": "Hvilken observation kan skelne et korrekt gæt fra forståelse?",
+      "sources": [
+        "PLAT",
+        "THOU",
+        "TOUL"
+      ]
+    },
+    {
+      "id": "E01",
+      "family": "Redaktionel kontrol",
+      "title": "Skift socialt udsigtspunkt",
+      "use_when": "Én case skal repræsentere en målgruppe, eller et strukturelt vilkår ligner et personligt problem.",
+      "avoid_when": "De andre perspektiver kun kan udtrykkes gennem opdigtede motiver.",
+      "why": "Fortællinger udvælger relationer og kontekst. Et andet udsigtspunkt kan vise, hvad der faldt ud.",
+      "how": "Find en berørt person eller institution med andre vilkår. Adskil kildens udsagn fra en mulig læsning.",
+      "example": "Bestyrelsen ser de ledige tider i kalenderen. Personen, der vil låne hallen, har ingen adgang.",
+      "check": "Hvilket faktisk spor giver det oversete udsigtspunkt vægt?",
+      "sources": [
+        "SOME",
+        "BRUN",
+        "FRAM"
+      ]
+    },
+    {
+      "id": "E02",
+      "family": "Redaktionel kontrol",
+      "title": "Spor hvert bærende udsagn",
+      "use_when": "Teksten påstår effekt, produktstatus, størrelse eller årsag.",
+      "avoid_when": "Ren fiktion uden påstande om virkelige forhold. Kontrollér i stedet værkets egne regler.",
+      "why": "En kilde kan støtte én del af et udsagn og mangle den afgørende betingelse.",
+      "how": "Skriv udsagn, nærmeste kilde, styrke og grænse. Bevar negationer, enheder, tid, aktør, adgang og version.",
+      "example": "Demoen viser en sortering. Tidsbesparelsen er endnu ukendt.",
+      "check": "Hvilket ord i den omskrevne tekst kræver stærkere belæg end originalen?",
+      "sources": [
+        "TOUL",
+        "PRES",
+        "VALE"
+      ]
+    },
+    {
+      "id": "E03",
+      "family": "Redaktionel kontrol",
+      "title": "Det synlige før fortolkningen",
+      "use_when": "En værktekst tilskriver intentioner, før den viser hvad der er i værket.",
+      "avoid_when": "Kunstnerens dokumenterede ord er selve emnet. Gengiv dem med kilde.",
+      "why": "En synlig detalje giver samtalen om en fortolkning et fælles holdepunkt.",
+      "how": "Skriv observation, foreslå en læsning og en rival, og vis sporet bag hver.",
+      "example": "En grøn dør står alene i sandet. Åbningen kan invitere. Afstanden til vandet kan få døren til at virke løsrevet.",
+      "check": "Kan to læsninger pege på værket uden at tilskrive intentioner?",
+      "sources": [
+        "YALE",
+        "HARV",
+        "NPS"
+      ]
+    },
+    {
+      "id": "E04",
+      "family": "Redaktionel kontrol",
+      "title": "Dokumentarisk scene med vidner",
+      "use_when": "En reportage, case eller testimonial skal være konkret.",
+      "avoid_when": "Der mangler observation, kilde eller præcist citat. Brug verificerede oplysninger eller mærket fiktion.",
+      "why": "Detaljer får kraft, når deres vej ind i teksten kan forklares.",
+      "how": "Registrér observation, dokument og interview. Tilføj ingen sammensatte personer eller opfundne detaljer som fakta.",
+      "example": "Ifølge referatet blev forslaget vedtaget. Det står åbent, hvordan åbningen finansieres.",
+      "check": "Hvilken kilde dokumenterer hvert citat, sansepunkt og tidsskift?",
+      "sources": [
+        "NIEM",
+        "PRES",
+        "NUTG"
+      ]
+    },
+    {
+      "id": "E05",
+      "family": "Redaktionel kontrol",
+      "title": "Forbehold tæt på løftet",
+      "use_when": "Oplevelsen gør en usikker konklusion let at læse som sikker.",
+      "avoid_when": "Forbeholdet er uden betydning for læserens beslutning eller genre.",
+      "why": "Indlevelse kan påvirke overbevisninger. Det gør en præcis afgrænsning værdifuld, dér hvor forventningen dannes.",
+      "how": "Flyt den beslutningsændrende betingelse op til udsagnet. Ret den stærkeste plausible fejllæsning.",
+      "example": "Knappen siger “Prøv en fiktiv opsætning”. Ved siden af står, at prøven ikke ændrer indstillinger.",
+      "check": "Vis kun løftet og dets nærmeste kontekst. Hvad forventer læseren nu?",
+      "sources": [
+        "TRAN",
+        "DARK",
+        "GRIC"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plugmos",
+  "version": "0.3.0",
+  "description": "Design, build, review, or repair the smallest skill, agent-plugin, or MCP integration that solves a concrete plugMOS task.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "plugMOS",
+        "shortDescription": "Skills, plugins and MCP, kept small",
+        "longDescription": "Design, build, review or repair the smallest skill, agent plugin or MCP integration that solves a concrete task. Keeps protocol rules, host rules and design choices apart, and says which layer was actually tested. The skill is written in Danish.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Use plugMOS to find the smallest integration that solves my task.",
+          "Use plugMOS to review this plugin without changing it."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png"
+      }
+    }
+  }
+}

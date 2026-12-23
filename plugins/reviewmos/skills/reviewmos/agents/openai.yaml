@@ -1,0 +1,5 @@
+interface:
+  display_name: reviewMOS
+  short_description: Brug reviewMOS ved bestilt review af HTML, UI, interaktive slides
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

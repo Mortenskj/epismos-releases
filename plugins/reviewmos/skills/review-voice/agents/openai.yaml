@@ -1,0 +1,5 @@
+interface:
+  display_name: review-voice
+  short_description: Tjek en tekstpassages stemme mod brugerens konkrete tonebrief eller
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png

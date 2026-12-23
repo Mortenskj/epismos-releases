@@ -1,0 +1,8 @@
+interface:
+  icon_large: "./assets/mos-copper-icon-512.png"
+  icon_small: "./assets/mos-copper-icon-128.png"
+  display_name: "poetMOS"
+  short_description: "Fortælling med dømmekraft"
+  default_prompt: "Brug poetMOS til at styrke denne tekst eller brugerrejse og bevar det, læseren skal kunne stole på."
+policy:
+  allow_implicit_invocation: true

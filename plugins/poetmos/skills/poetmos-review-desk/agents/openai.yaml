@@ -1,0 +1,5 @@
+interface:
+  display_name: poetMOS Review Desk
+  short_description: Faste og tilpassede fagkald
+policy:
+  allow_implicit_invocation: false

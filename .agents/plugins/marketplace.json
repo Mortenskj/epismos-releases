@@ -180,6 +180,102 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "epismos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/epismos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "harnessmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/harnessmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "picmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/picmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Other"
+    },
+    {
+      "name": "plugmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/plugmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "poetmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/poetmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "reversemos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/reversemos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "reviewmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/reviewmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "searchmos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/searchmos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

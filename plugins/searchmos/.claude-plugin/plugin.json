@@ -1,0 +1,10 @@
+{
+  "name": "searchmos",
+  "version": "0.4.3",
+  "description": "Skarpere researchprompts, kildebaseret research og efterprøvning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "icon": "./assets/mos-copper-icon-512.png",
+  "license": "MIT"
+}

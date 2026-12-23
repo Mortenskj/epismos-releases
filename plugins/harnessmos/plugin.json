@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "description": "Read-only skill and plugin diagnostics: inspect supplied files, run bounded snapshot checks when tools are available, and separate verified findings from incomplete coverage and semantic hypotheses.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Læsende skill-diagnose",
+          "Kontrol med synlig dækning",
+          "Instruktionsreview"
+        ],
+        "category": "Developer Tools",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "defaultPrompt": [
+          "Tjek den vedhæftede skill-pakke uden at ændre den.",
+          "Kør harnessMOS' indbyggede selvtest og vis de faktiske resultater.",
+          "Find konkrete instruktionskonflikter, og adskil observationer fra hypoteser."
+        ],
+        "developerName": "Morten Oxholm Skjærbæk",
+        "displayName": "harnessMOS",
+        "logo": "./assets/mos-copper-icon-512.png",
+        "longDescription": "Diagnose af skill-pakker og agentinstruktioner. Kontrollerer udvalgt metadata og lokale referencer med en medfølgende checker, når værten har kodekørsel. Adskiller udførte checks, manglende dækning og semantiske hypoteser. Ingen kontoændringer eller udførelse af targetkode. Ikke en sikkerheds- eller platformcertificering.",
+        "shortDescription": "Skill-diagnose med evidens"
+      }
+    }
+  },
+  "name": "harnessmos",
+  "version": "0.1.4"
+}

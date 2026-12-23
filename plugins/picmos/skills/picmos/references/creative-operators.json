@@ -1,0 +1,78 @@
+{
+  "status": "EDITORIAL_TOOLS_NOT_NOVELTY_CLAIMS",
+  "use": "Choose at most one or two relevant mechanisms; never append the whole catalogue.",
+  "operators": [
+    {
+      "id": "functional-trace",
+      "mechanism": "Show the visible consequence of a real action rather than decorative props.",
+      "example_not_generated": "A fresh glaze drip connects a ceramic cup to the making process.",
+      "false_positive_boundary": "Do not invent damage or manufacturing details on an exact product."
+    },
+    {
+      "id": "temporal-edge",
+      "mechanism": "Choose the instant before or after an action that explains the scene.",
+      "example_not_generated": "A used brush rests beside a still-wet stroke.",
+      "false_positive_boundary": "Do not claim documentary truth or add action to a pose-locked edit."
+    },
+    {
+      "id": "viewpoint-purpose",
+      "mechanism": "Change viewpoint to reveal a meaningful relationship.",
+      "example_not_generated": "A low rim-level view makes a bowl’s thickness and empty interior legible.",
+      "false_positive_boundary": "Respect a locked camera and exact source geometry."
+    },
+    {
+      "id": "scale-relation",
+      "mechanism": "Use a controlled size relationship to communicate the idea.",
+      "example_not_generated": "A small seed beside the growth ring of its species connects origin and duration.",
+      "false_positive_boundary": "No arbitrary giant/tiny props where faithful product scale matters."
+    },
+    {
+      "id": "absence",
+      "mechanism": "Let an absent expected element carry the idea.",
+      "example_not_generated": "An untouched place setting beside a used one can express absence.",
+      "false_positive_boundary": "Do not introduce a misleading factual claim about real people."
+    },
+    {
+      "id": "material-causality",
+      "mechanism": "Make the material’s behaviour express the purpose.",
+      "example_not_generated": "Side light reveals a repaired seam instead of adding gold decoration.",
+      "false_positive_boundary": "Material swaps require permission on protected products."
+    },
+    {
+      "id": "visual-analogy",
+      "mechanism": "Map one functional relationship into another visual domain.",
+      "example_not_generated": "Braided fibres express shared load better than random connected nodes.",
+      "false_positive_boundary": "One legible mapping; not proof of engineering validity or novelty."
+    },
+    {
+      "id": "pattern-exception",
+      "mechanism": "Create meaningful repetition and one purposeful deviation.",
+      "example_not_generated": "One opened seedpod explains a row of closed pods.",
+      "false_positive_boundary": "Do not violate exact count or a mandatory family identity."
+    },
+    {
+      "id": "negative-space-function",
+      "mechanism": "Make clear space serve an actual recipient layout.",
+      "example_not_generated": "A curved handle frames copy-safe background without rendering the copy.",
+      "false_positive_boundary": "Do not impose empty space when density or full-frame imagery is requested."
+    },
+    {
+      "id": "medium-process",
+      "mechanism": "Use properties of the selected medium rather than a style label alone.",
+      "example_not_generated": "Ink pooling and paper edges shape a print-based illustration.",
+      "false_positive_boundary": "Do not inject artificial imperfection into a clinical catalogue shot."
+    },
+    {
+      "id": "human-scale-use",
+      "mechanism": "Reveal intended use through proportion and interaction.",
+      "example_not_generated": "A reachable handle and clear opening show how an interior actually works.",
+      "false_positive_boundary": "User identity, posture, daylight and circulation locks still apply."
+    },
+    {
+      "id": "graphic-hierarchy",
+      "mechanism": "Let one spatial or tonal relationship organize a complex scene.",
+      "example_not_generated": "A bright working surface anchors a dense workshop without deleting its contents.",
+      "false_positive_boundary": "Clarity is not a universal mandate for minimalist styling."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Gennemg\u00e5 min HTML-pr\u00e6sentation. V\u00e6lg de reviewere, der passer til indholdet.",
+      "Kontroll\u00e9r kun tekstkontrasten i den vedh\u00e6ftede side.",
+      "Se efter modstridende instruktioner i denne skill."
+    ],
+    "developerName": "Morten Skjaerbaek",
+    "displayName": "reviewMOS",
+    "longDescription": "V\u00e6lg fx tekstkontrast alene, eller lad reviewMOS v\u00e6lge de relevante specialister til en HTML-pr\u00e6sentation, en tekst, et billede eller et s\u00e6t instruktioner. Se de konkrete fund og hvad der blev kontrolleret.",
+    "shortDescription": "Specialister til review",
+    "composerIcon": "./assets/mos-copper-icon-128.png",
+    "logo": "./assets/mos-copper-icon-512.png"
+  },
+  "name": "reviewmos",
+  "version": "0.1.1",
+  "description": "M\u00e5lrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer unders\u00f8ger \u00e9t afgr\u00e6nset sp\u00f8rgsm\u00e5l og knytter fund til det gennemg\u00e5ede materiale.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

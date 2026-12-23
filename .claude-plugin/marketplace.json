@@ -81,6 +81,46 @@
       "name": "loopmos",
       "source": "./plugins/loopmos",
       "description": "Plans and runs evidence-led loops with frozen intent, verified resume and declared-resource budgets; preserves exact-N and opt-in goal-bounded stopping."
+    },
+    {
+      "name": "epismos",
+      "source": "./plugins/epismos",
+      "description": "episMOS methodology: promptMOS, accepted execution and bounded UBMA audits without mandatory MCP."
+    },
+    {
+      "name": "harnessmos",
+      "source": "./plugins/harnessmos",
+      "description": "Read-only skill and plugin diagnostics: inspect supplied files, run bounded snapshot checks when tools are available, and separate verified findings from incomplete coverage and semantic hypotheses."
+    },
+    {
+      "name": "picmos",
+      "source": "./plugins/picmos",
+      "description": "Create, edit, review, prompt or deliver images with concise art direction, explicit preservation boundaries and optional guided choices."
+    },
+    {
+      "name": "plugmos",
+      "source": "./plugins/plugmos",
+      "description": "Design, build, review, or repair the smallest skill, agent-plugin, or MCP integration that solves a concrete plugMOS task."
+    },
+    {
+      "name": "poetmos",
+      "source": "./plugins/poetmos",
+      "description": "Redaktionel hjælp til dig, der mangler adgang til en redaktør eller faglæser."
+    },
+    {
+      "name": "reversemos",
+      "source": "./plugins/reversemos",
+      "description": "Adapt existing software and workflows into usable MOS implementations, independently or with another selected skill."
+    },
+    {
+      "name": "reviewmos",
+      "source": "./plugins/reviewmos",
+      "description": "Målrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer undersøger ét afgrænset spørgsmål og knytter fund til det gennemgåede materiale."
+    },
+    {
+      "name": "searchmos",
+      "source": "./plugins/searchmos",
+      "description": "Skarpere researchprompts, kildebaseret research og efterprøvning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed."
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reviewmos",
+  "version": "0.1.1",
+  "description": "Målrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer undersøger ét afgrænset spørgsmål og knytter fund til det gennemgåede materiale.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "keywords": [],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Gennemgå min HTML-præsentation. Vælg de reviewere, der passer til indholdet.",
+          "Kontrollér kun tekstkontrasten i den vedhæftede side.",
+          "Se efter modstridende instruktioner i denne skill."
+        ],
+        "developerName": "Morten Skjaerbaek",
+        "displayName": "reviewMOS",
+        "longDescription": "Vælg fx tekstkontrast alene, eller lad reviewMOS vælge de relevante specialister til en HTML-præsentation, en tekst, et billede eller et sæt instruktioner. Se de konkrete fund og hvad der blev kontrolleret.",
+        "shortDescription": "Specialister til review",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "logo": "./assets/mos-copper-icon-512.png"
+      }
+    }
+  }
+}

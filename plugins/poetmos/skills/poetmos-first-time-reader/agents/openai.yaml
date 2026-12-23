@@ -1,0 +1,7 @@
+interface:
+  display_name: "poetMOS First Time Reader"
+  short_description: "Prøv første møde med teksten"
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: false

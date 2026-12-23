@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "picmos",
+  "version": "0.4.0",
+  "description": "Create, edit, review, prompt or deliver images with concise art direction, explicit preservation boundaries and optional guided choices.",
+  "author": {
+    "name": "Morten Oxholm Skjærbæk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "picMOS",
+        "shortDescription": "Skab og redigér billeder",
+        "longDescription": "Billedpartner til skabere, designere og små teams. Skab, redigér, vurder eller klargør billeder med konkret retning, korte svar og respekt for aftalte detaljer. Guided Mode er valgfri. Bruger værtsmiljøets billedværktøjer.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "defaultPrompt": [
+          "Skab ét billede med picMOS ud fra mit brief.",
+          "Redigér kun det angivne i mit vedhæftede billede.",
+          "Gennemgå billedet for de vigtigste visuelle fejl uden at ændre det."
+        ],
+        "logo": "./assets/mos-copper-icon-512.png",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "brandColor": "#F2773F",
+        "category": "Other",
+        "capabilities": []
+      }
+    }
+  }
+}

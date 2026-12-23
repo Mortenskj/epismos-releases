@@ -1,0 +1,7 @@
+interface:
+  display_name: "poetMOS Hermeneutic Checker"
+  short_description: "Prøv tekstens fortolkning"
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  allow_implicit_invocation: false
