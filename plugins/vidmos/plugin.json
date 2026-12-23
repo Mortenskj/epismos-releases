@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vidmos",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Commercial-video director and local video renderer with a new source-faithful guided 2D compositing pilot.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"

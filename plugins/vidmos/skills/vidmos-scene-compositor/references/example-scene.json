@@ -18,8 +18,6 @@
     "fade_start": 535,
     "fade_end": 585
   },
-  "plate_hint": [390,460],
-  "plate_roi": [325,385,465,550],
   "impact_at": 1.16,
   "rights": {"source":"UNKNOWN", "public_release":"NOT_AUTHORIZED"}
 }

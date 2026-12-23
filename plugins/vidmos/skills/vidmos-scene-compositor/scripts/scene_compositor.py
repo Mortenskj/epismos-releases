@@ -49,7 +49,7 @@ def mask_upper(frame, model):
  n,cc,stats,centroids=cv2.connectedComponentsWithStats(result)
  good=np.zeros_like(result)
  for k in range(1,n):
-  if stats[k,cv2.CC_STAT_AREA]>100 and 70<centroids[k,0]<195:
+  if stats[k,cv2.CC_STAT_AREA]>100 and min(70,pts[:,0].min())<centroids[k,0]<max(195,pts[:,0].max()):
    good[cc==k]=255
  # Only protect the subject where this mask has actually been reviewed;
  # below that region the composition no longer puts titles behind them.
@@ -144,7 +144,15 @@ def ff(cmd, timeout=120):
 def produce(project_path,output,debug_dir):
  project=json.loads(Path(project_path).read_text())
  source=Path(project['source'])
- assert source.is_file(),'Source file not present.'
+ if not source.is_file():source=Path(project_path).resolve().parent/project['source']
+ if not source.is_file():raise ValueError(f"Source file not found: {project['source']} (looked from the current folder and next to the project file)")
+ if len(project['mask_guide']['outer'])<3:raise ValueError('mask_guide.outer needs at least three [x,y] points drawn around the subject')
+ # The marker is optional. Without it nothing is tracked and no contour is drawn.
+ marked=project.get('plate_roi') is not None
+ if marked!=(project.get('plate_hint') is not None):raise ValueError('Give both plate_roi and plate_hint, or neither')
+ barbell=project.get('barbell',False)
+ if type(barbell) is not bool or (barbell and not marked):raise ValueError('barbell must be true or false, and true needs plate_roi and plate_hint')
+ has_audio=any(s['codec_type']=='audio' for s in read_media(source)['streams'])
  duration=float(project['duration']);fps=int(project.get('fps',30));W,H=project.get('size',[540,960]);W=int(W);H=int(H)
  assert fps in [25,30,50,60] and duration<=10 and W%2==0 and H%2==0
  assert W==540 and H==960,"Pilot is only qualified at 540x960"
@@ -166,8 +174,8 @@ def produce(project_path,output,debug_dir):
  title_top=create_title_mask(H,W,project['text']['top'],72,(W//2,175))
  title_sub=create_title_mask(H,W,project['text']['sub'],26,(W//2,240))
  title_footer=create_title_mask(H,W,project['text']['footer'],21,(W//2,883))
- framebytes=W*H*3;last_mask=None;last_plate=tuple(project['plate_hint'])
- roi=tuple(project['plate_roi']);model=project['mask_guide']
+ framebytes=W*H*3;last_mask=None;last_plate=tuple(project['plate_hint']) if marked else None
+ roi=tuple(project['plate_roi']) if marked else None;model=project['mask_guide']
  stats={'frames':0,'mask_area':[],'plate_hits':0,'plate_area':[],'plate_y':[], 'occlusion_test':[]}
  for i in range(int(duration*fps)):
   raw=dc.stdout.read(framebytes)
@@ -196,18 +204,20 @@ def produce(project_path,output,debug_dir):
   white=np.array([220,225,234],np.float32)
   weight=(tx*intensity)[:,:,None]
   bg=bg*(1-weight)+white*weight
-  # Keep the real bar visually in front of the background typography as well.
-  # This is a guided 2-D mask, not a claim that its exact geometry is tracked.
-  last_plate,ok,area=track_plate(src,last_plate,roi)
-  if ok:stats['plate_hits']+=1
-  stats['plate_area'].append(area);stats['plate_y'].append(last_plate[1])
-  plate=np.zeros((H,W),np.float32)
-  py=int(last_plate[1]);px=int(last_plate[0])
-  cv2.line(plate,(65,py),(480,py),1.0,5,cv2.LINE_AA)
-  cv2.circle(plate,(px,py),25,1.0,-1,cv2.LINE_AA)
-  cv2.circle(plate,(131,py),26,1.0,-1,cv2.LINE_AA)
-  plate=cv2.GaussianBlur(plate,(5,5),.9)
-  m=np.maximum(m,plate)
+  if marked:
+   last_plate,ok,area=track_plate(src,last_plate,roi)
+   if ok:stats['plate_hits']+=1
+   stats['plate_area'].append(area);stats['plate_y'].append(last_plate[1])
+  if barbell:
+   # Keep the real bar visually in front of the background typography as well.
+   # This is a guided 2-D mask for one framing of a lift, not tracked geometry.
+   plate=np.zeros((H,W),np.float32)
+   py=int(last_plate[1]);px=int(last_plate[0])
+   cv2.line(plate,(65,py),(480,py),1.0,5,cv2.LINE_AA)
+   cv2.circle(plate,(px,py),25,1.0,-1,cv2.LINE_AA)
+   cv2.circle(plate,(131,py),26,1.0,-1,cv2.LINE_AA)
+   plate=cv2.GaussianBlur(plate,(5,5),.9)
+   m=np.maximum(m,plate)
   img=(src.astype(np.float32)*m[:,:,None]+bg*(1-m[:,:,None])).clip(0,255)
   # Foreground titles have longer readable holds; not placed over the face.
   def overlay(title,color,opacity):
@@ -218,7 +228,9 @@ def produce(project_path,output,debug_dir):
   overlay(title_sub,[106,176,230],ease((t-.17)/.52)*.88)
   overlay(title_footer,[215,220,224],ease((t-.70)/.58)*.9)
   # Draw a low-frequency vector contour around the measured plate position.
-  img=chroma_layer(img.astype('uint8'),*last_plate,t,t/duration)
+  # Before the first real sighting there is no position to draw it at.
+  img=img.astype('uint8')
+  if stats['plate_hits']:img=chroma_layer(img,*last_plate,t,t/duration)
   if i in (0,21,47,72,98,119):
    idx=i//1
    cv2.imwrite(str(debug_dir/f'mask_{idx:03d}.png'),np.uint8(m*255))
@@ -234,18 +246,21 @@ def produce(project_path,output,debug_dir):
  encode_err=en.stderr.read().decode('utf-8','replace');rc2=en.wait(timeout=60)
  if rc!=0 or rc2!=0 or stats['frames']!=int(duration*fps):
   raise RuntimeError(f'Decode={rc} encode={rc2} frames={stats["frames"]}; {decode_err[-500:]} {encode_err[-500:]}')
- # Mix the real competition audio, no assumed license to publish.
+ if marked and not stats['plate_hits']:
+  raise RuntimeError('The marker was not found in any frame. Correct plate_roi and plate_hint, or leave both out to render without it.')
+ # Mix the real recorded audio, no assumed license to publish. A silent clip gets silence.
+ heard=['-ss',str(start),'-t',str(duration),'-i',str(source)] if has_audio else ['-f','lavfi','-t',str(duration),'-i','anullsrc=r=48000:cl=stereo']
  score=root/'original_score.wav';audio_score(score,duration,peak_at=float(project.get('impact_at',1.15)))
  base=root/'clean_baseline.mp4'
- ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(start),'-i',str(source),'-t',str(duration),
+ ff(['ffmpeg','-hide_banner','-loglevel','error','-y',*heard,
      '-i',str(silent),'-filter_complex','[0:a]aresample=48000,volume=1,alimiter=limit=0.86[a]',
      '-map','1:v:0','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',str(root/'scene_only_source_audio.mp4')],90)
  # A/B mix uses identical fully composited picture.
  video_A=root/'motion_A_natural_sound.mp4';video_B=Path(output)
- ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(silent),'-ss',str(start),'-t',str(duration),'-i',str(source),
+ ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(silent),*heard,
      '-filter_complex','[1:a]aresample=48000,volume=0.82,alimiter=limit=0.82[a]',
      '-map','0:v:0','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-t',str(duration),'-movflags','+faststart',str(video_A)],100)
- ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(silent),'-ss',str(start),'-t',str(duration),'-i',str(source),'-i',str(score),
+ ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(silent),*heard,'-i',str(score),
      '-filter_complex',f'[1:a]aresample=48000,volume=0.82[a];[2:a]aresample=48000,volume=0.72[s];[a][s]amix=inputs=2:normalize=0,alimiter=limit=0.84,afade=t=out:st={max(0,duration-.22):.3f}:d=0.22[full]',
      '-map','0:v:0','-map','[full]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(duration),'-movflags','+faststart',str(video_B)],100)
  # build an actual unprocessed but same-crop baseline for visual A/B.
@@ -253,7 +268,8 @@ def produce(project_path,output,debug_dir):
      '-c:v','libx264','-preset','veryfast','-crf','21','-r',str(fps),'-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',str(base)],110)
  stats['source_sha256']=compute_sha(source)
  stats['output_sha256']=compute_sha(video_B)
- stats['plate_tracking_fraction']=round(stats['plate_hits']/max(1,stats['frames']),3)
+ stats['source_has_audio']=has_audio
+ stats['plate_tracking_fraction']=None if not marked else round(stats['plate_hits']/max(1,stats['frames']),3)
  stats['mask_area_minmax']=[min(stats['mask_area']),max(stats['mask_area'])]
  stats.pop('mask_area')
  (root/'render_stats.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2))

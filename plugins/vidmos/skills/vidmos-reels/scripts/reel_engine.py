@@ -450,14 +450,16 @@ def render(cfg,output,*,fast=False):
     estimate=cfg['width']*cfg['height']*sum(s['frames'] for s in cfg['segments'])*1.6+cfg['total']*192000+100_000_000
     if shutil.disk_usage(final.parent).free<estimate:fail('Insufficient estimated temporary disk; lower resolution or use another backend')
     with tempfile.TemporaryDirectory(prefix='.vidmos-build-',dir=final.parent) as td:
-        staged=Path(td)/'render.mp4';r=_render(cfg,staged,fast=fast);r['output']=str(final)
+        staged=Path(td)/'render.mp4';r=_render(cfg,staged,fast=fast)
+        # The receipt can be sent to others: name the file, not the folders on this computer.
+        r['output']=final.name
         staged_receipt=staged.with_suffix('.receipt.json');staged_receipt.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         # Same-filesystem, exclusive hard links publish already checked bytes; no overwrite.
         os.link(staged,final)
         try:os.link(staged_receipt,receipt)
         except Exception:
             final.unlink();raise
-    return r
+    return {**r,'output':str(final)}
 
 def _render(cfg, output, *, fast=False):
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
