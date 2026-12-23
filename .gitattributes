@@ -13,3 +13,4 @@ plugins/promptmos/** -text
 plugins/statusmos/** -text
 plugins/ubmamos/** -text
 plugins/vibemos/** -text
+plugins/loopmos/** -text

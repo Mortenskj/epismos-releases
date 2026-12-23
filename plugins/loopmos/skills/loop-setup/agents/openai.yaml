@@ -1,0 +1,11 @@
+interface:
+  display_name: loopMOS · SETUP
+  short_description: Design intelligent loop experiments before running them
+  default_prompt: 'loopMOS: lav et setup til denne opgave. Foreslå antal loops, testmekanismer, relevante plugins og en dynamisk plan. Start ikke loops endnu.'
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

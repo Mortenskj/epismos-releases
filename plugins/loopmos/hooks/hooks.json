@@ -1,0 +1,11 @@
+{
+  "description": "loopMOS Claude Code SETUP precedence and original bounded executor hook delegation.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/setup_guard.py"], "timeout": 10, "statusMessage": "Routing loopMOS setup or execution"}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/setup_guard.py"], "timeout": 10, "statusMessage": "Checking loopMOS completion"}]}
+    ]
+  }
+}

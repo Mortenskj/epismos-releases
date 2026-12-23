@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loopmos",
+  "version": "0.6.6",
+  "description": "Plans and runs evidence-led loops with frozen intent, verified resume and declared-resource budgets; preserves exact-N and opt-in goal-bounded stopping.",
+  "author": {
+    "name": "Morten Skjaerbaek"
+  },
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex-hooks.json",
+      "interface": {
+        "displayName": "loopMOS",
+        "shortDescription": "Plan and run evidence-led loops",
+        "longDescription": "Use loopMOS SETUP to choose fixed-N or opt-in GOAL_BOUNDED experiments, max iterations, test oracles, relevant specialist plugins and checkpoint cadence. RUN logs actual iterations; GOAL_BOUNDED stops on validated evidence or budget exhaustion. Legacy fixed-N behavior, One Pin brand assets and lifecycle guards are preserved. No guaranteed native slash command, custom UI, hidden model switch or background scheduling. New file-backed runs can freeze an Intent Lock, retain evidence-bound continuation capsules, and enforce declared start/resource caps across interruption and resume. Local ledgers do not attest native routing or meter all host usage.",
+        "developerName": "Morten Oxholm Skjærbæk",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "loopMOS: lav et intelligent setup til min opgave. Foreslå loops, tests og plugins, men start ikke endnu.",
+          "loopMOS: lav et setup til at forbedre UBMA med A/B-tests, kildekontrol og dynamisk checkpoint-rytme.",
+          "Kør 5 feedback-linked loops på dette problem og vis resultater og loopkvitteringer.",
+          "loopMOS goal: Optimer dette indtil alle frosne kørbare tests består, maksimalt 6 loops. Vis udført antal og evidens."
+        ],
+        "brandColor": "#C4602E",
+        "brandColorDark": "#E87543",
+        "composerIcon": "./assets/mos-copper-icon-128.png",
+        "logo": "./assets/mos-copper-icon-512.png"
+      }
+    }
+  }
+}

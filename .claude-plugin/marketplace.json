@@ -76,6 +76,11 @@
       "name": "vibemos",
       "source": "./plugins/vibemos",
       "description": "Bundle the vibeMOS Core, Governed Execution, Diagnostic Probe, and Visual Auditor skills for native ChatGPT and Codex skill routing."
+    },
+    {
+      "name": "loopmos",
+      "source": "./plugins/loopmos",
+      "description": "Plans and runs evidence-led loops with frozen intent, verified resume and declared-resource budgets; preserves exact-N and opt-in goal-bounded stopping."
     }
   ]
 }

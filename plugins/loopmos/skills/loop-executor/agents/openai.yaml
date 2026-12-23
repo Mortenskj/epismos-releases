@@ -1,0 +1,11 @@
+interface:
+  display_name: loopMOS
+  short_description: Run explicit loops as real iterations
+  default_prompt: Use loop x 5 on this task. Execute five feedback-linked iterations before the final answer.
+  icon_small: ./assets/mos-copper-icon-128.png
+  icon_large: ./assets/mos-copper-icon-512.png
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

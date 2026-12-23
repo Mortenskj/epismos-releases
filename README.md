@@ -38,6 +38,7 @@ These plugins are packaged for Claude Code and Codex. Each README holds the inst
 | [statusMOS](https://mortenskj.github.io/epismos-releases/plugins/statusmos/) | statusMOS assesses whether a website, managed backend or AI system is ready to release: security, reliability, recovery and handover. An engineering manual in English is included. | [README](plugins/statusmos/) |
 | [ubmaMOS](https://mortenskj.github.io/epismos-releases/plugins/ubmamos/) | ubmaMOS runs bounded audits of a plan, text or result in three sizes: 2-Line, Minimal and Full. | [README](plugins/ubmamos/) |
 | [vibeMOS](https://mortenskj.github.io/epismos-releases/plugins/vibemos/) | vibeMOS helps you build software with an AI assistant. It holds four skills: Core, Governed Execution, Diagnostic Probe and Visual Auditor. | [README](plugins/vibemos/) |
+| [loopMOS](https://mortenskj.github.io/epismos-releases/plugins/loopmos/) | loopMOS runs bounded loops where each round uses the feedback from the one before: an exact number of rounds, or until agreed checks pass. | [README](plugins/loopmos/) |
 
 ## Plugin catalogue
 
