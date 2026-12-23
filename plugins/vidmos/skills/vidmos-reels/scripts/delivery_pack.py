@@ -8,7 +8,8 @@ def create(video,receipt,output,manifest=None,cover=None):
     if output.suffix.lower()!='.zip':raise ValueError('Output must be ZIP')
     r=json.loads(receipt.read_text('utf-8'))
     digest=hashlib.sha256(video.read_bytes()).hexdigest()
-    if digest!=r.get('sha256'):raise ValueError('Video does not match receipt')
+    # The clip renderer records `sha256`, the motion lane `output_sha256`.
+    if {r[k] for k in ('sha256','output_sha256') if k in r}!={digest}:raise ValueError('Video does not match receipt')
     subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(video),'-f','null','-'],check=True,capture_output=True,timeout=180)
     entries={'video.mp4':video,'render.receipt.json':receipt}
     if manifest:entries['edit-manifest.json']=Path(manifest)

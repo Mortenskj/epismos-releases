@@ -268,17 +268,21 @@ def layered_checkpoint_refs(root:Path,build:dict) -> set:
     return wanted
 
 def checkpoint(root:Path,output:Path,*,layered_spec:str|None=None,layered_output:str|None=None) -> dict:
-    root=Path(root).resolve();run=q.Run.load(root);wanted={'queue.json'}
+    root=Path(root).resolve();wanted=set()
     q.require(bool(layered_spec)==bool(layered_output),'Provide both layered spec and output')
     builds=layered_builds(root)
     if builds:wanted.add('layered-builds.json')
+    # A layered run made only from supplied artwork has no generation queue.
+    queued=(root/'queue.json').exists() or not (builds or layered_spec)
+    run=q.Run.load(root) if queued else None
+    if run:wanted.add('queue.json')
     if layered_spec:
         matches=[b for b in builds if b['output']==layered_output]
         q.require(not matches or matches[0]['spec']==layered_spec,'Layered spec conflicts with registered output')
         if not matches:builds.append({'spec':layered_spec,'output':layered_output})
     for build in builds:wanted.update(layered_checkpoint_refs(root,build))
-    for a in run.data['plan']['assets']:wanted.add(a['path'])
-    for d in run.data['dispatches']:
+    for a in run.data['plan']['assets'] if run else []:wanted.add(a['path'])
+    for d in run.data['dispatches'] if run else []:
         for j in d['jobs']:
             wanted.update(r['path'] for r in j.get('result',{}).get('outputs',[]))
             wanted.update(r['path'] for r in j.get('acceptance',{}).values())
@@ -288,11 +292,11 @@ def checkpoint(root:Path,output:Path,*,layered_spec:str|None=None,layered_output
         for s in c.get('states',[]):wanted.update(s.get('frames',[]))
         for a in c.get('assets',[]):
             if a.get('path'):wanted.add(a['path'])
-    wanted.update(sibling('production').checkpoint_refs(run))
+    if run:wanted.update(sibling('production').checkpoint_refs(run))
     q.require(len(wanted)<=2999,'Checkpoint file count exceeded')
     files=[(q.file_ref(root,p)['path'],q.safe_path(root,p).read_bytes()) for p in sorted(wanted)]
-    files.append(('CHECKPOINT_NOTICE.md',b'# petMOS production checkpoint\n\nContains source and draft work, not an approved release. Resume queue.json in an actual later user turn. No process is running in the background. No credentials, external storage or permanent chat filesystem is provided.\n'))
-    return {**zip_new(Path(output),files),'status':'PRODUCTION_CHECKPOINT','next':run.plan_next()}
+    files.append(('CHECKPOINT_NOTICE.md',b'# petMOS production checkpoint\n\nContains source and draft work, not an approved release. Resume queue.json, or the layered build when there is no queue, in an actual later user turn. No process is running in the background. No credentials, external storage or permanent chat filesystem is provided.\n'))
+    return {**zip_new(Path(output),files),'status':'PRODUCTION_CHECKPOINT','next':run.plan_next() if run else {'action':'DELIVER_EXISTING_LAYERED_DRAFT'}}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='op',required=True)

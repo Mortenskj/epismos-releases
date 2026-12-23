@@ -41,10 +41,10 @@ def fail(message):
     raise ValueError(message)
 
 
-def run(command, *, capture=False):
+def run(command, *, capture=False, cwd=None):
     if command[0]=='ffmpeg':
         command=command[:1]+['-threads','2','-filter_threads','2','-filter_complex_threads','2']+command[1:]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=180)
+    result = subprocess.run(command, capture_output=True, text=True, timeout=180, cwd=cwd)
     if result.returncode:
         err = (result.stderr or result.stdout or '')[-2600:]
         raise RuntimeError(f"Command failed ({command[0]}): {err}")
@@ -502,7 +502,7 @@ def _render(cfg, output, *, fast=False):
             run(params)
             clip_paths.append(clip)
         concat = tmp / 'concat.txt'
-        concat.write_text(''.join(f"file '{f.as_posix()}'\n" for f in clip_paths), encoding='utf-8')
+        concat.write_text(''.join(f"file '{f.name}'\n" for f in clip_paths), encoding='utf-8')
         merged = tmp / 'assembled.mkv'
         run(['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y',
              '-f','concat','-safe','0','-i',str(concat),'-c','copy',str(merged)])
@@ -521,10 +521,10 @@ def _render(cfg, output, *, fast=False):
         if cfg['cues']:
             ass = tmp / 'overlays.ass'
             write_ass(ass,cfg['cues'],cfg)
-            vf += f",ass={ass.as_posix()}"
+            vf += f",ass={ass.name}"  # relative to cwd=tmp: a path would need filter escaping
             if cfg.get('font_path'):
                 fontdir=tmp/'fonts';fontdir.mkdir();shutil.copyfile(cfg['font_path'],fontdir/cfg['font_path'].name)
-                vf += f":fontsdir={fontdir.as_posix()}"
+                vf += f":fontsdir={fontdir.name}"
         vf += ',format=yuv420p'
         final += ['-vf',vf]
         if audio_inputs:
@@ -552,7 +552,7 @@ def _render(cfg, output, *, fast=False):
                   '-crf','25' if fast else '18','-pix_fmt','yuv420p','-r',str(cfg['fps']),
                   '-c:a','aac','-b:a','192k','-ar','48000','-ac','2',
                   '-t',str(cfg['total']),'-movflags','+faststart',str(output)]
-        run(final)
+        run(final, cwd=tmp)
     actual = pinfo(output)
     vid = actual['video'] or {}
     aud = actual['audio'] or {}

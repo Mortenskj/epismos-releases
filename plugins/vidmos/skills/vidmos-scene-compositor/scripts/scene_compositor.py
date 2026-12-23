@@ -246,7 +246,7 @@ def produce(project_path,output,debug_dir):
      '-filter_complex','[1:a]aresample=48000,volume=0.82,alimiter=limit=0.82[a]',
      '-map','0:v:0','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-t',str(duration),'-movflags','+faststart',str(video_A)],100)
  ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(silent),'-ss',str(start),'-t',str(duration),'-i',str(source),'-i',str(score),
-     '-filter_complex','[1:a]aresample=48000,volume=0.82[a];[2:a]aresample=48000,volume=0.72[s];[a][s]amix=inputs=2:normalize=0,alimiter=limit=0.84,afade=t=out:st=3.78:d=0.22[full]',
+     '-filter_complex',f'[1:a]aresample=48000,volume=0.82[a];[2:a]aresample=48000,volume=0.72[s];[a][s]amix=inputs=2:normalize=0,alimiter=limit=0.84,afade=t=out:st={max(0,duration-.22):.3f}:d=0.22[full]',
      '-map','0:v:0','-map','[full]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(duration),'-movflags','+faststart',str(video_B)],100)
  # build an actual unprocessed but same-crop baseline for visual A/B.
  ff(['ffmpeg','-hide_banner','-loglevel','error','-y','-threads','2','-ss',str(start),'-i',str(source),'-t',str(duration),'-vf',vf.replace('format=bgr24','format=yuv420p'),
