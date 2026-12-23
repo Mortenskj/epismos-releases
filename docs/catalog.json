@@ -35,7 +35,11 @@
       "clients": "Claude Code, Codex"
     },
     "loopmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.6.6",
+      "sha256": "5cd4a0ed83bec7b92c0cd77709ac8518d99c8c2f3a0e58a4c761a18d61098022",
+      "file": "loopmos-0.6.6.zip",
+      "clients": "Claude Code, Codex"
     },
     "workmos": {
       "status": "none"
