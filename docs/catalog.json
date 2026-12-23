@@ -79,16 +79,16 @@
     },
     "petmos": {
       "status": "stable",
-      "version": "0.2.0",
-      "sha256": "dcb760c7daaa32e0f784060e2b285d73fb9acc3f9f10f0fbbe2c4ea7fdc515be",
-      "file": "petmos-0.2.0.zip",
+      "version": "0.2.1",
+      "sha256": "4eb9ca9a3842f0421f587b11cac99e71ffb8f23115ac322782c6af250f9812e5",
+      "file": "petmos-0.2.1.zip",
       "clients": "Claude Code, Codex"
     },
     "vidmos": {
       "status": "stable",
-      "version": "0.3.0",
-      "sha256": "8671f244103bf659ac3feb9781710b381fab6a19077ed86b17fdd55cad39dedb",
-      "file": "vidmos-0.3.0.zip",
+      "version": "0.3.1",
+      "sha256": "afd07bf25944e6775f6b5b7fdcf0ab9006c02cd4b169a89afa19acc96fe766a9",
+      "file": "vidmos-0.3.1.zip",
       "clients": "Claude Code, Codex"
     },
     "soundmos": {
@@ -100,9 +100,9 @@
     },
     "designmos": {
       "status": "stable",
-      "version": "0.6.4",
-      "sha256": "5d346f27e590e35b1536b4ce79aa92493caa069f2d9aa9dd352f48cbc0e1dbe1",
-      "file": "designmos-0.6.4.zip",
+      "version": "0.6.5",
+      "sha256": "c353b5dd237b285db2cfd407ec30dfa397f2c980b30c5d052b5246fa37158961",
+      "file": "designmos-0.6.5.zip",
       "clients": "Claude Code, Codex"
     },
     "uimos": {
