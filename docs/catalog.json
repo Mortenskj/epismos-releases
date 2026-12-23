@@ -2,13 +2,21 @@
   "schema": 1,
   "plugins": {
     "searchmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.4.3",
+      "sha256": "bacc0deb6c2e54bcf83bf108ee1368995a2dc7496e0598751a947a347c7773bb",
+      "file": "searchmos-0.4.3.zip",
+      "clients": "Claude Code, Codex"
     },
     "askmos": {
       "status": "none"
     },
     "epismos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.6.5",
+      "sha256": "f9ddddd3fea27fa4530ac22ddd7eee8ef0f2e8901a9ee371957cd4e70bb6425c",
+      "file": "epismos-0.6.5.zip",
+      "clients": "Claude Code, Codex"
     },
     "expertmos": {
       "status": "stable",
@@ -48,7 +56,11 @@
       "status": "none"
     },
     "picmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.4.0",
+      "sha256": "b2840b8ae4895a60b998addd3e6e2115502516331242cdf6f1a76ead02e8cb44",
+      "file": "picmos-0.4.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "animos": {
       "status": "stable",
@@ -80,7 +92,11 @@
       "clients": "Claude Code, Codex"
     },
     "poetmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.1.0",
+      "sha256": "2bca376f1fcf1905f613578a76cb61151f9b48355dfd1de9e6af5cbe1be5c3e4",
+      "file": "poetmos-0.1.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "antimos": {
       "status": "stable",
@@ -113,7 +129,11 @@
       "clients": "Claude Code, Codex, Gemini CLI"
     },
     "plugmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.3.0",
+      "sha256": "03f7dda5eae0626e724ec08310b0227efa872d97f16acb51e96c8979a28d11fc",
+      "file": "plugmos-0.3.0.zip",
+      "clients": "Claude Code, Codex"
     },
     "skillmos": {
       "status": "stable",
@@ -137,7 +157,11 @@
       "clients": "Claude Code, Codex"
     },
     "reversemos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.1.2",
+      "sha256": "7abf26331afabb2fa37b352256577b11ebb88ab899fc1a9027ed40fba5968a02",
+      "file": "reversemos-0.1.2.zip",
+      "clients": "Claude Code, Codex"
     },
     "webmos": {
       "status": "none"
@@ -153,7 +177,11 @@
       "clients": "Claude Code, Codex"
     },
     "harnessmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.1.4",
+      "sha256": "f059176e304613cec3e183bdff670fcd26ff79c429b62a0691d318ca26f0ac9c",
+      "file": "harnessmos-0.1.4.zip",
+      "clients": "Claude Code, Codex"
     },
     "skeletmos": {
       "status": "none"
@@ -173,7 +201,11 @@
       "clients": "Claude Code, Codex"
     },
     "reviewmos": {
-      "status": "none"
+      "status": "stable",
+      "version": "0.1.1",
+      "sha256": "d629a6a1280ddb2ebaa2cdf4067b66392d91a6384eb4369bf83cde2ee0fca9a3",
+      "file": "reviewmos-0.1.1.zip",
+      "clients": "Claude Code, Codex"
     }
   }
 }
