@@ -3,7 +3,7 @@
   "author": {
     "name": "Morten Oxholm Skjærbæk"
   },
-  "description": "Udvikl utraditionelle opfindelseskandidater gennem barnlig fantasi, modsigelser og mekanismeoverførsel, efterfulgt af kildeafsøgning og konkrete tests.",
+  "description": "Leg skøre, barnlige idéer frem, eller lad en terning trække 3-5 ting, der ikke hører sammen. Gør bagefter den bedste virkelig, hvis du vil.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -12,19 +12,19 @@
         ],
         "category": "Creativity",
         "defaultPrompt": [
-          "Hjælp mig fra et problem til utraditionelle løsninger med tre greb og konkrete tests.",
-          "Leg med umulige løsninger på mit problem, og omsæt bagefter drømmene til realistiske mekanismer.",
-          "Undersøg min opfindelsesidé, nært kendte løsninger og den billigste afgørende test."
+          "Leg skøre idéer frem til mit problem.",
+          "Overrask mig: træk tre tilfældige ting, og find ud af, hvad de kan blive til.",
+          "Gør min skøre idé virkelig, og find den billigste test af den."
         ],
         "developerName": "Morten Oxholm Skjærbæk",
         "displayName": "innoMOS",
-        "longDescription": "innoMOS hjælper fra et problem til utraditionelle, afgrænsede opfindelseskandidater. Vælg mellem barnets drøm, modsigelser og systemgrænser eller kildebaseret mekanismeoverførsel. Omsæt idéerne til mekanismer, vis bevarede og tabte egenskaber, undersøg nært kendte løsninger og afprøv konkrete krav. Kør N loops med feedback på D/X/T og gemte checkpoints. Metodens ekstra effekt og opfindelsesnyhed er ikke dokumenteret.",
-        "shortDescription": "Fra vild idé til konkret test",
+        "longDescription": "innoMOS leger først: syv fjollede idéer til dit problem, uden kritik og krav. Uheldsgeneratoren trækker 3-5 ting med rigtig kode og lader dem støde sammen. Vælger du en idé, kan den bagefter gøres virkelig med mekanisme, kendte løsninger og en billig test, også over N loops. Metodens effekt og idéernes nyhed er ikke dokumenteret.",
+        "shortDescription": "Skøre idéer og heldige uheld",
         "logo": "./assets/innomos-icon-512.png",
         "composerIcon": "./assets/innomos-icon-128.png"
       }
     }
   },
   "name": "innomos",
-  "version": "0.6.0"
+  "version": "0.7.0"
 }
