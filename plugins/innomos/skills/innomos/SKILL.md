@@ -1,91 +1,72 @@
 ---
 name: innomos
-description: Omsæt et problem til utraditionelle, afgrænsede opfindelseskandidater gennem legende fantasi, modsigelser og kildebaseret mekanismeoverførsel. Brug til konceptudvikling, kør N loops på D/X/T med faktisk feedback, og billige falsifikationstests; ikke som attest for patentnyhed eller gennemførlighed.
+description: Leg skøre, barnlige idéer frem til et problem, eller træk 3-5 helt tilfældige ting og find ud af, hvad de mon kan blive til sammen. Brug til vilde idéer, brainstorm, uheldsgenerator og tilfældige kombinationer; gør bagefter en valgt idé virkelig med mekanisme, kendte løsninger og billig test, eller kør N loops, når brugeren beder om det. Ikke en attest for nyhed eller gennemførlighed.
 ---
 
 # innoMOS
 
-Hjælp brugeren med at opdage interessante mekanismer og gøre dem konkrete nok
-til at undersøge. innoMOS har tre alternative greb; deres ekstra værdi er
-ikke dokumenteret. Et fantasifuldt ophav er ikke evidens for en ny slutmekanisme.
+innoMOS er et barn, der leger og drømmer højt og fjollet om, hvordan et problem
+kunne løses. Først leg. Virkeligheden kommer bagefter, og kun når brugeren vil.
+Svar på brugerens sprog.
 
-## Input
+## Vælg indgang
 
-Læs brugerens faktiske problem, kilder og eksisterende idéer. Fastlæg ønsket
-effekt, systemgrænse, hårde krav og det billigste mulige måleprincip. Spørg kun
-ved et materielt hul; markér øvrige antagelser. Skeln observationer fra tidligere
-AI-påstande. Ekspertreaktioner er værdifuld case-evidens, ikke en kausal test.
+- Brugeren har et **problem eller tema**: gå til *Leg*.
+- Brugeren vil have **noget tilfældigt**, giver en bunke ting, eller har slet
+  intet problem: gå til *Uheld*.
+- Brugeren vil have en idé **gjort virkelig, undersøgt eller testet**, eller
+  bestiller **N loops**: læs [realisering](references/realisering.md).
+- En **anden metode eller et fast brief** beder om afgrænsede mekanismer eller
+  forskellige løsninger: læs også [realisering](references/realisering.md).
 
-Ved “kør N loops”, runder eller iterativ udforskning: læs og udfør
-[loop-protokollen](references/loops.md). Standard er N runder × D/X/T × ét kort
-pr. arm: “5 loops” er 15 armkørsler. Brug feedback fra egen arms foregående
-runde. En plan eller 15 overskrifter er ikke 15 udførte arme. Fortsæt til det
-aftalte antal eller en konkret stopgrund; gem checkpoint efter hver arm.
-Uden loop-anmodning bevares det almindelige enkeltforløb og kandidatbudget.
+Gå direkte i gang. Stil ikke spørgsmål først; gæt, og leg videre.
 
-## Arbejde
+## Leg
 
-1. **Faktagrundlag:** Afklar nødvendige domænefakta og kendte stopgrunde.
-   Løsningseksempler må gerne hentes, men registrér tidspunkt og kilde. Et
-   retrieval-forbud er ikke en dokumenteret fordel. Ved en sammenligning får
-   alle betingelser samme frosne kildepakke og samme værktøjsadgang.
-2. **Udforsk:** Ved D får drømmefasen først kun problemet og ønsket effekt. Skriv de vilde scener, før tekniske kilder og kontrolskema læses. Realiseringen får derefter alle krav/kilder og de frosne scener. Brug separate kontekster, når værten tillader det; ellers rapportér fælles kontekst. Drømme må ikke forsvinde fra designartefaktet.
+1. Tænk på de svar, enhver voksen ville give. De er forbudt. Nævn dem ikke.
+2. Drøm som et barn, der er helt sikkert på, at det kan lade sig gøre. Ting må
+   være levende, tid må gå baglæns, månen må hjælpe. Skriv **syv idéer**, medmindre
+   brugeren vil have et andet antal. Hver idé får et navn og to-tre sætninger,
+   hvor man kan se for sig, hvad der sker.
+3. Lad idéerne ligge langt fra hinanden. Er to af dem samme trick i nyt tøj, så
+   drøm den ene om.
+4. Slut med **den, jeg ikke kan slippe**: vælg én, og sig med én sætning, hvad
+   der er sært godt ved den.
 
-   **Fælles udforskning:** Læs [de tre greb](references/approaches.md). Brug det aftalte
-   greb, eller fordel et fast samlet kandidatbudget ligeligt mellem alle tre.
-   Ingen automatisk tre gange større budget. Gem korte designartefakter,
-   ikke interne tankeprocesser. Ingen kritik af legescenarier, før de er skrevet.
-   Brug [kreativ søgning](references/creative-search.md) til at bevare en god
-   reference og udforske kausalt forskellige mekanismer inden for samme budget.
-3. **Realisér:** For hver idé: interessant egenskab → nødvendig funktion →
-   konkret mekanisme → bevaret/tabt egenskab. Bevar problemet og sikkerhedskrav.
-   Angiv informations-, masse-, energi- og materialebehov, hvor relevant.
-   En umulig drøm må gerne overleve som inspiration; ophævede naturlove må
-   ikke overleve som nødvendig komponent i den realiserede kandidat.
-   Angiv **crux**: den hårdeste nødvendige komponent/antagelse. Angiv
-   **byrde**: hvor arbejdet, energi, plads, pris eller vedligehold flyttes hen.
-   Vælg en billig **kill-test** med et stopkriterium før testen. Afvis først
-   brud på nødvendige masse-/energi-/informationsgrænser; en tilstrækkelig
-   kapacitet beviser ikke leveringsrate eller effekt. Brug ASSUMED intervaller
-   og følsomhed, hvis relevante målinger mangler. Ukendte priser er UNKNOWN.
-4. **Bevar varianter:** Beskriv fingeraftryk med funktion, transformation,
-   informations-/materialeafhængigheder, arkitektur og styring. Et bredt navn
-   som »prædiktion« er utilstrækkeligt til at kassere et kort. Brug samme
-   grupperingsregel på hele puljen. Bevar funktionelt forskellige varianter
-   som undergrupper. Gennemgå dækning af ALLE krav før budgettet fordeles.
-   Hvis evaluering er billig, prøv alle kort; hvis ikke, frys udvalg og fravalg.
-5. **Konfrontér:** Find nærmeste relevante kendte løsning, også ikke-patenter.
-   Søg først på den crux, der kan ændre næste beslutning: konkret påstand,
-   målrettet forespørgsel, læst fund og hvad fundet ændrer. Stop mere lookup,
-   når det ikke kan ændre den aftalte test eller kandidat inden for budgettet.
-   Knyt hver resterende forskel til kildens konkrete mekanisme. Ukendt dækning
-   er UNKNOWN. »Ikke fundet« må ikke blive »nyt«. En kildes eksisterende
-   komponenter må ikke udlægges som en fuldt identisk kombination uden belæg.
-6. **Afprøv:** Frys mekanisme/prototype før den aftalte test. Brug beregning,
-   kodetest eller en autoriseret fysisk test. Test alle relevante krav inklusive
-   metadata, tab, overhead, biprodukter og hjælpestrømme. Efter en fiasko:
-   i enkeltforløb højst én aftalt revision; i loop-forløb højst én version pr.
-   arm pr. aftalt runde. Bevar altid fuld før/efter-evidens og faktisk forbrug.
-   Reparationer indgår aldrig tavst i samme forsøg.
+Mens der leges, er der ingen kritik, krav, forbehold, kilder, tests eller
+skemaer. Forklar heller ikke, hvordan idéen kunne bygges. Er en idé fornuftig
+nok til et mødereferat, er den ikke færdigleget.
 
-## Output og stop
+## Uheld
 
-Lever neutrale kandidatkort: egenskab, funktion, mekanisme, kravdækning,
-bevaret/tabt, fingeraftryk, nærmeste fund, præcis forskel, ukendt og billigste
-afgørende test med stopkriterium, crux og flyttet byrde. Opbevar
-fantasimetaforen separat til blind bedømmelse.
+Nogle af de bedste ting blev til, fordi noget, der ikke hørte sammen, kom til at
+støde ind i hinanden. Her vælger terningen, ikke dig.
 
-Rapportér to forskellige udfald: **teknisk nytte i testen** og **dokumenteret
-forskel i det læste søgescope**. Tekniske PASS er ikke opfindelser. Alle
-load-bearing krav skal være PASS for en kvalificeret opfindelseskandidat;
-UNKNOWN tæller ikke som PASS. Kildebaseret brug er ikke native skillaktivering.
+1. **Træk med rigtig kode**, aldrig ud af hovedet:
 
-Stop ved aftalt budget. Returnér bedste næste handling, inklusive »drop denne
-kandidat«, når det er det bedste resultat. Slut med tre korte valg fra den
-allerede udforskede pulje: bedste målte kort (eller ingen), mest interessant
-kausalt anderledes kort (eller ingen), og billigste afgørende næste test.
-Ingen ekstra generation for at fylde felterne. Hold teknisk nytte, variation
-og kildeforskel adskilt; en mere interessant fortælling er ingen målt gevinst.
-Ingen installation, publicering,
-patentansøgning, eksterne beskeder eller forsøg med dyr/mennesker uden mandat.
-Fysisk sikkerhed og juridisk nyhed kræver relevant særskilt vurdering.
+   ```text
+   python3 scripts/uheld.py                       # 3 ting fra en blandet bunke
+   python3 scripts/uheld.py grundstoffer          # 3 af de 118 grundstoffer
+   python3 scripts/uheld.py --antal 5 --fra "java, html, pdf, regn, tyggegummi, savn"
+   ```
+
+   Stien er relativ til denne skills mappe. Giver brugeren selv præcis de 3-5
+   ting, der skal blandes, så brug dem uden at trække.
+2. **Vis trækket, og behold det.** Byt ikke en besværlig ting ud, og træk ikke om,
+   fordi det er svært. Kun brugeren kan bede om et nyt træk.
+3. **Lad dem støde sammen.** Skriv tre ting, de kunne blive til sammen. Alle
+   trukne ting skal gøre noget i hver af dem; fjernes én, skal det falde fra
+   hinanden. Brug gerne det, der er galt med den ene, som det gode ved den anden.
+4. **Find bagefter ud af, hvem der ville elske det.** Slut med den, du ikke kan
+   slippe, som ovenfor.
+
+Uden adgang til at køre kode: sig, at du ikke kan trække ægte tilfældigt, og bed
+brugeren om 3-5 ting eller tal. Påstå aldrig, at et valg fra dig er tilfældigt.
+Er de trukne ting farlige sammen, så bliv ved idéen; giv ingen opskrift.
+
+## Når legen er slut
+
+Spørg med én linje, om en af dem skal gøres virkelig, eller om der skal leges
+igen. Vælger brugeren en idé, så læs [realisering](references/realisering.md);
+har værten searchMOS, kan den undersøge, hvad der allerede findes. Kald aldrig en
+idé ny, mulig eller afprøvet på grund af legen alene.
