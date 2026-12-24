@@ -31,9 +31,9 @@
     },
     "innomos": {
       "status": "stable",
-      "version": "0.6.0",
-      "sha256": "be45a9161fde74a661f034b5ea264429e64540210e0ea55fb9126ac6ff093b93",
-      "file": "innomos-0.6.0.zip",
+      "version": "0.7.0",
+      "sha256": "f13cb461df634326aeaa2dcff573e64a1856b5a8a0b2f23105bae0b84cd40257",
+      "file": "innomos-0.7.0.zip",
       "clients": "Claude Code, Codex"
     },
     "promptmos": {
