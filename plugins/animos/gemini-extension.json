@@ -1,5 +1,5 @@
 {
   "name": "animos",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Build and refine Three.js scenes, edit animation timing offline, and render storyboard frames and MP4 video with sound."
 }

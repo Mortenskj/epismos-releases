@@ -1,4 +1,4 @@
-# aniMOS 0.2.6
+# aniMOS 0.2.7
 
 aniMOS builds and refines Three.js scenes, edits animation timing offline, and renders storyboard frames and MP4 video with sound.
 
