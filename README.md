@@ -1,4 +1,25 @@
-# episMOS Releases
+# The Copper Valley: A Field Guide to AI
+
+[![A green clothbound field guide with a copper emblem, lying on moss in a sunlit forest](docs/field-guide-cover.jpg)](https://fieldguide.epismos.com/)
+
+**[Open the book](https://fieldguide.epismos.com/)** in your browser, on a phone or a computer.
+
+Thirty-eight AI tools, drawn as copper creatures in the woods around a real Danish lake. Each has a story, its habits, its limits and, where there is one, a download.
+
+31 of the 38 are here as free plugins under the MIT licence, packaged for Claude Code and Codex. New here? Start with one:
+
+- [searchMOS](plugins/searchmos/) follows the claims in a report back to their source.
+- [antiMOS](plugins/antimos/) finds the sentences that could sit on anyone's website.
+- [razorMOS](plugins/razormos/) makes code shorter without changing what it does.
+
+```sh
+claude plugin marketplace add Mortenskj/epismos-releases
+claude plugin install searchmos@epismos-releases
+```
+
+All 31 are listed under [More plugins](#more-plugins) and in the sections above it.
+
+## InstructMOS
 
 [Open the release site](https://mortenskj.github.io/epismos-releases/) · [Open InstructMOS](https://instruct.epismos.com/?lang=en) · [See all releases](https://github.com/Mortenskj/epismos-releases/releases)
 
