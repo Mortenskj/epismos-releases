@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "animos",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Build and refine Three.js scenes, edit animation timing offline, and render storyboard frames and MP4 video with sound.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"

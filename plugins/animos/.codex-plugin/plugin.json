@@ -17,7 +17,7 @@
     "capabilities": []
   },
   "name": "animos",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Build and refine Three.js scenes, edit animation timing offline, and render storyboard frames and MP4 video with sound.",
   "author": {
     "name": "Morten Oxholm Skj\u00e6rb\u00e6k"

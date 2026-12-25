@@ -5,6 +5,9 @@ social clip. Every frame is drawn by three.js code, so a change is an edit follo
 which takes seconds rather than a new generation. Keep it that way. It is the reason the result is
 consistent and cheap to iterate. For an interactive viewer, use the other entry points instead.
 
+If a real animal, person, product or vehicle in the film must look real, approve its grey shape through
+[lifelike models](lifelike.md) before you animate it.
+
 ## Set up the studio
 
 ```sh
