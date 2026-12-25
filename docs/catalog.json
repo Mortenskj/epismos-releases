@@ -72,9 +72,9 @@
     },
     "animos": {
       "status": "stable",
-      "version": "0.3.0",
-      "sha256": "50a34ff8fd303965c5b377cf1fe8648c7fe500116e8173148c82bca504e40435",
-      "file": "animos-0.3.0.zip",
+      "version": "0.4.0",
+      "sha256": "45056c71be911ce0a642128d692f4383f2b3506351e90c0e2b704ac2c1ff564d",
+      "file": "animos-0.4.0.zip",
       "clients": "Claude Code, Codex"
     },
     "petmos": {
