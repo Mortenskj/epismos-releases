@@ -2,15 +2,16 @@
 
 Use this when a real thing must be recognised as the real thing: an animal, a person, a plant, a product, a vehicle. It
 applies wherever the model ends up: an animation, a video, a game or a viewer. The rule behind it: **measure the shape
-from real photos and from what is inside, get the grey shape approved, and only then add colour.**
+from real photos, build what is inside, get the grey shape approved, and only then add colour.**
 
 Two failures explain the order. A bird drawn in shader code stayed artificial through several rounds of polish. A
 goshawk given new feathers and light on an old, unchecked body was repaired twice, each fault was gone, and it still
-looked like an egg with a face on it. Rebuilt from measured photos and then from a real skull, its grey shape was
-accepted in the third version.
+looked like an egg with a face on it. Rebuilt from measured photos and a real skull its grey shape came right, and
+its skeleton was accepted only when every bone had the shape of a real one, not just the right length.
 
-Do the steps in order. Stylised, abstract and plainly geometric subjects do not need this. A subject that stays small or
-is only seen from one side can use the quick shape in step 3, but still meets the minimum in the view it is seen in.
+Do the steps in order. Stylised, abstract and plainly geometric subjects do not need this. A background figure that is
+never seen close, such as one bird in a flock, can skip step 3 and use the quick shape in step 4. It still meets the rest
+of the minimum in the view it is seen in.
 
 ## 1. Collect the evidence
 
@@ -36,20 +37,62 @@ is only seen from one side can use the quick shape in step 3, but still meets th
 ## 2. Measure before you build
 
 - Write down the scale (for example 1 mm = 1.67 units) and check it against two independent sources.
-- Measure each part: position, length, width and depth, with the source beside each number.
+- Measure each part: position, length, width and depth. Keep one table with the source beside each number and its status:
+  **measured**, **estimated** or **not found**. Say so when a number comes from a related species or model.
+- Check proportions between parts against a second source. A photo from below can make a wing look too short; the
+  published wing length shows it.
 - Never take measurements over from an earlier model. Measure again, also when the task is to improve that model.
 
-## 3. Build the grey shape
+## 3. Build the inner structure
+
+This step is a locked minimum. **A figure that does not meet it gets no colour, texture or feathers.** The picture shows
+the level: a goshawk skeleton of about 110 bones beside a real one, and the same moment with and without its skin. It has
+gaps, and they are named under it. Named gaps are allowed when no source was found; hidden gaps, and guessing where a
+source exists, are not.
+
+![Real goshawk skeleton beside the built one, seen from above, the skull, and grey shape and skeleton in flight](images/skeleton-minimum.jpg)
+
+**Living figures: animals and people**
+
+1. **Every bone has its real shape.** Trace it from a skeleton of the same species: skull, neck, spine, ribs, breastbone,
+   shoulders, pelvis, limbs, hands, feet and tail. Right lengths on plain rods are not a skeleton. An animal without
+   bones gets what carries it instead, such as the shell and its joints.
+2. **The counts are checked.** Vertebrae, ribs, fingers and toes follow a source. Bones that are fused in the real animal
+   are fused here. Say when a count is the family's and not the species'.
+3. **It stands beside a real one.** Show it with a photo of a real skeleton, same side and same scale, and lay the
+   outlines over each other. Look from above as well. If the bones were traced from that photo, the likeness proves
+   little: add one check that does not depend on it, such as a published bone length or ratio, or a second specimen.
+4. **The joints sit where the bones meet**, not where an earlier rig had them.
+5. **The skin follows the bones.** Skeleton and body are moved by the same code. Show them side by side at the same
+   moment through each main movement, and test every bone for lying inside the skin. Move the skin to fit the bones,
+   never the reverse.
+6. **Every number has its status** from step 2. Estimated and simplified parts are named on the sheet.
+
+**Machines, vehicles and products**
+
+1. **The frame and every part that carries, turns or moves has its real shape**, traced from drawings, the maker's manual
+   or photos with the cover off: chassis, axles, wheels, suspension, steering, hinges, drive.
+2. **The counts are checked**: wheels, spokes, bolts, lamps, teeth, links.
+3. **It stands beside the drawing or photo**, same side and scale, with the outlines laid over each other and the main
+   dimensions compared with the published ones: length, width, height, wheelbase.
+4. **Each axis and pivot sits where the real one is**, with its real travel: steering angle, spring travel, opening angle.
+5. **The outer shell is mounted on the frame** and follows it when it moves, with nothing passing through.
+6. **Every number has its status.** Hidden parts that neither carry the shape nor move may be left out, and are named.
+
+If no source shows a part, look for the nearest relative or the same platform and mark it, or leave the part named as
+not found. If too little is found to meet this step, tell the person before building on.
+
+## 4. Build the grey shape
 
 One neutral grey material, no textures. Pick the method from the table. If the choice is open, make a rough version with
 two methods, **both from the measurements in step 2**: two versions of the same wrong body only offer a choice between
 two errors.
 
-| Subject | Shape | Surface, in step 5 |
+| Subject | Shape | Surface, in step 6 |
 | --- | --- | --- |
-| Small, or seen mostly from one side: fish, leaf, shell | `plate.py inflate` from a cut photo or a checked plate | one side plate |
-| Animal or person seen from all around | from the inside out in Blender: skull and joints, then body and skin, then feathers or fur | photos, or plates from below, above and the side |
-| Product or vehicle with a known design | parts modelled in Blender against drawings and traced edges in real photos | real materials; labels and marks redrawn from the photos |
+| Background figure, or a flat thing such as a leaf | `plate.py inflate` from a cut photo or a checked plate | one side plate |
+| Animal or person seen from all around | in Blender, around the skeleton from step 3: body and skin, then feathers or fur | photos, or plates from below, above and the side |
+| Product or vehicle with a known design | parts modelled in Blender on the frame from step 3, against drawings and traced edges in real photos | real materials; labels and marks redrawn from the photos |
 | Simple solids, glass, metal, water | code | physically based material and a good environment |
 
 **Quick shape.** `plate.py inflate cut/plate-1.png model.glb` makes a rounded, closed body with the plate on both
@@ -59,13 +102,11 @@ back, so it suits subjects seen mostly from the side.
 
 **Full shape, in Blender by script.** Run Blender in the background with a script, so each round can be repeated.
 
-- Place the inner structure first, at its measured size: skull, spine, chest, shoulders, hips and every limb. Eyes sit
-  in their sockets, under the brow; limbs start at the real joints.
+- Start from the inner structure in step 3. Eyes sit in their sockets, under the brow; limbs start at the real joints.
 - Loft the body around it from the measured widths, heights and centre line. Let neck, shoulders and limb roots run into
   each other instead of standing as separate parts.
 - Build wings, fins and tail as thin curved surfaces between the measured front and rear edge.
-- Put joints where the real ones are (for a wing: shoulder, elbow, wrist) with soft weights, and look at the extreme
-  poses now.
+- Bind the body to the joints from step 3 with soft weights, and look at the extreme poses now.
 - Lay the outline of the photo, skull or drawing over a render from the same angle, and correct where they part. For a
   product, solve the camera of each photo and measure the distance from the traced edges.
 
@@ -73,19 +114,20 @@ back, so it suits subjects seen mostly from the side.
 rate, on a named device, and build the version that fits. An approved shape that cannot be shown is not approved. A film
 rendered frame by frame only needs a tolerable render time.
 
-## 4. Get the grey shape approved
+## 5. Get the grey shape approved
 
-1. Judge it yourself first. Put photo and grey model side by side from the same angle (`plate.py sheet`): each main
-   side, the front, and the view the viewer will have. Look at the **whole subject** and ask whether it is this species
-   or model. That the last fault is gone does not answer this.
-2. Show the person that sheet, with the version that fits the budget and at least one source outline laid over the
-   render. Name what still differs, and say so if a pose was shaped separately for a photo.
-3. Wait for a yes before colour, texture, markings or light. If nobody can answer and the work must go on, say
-   in the delivery that the shape was not approved.
+1. Judge it yourself first, in neutral light. Put photo and grey model side by side from the same angle (`plate.py
+   sheet`): each main side, the front, and the view the viewer will have. Look at the **whole subject** and ask whether
+   it is this species or model. That the last fault is gone does not answer this.
+2. Show the person that sheet together with the sheet and movement from step 3, with the version that fits the budget
+   and at least one source outline laid over the render. Name what still differs, and say so if a pose was shaped
+   separately for a photo.
+3. Wait for a yes before colour, texture, markings or light. If nobody answers, do other work that does not depend on
+   it, and leave the figure grey.
 
 If two rounds of repairs do not visibly close the gap, stop patching. Go back to the evidence, or change the method.
 
-## 5. Add the surface
+## 6. Add the surface
 
 Take the surface from photographs; do not invent it in code. A plate is a flat picture of the surface from one side. It
 is a texture source, not a pretty picture and not a measurement: the approved shape decides, and where a plate and a
@@ -122,17 +164,18 @@ every tip. For a plain GLB, bake the blend to one texture.
 Give eyes, wet and polished parts their own gloss. Let light through thin parts. Plates already hold soft light, so
 keep added shading gentle and match brightness to the photo in the final scene.
 
-## 6. Move it, and finish one before the next
+## 7. Move it, and finish one before the next
 
 The result is one model that moves between its poses, not a separate shape for each photo. Take the movement from film
 or photo series of the real thing **and** from the written facts in step 1: rhythm, speed, joint limits, what follows
-what, and how the animal behaves in that situation. Give each main movement its source. Then try it in the real page,
-game or film. With several subjects, finish the first one completely, shape, colour, motion and the real scene, before
-the others are built the same way.
+what, and how the animal behaves in that situation. Give each main movement its source. Judge the movement in neutral
+light first, then try it in the real page, game or film. With several subjects, finish the first one completely, shape,
+colour, motion and the real scene, before the others are built the same way.
 
-## 7. The minimum
+## 8. The minimum
 
-Every line must be met, or named as open when you hand over.
+Every line must be met, or named as open when you hand over. Line 8 cannot be left open: without it the figure stays
+grey. A background figure skips the inner structure in line 8.
 
 1. **Recognised at normal size.** In the planned view it reads as this species or model, not as a type of animal or
    vehicle.
@@ -147,11 +190,11 @@ Every line must be met, or named as open when you hand over.
 6. **Runs where it will be used.** File size, triangles and frame rate are measured in the real page, with the device
    named. See [performance](performance.md) and [the asset workflow](assets.md).
 7. **Sources kept.** Photographers, licences, written sources, prompts and build scripts are stored with the model.
-8. **Shape before colour.** Measurements have sources, the whole inner structure was checked, and the grey shape was
-   approved.
+8. **Structure and shape before colour.** The inner structure meets every line of step 3, measurements have sources and
+   status, and the person approved the grey shape.
 9. **Differences named.** The closing message says what still differs from the photo and what was not tested.
 
-## 8. Stop in time
+## 9. Stop in time
 
 Repair the worst visible difference first, then compare again. For a large product, one or two rounds of independent
 checking usually find what matters; on a detailed vehicle, about a third of the cost went to checking rounds three and
