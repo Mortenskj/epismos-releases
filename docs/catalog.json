@@ -24,9 +24,9 @@
     },
     "expertmos": {
       "status": "stable",
-      "version": "0.2.2",
-      "sha256": "d0bda34f61a93ee16f70c5ebfcdef6a08a5554c25a1de5e26eed90a2e5d6a4aa",
-      "file": "expertmos-0.2.2.zip",
+      "version": "0.2.3",
+      "sha256": "9a14658eb70da16c312a05b9c9287781505cc5c423ea8df91a68bee7062a534d",
+      "file": "expertmos-0.2.3.zip",
       "clients": "Claude Code, Codex"
     },
     "innomos": {
@@ -65,9 +65,9 @@
     },
     "picmos": {
       "status": "stable",
-      "version": "0.4.1",
-      "sha256": "e88d076b2bbe1dfdf55aff6ef46e8ba01f7e060797647678ddb0ca6379985113",
-      "file": "picmos-0.4.1.zip",
+      "version": "0.4.2",
+      "sha256": "4c9bcf7f809b094a5da13c308b709c4b632ff9a236a3b4de25ce2088eb954fc5",
+      "file": "picmos-0.4.2.zip",
       "clients": "Claude Code, Codex"
     },
     "animos": {
@@ -107,9 +107,9 @@
     },
     "uimos": {
       "status": "stable",
-      "version": "0.2.0",
-      "sha256": "3944bced119fe5f7ae38cb7effa64ccacd67e0d02b0ed32cf1ae1a6fbb676f52",
-      "file": "uimos-0.2.0.zip",
+      "version": "0.2.1",
+      "sha256": "b8d39267c86caebaddf10a8c062220d1b3128db29567ce71824af0a6a1912977",
+      "file": "uimos-0.2.1.zip",
       "clients": "Claude Code, Codex"
     },
     "bookmos": {
@@ -121,9 +121,9 @@
     },
     "poetmos": {
       "status": "stable",
-      "version": "0.1.0",
-      "sha256": "2bca376f1fcf1905f613578a76cb61151f9b48355dfd1de9e6af5cbe1be5c3e4",
-      "file": "poetmos-0.1.0.zip",
+      "version": "0.1.1",
+      "sha256": "344836f32b7021bdda7f16d81f3c861bc3d18da60602cf4ee7f305689b3be539",
+      "file": "poetmos-0.1.1.zip",
       "clients": "Claude Code, Codex"
     },
     "antimos": {
@@ -172,9 +172,9 @@
     },
     "vibemos": {
       "status": "stable",
-      "version": "0.1.4",
-      "sha256": "8b1a961e1ebbdd329df18de91d8ff15b826efc3c08caa760e34a119159e5ce0d",
-      "file": "vibemos-0.1.4.zip",
+      "version": "0.1.5",
+      "sha256": "d97499aacd24e7ae64153d0e7f6cf86dcb39e766c564c7c46b179c3710e9e8fe",
+      "file": "vibemos-0.1.5.zip",
       "clients": "Claude Code, Codex"
     },
     "razormos": {
@@ -234,9 +234,9 @@
     },
     "reviewmos": {
       "status": "stable",
-      "version": "0.1.1",
-      "sha256": "d629a6a1280ddb2ebaa2cdf4067b66392d91a6384eb4369bf83cde2ee0fca9a3",
-      "file": "reviewmos-0.1.1.zip",
+      "version": "0.1.2",
+      "sha256": "853ebdf0fed979733bdedc0653570c043234e1b3fb09586ad1492c6887c55e28",
+      "file": "reviewmos-0.1.2.zip",
       "clients": "Claude Code, Codex"
     }
   }
