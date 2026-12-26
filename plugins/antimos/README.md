@@ -1,4 +1,4 @@
-# antiMOS 0.1.4
+# antiMOS 0.1.5
 
 An editorial ghostwriter for distinctive writing, images and websites.
 

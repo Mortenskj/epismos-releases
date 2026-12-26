@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "antimos",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "An editorial ghostwriter for distinctive writing, images and websites.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"

@@ -14,7 +14,7 @@
     "composerIcon": "./assets/mos-copper-icon-128.png"
   },
   "name": "antimos",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "An editorial ghostwriter for distinctive writing, images and websites.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"
