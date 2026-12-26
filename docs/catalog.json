@@ -3,9 +3,9 @@
   "plugins": {
     "searchmos": {
       "status": "stable",
-      "version": "0.4.3",
-      "sha256": "bacc0deb6c2e54bcf83bf108ee1368995a2dc7496e0598751a947a347c7773bb",
-      "file": "searchmos-0.4.3.zip",
+      "version": "0.4.4",
+      "sha256": "e2ee22d0a4415e3ed16a0f9530b999ab1f5457f743e73f96a6ee714a868d402e",
+      "file": "searchmos-0.4.4.zip",
       "clients": "Claude Code, Codex"
     },
     "askmos": {
