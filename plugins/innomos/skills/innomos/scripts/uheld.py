@@ -39,7 +39,10 @@ KATALOGER = {'blandet': BLANDET, 'grundstoffer': GRUNDSTOFFER}
 
 
 def traek(bunke, antal):
-    unikke = list(dict.fromkeys(ting for ting in bunke if ting))
+    foerste = {}
+    for ting in bunke:
+        foerste.setdefault(ting.casefold(), ting)
+    unikke = [ting for noegle, ting in foerste.items() if noegle]
     if not 3 <= antal <= 5:
         raise ValueError('antal skal være 3, 4 eller 5')
     if len(unikke) < antal:
