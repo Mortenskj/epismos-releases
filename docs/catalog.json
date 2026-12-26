@@ -45,9 +45,9 @@
     },
     "modelmos": {
       "status": "stable",
-      "version": "0.1.12",
-      "sha256": "42bca643291c340c83d420af591991a10eee9d2fb8f35d115067c9c961f086d3",
-      "file": "modelmos-0.1.12.zip",
+      "version": "0.2.0",
+      "sha256": "620144a6843f2f98a9585286cd02b5315c7089bfdf5117b1eecfb555f44f5e9a",
+      "file": "modelmos-0.2.0.zip",
       "clients": "Claude Code, Codex"
     },
     "loopmos": {
