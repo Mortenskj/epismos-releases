@@ -120,7 +120,7 @@
     {
       "name": "searchmos",
       "source": "./plugins/searchmos",
-      "description": "Sharper research prompts, source-based research and checks of research results, with counter-arguments and clear uncertainty. Instructions in Danish."
+      "description": "Skarpere researchprompts, kildebaseret research og efterprøvning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed."
     },
     {
       "name": "soundmos",

@@ -27,7 +27,7 @@ Brug de søge-, browser- og filværktøjer, værten faktisk har. Uden webadgang:
 
    Hvis den citerede side ikke kan bekræftes direkte, så tjek efter behov en autoritativ alternativ placering eller et webarkiv som Wayback Machine. Angiv snapshotdatoen ved arkivfund. Et snapshot dokumenterer, hvad der var arkiveret på den dato. Den aktuelle tilgængelighed afgøres af det observerede svar på URL'en. Manglende arkivfund giver ingen dom om, hvorvidt linket eller kilden er opdigtet.
 4. **Påstand mod kilde.** For hver påstand: formulér et åbent spørgsmål, og besvar det ud fra kilden alene, før du sammenligner med rapportens formulering. Vurdér derefter: støttet, delvist støttet, ikke støttet, modsagt eller ikke kontrollerbar. Belæg med et kort ordret citat. Opfind aldrig et citat.
-5. **Dato og version.** Notér kildens dato og hvilken produkt- eller modelversion den gælder. Findes en nyere version, er påstanden muligvis forældet.
+5. **Dato, version og rettelser.** Notér kildens dato og hvilken produkt- eller modelversion den gælder. Findes en nyere version, er påstanden muligvis forældet. En side siger ofte ikke selv, at den er rettet, trukket tilbage eller afløst. Søg derfor én gang for hver af de højst 5 kilder, der bærer mest af konklusionen: titel, forfatter eller nummer plus ord som "rettelse", "trukket tilbage", "erstattet" eller "changelog", på kildens sprog. Et fund tæller først, når du har åbnet det og set, at det gælder samme kilde og den citerede påstand. Fandt du intet, så skriv "ingen rettelse fundet"; kunne du ikke søge, så skriv "rettelser ikke undersøgt".
 6. **Oprindelse.** Tæl kilder, der bygger på samme oprindelige materiale, som én. Producentens påstande om eget produkt er interesseret evidens. Fravær af officiel producentbekræftelse er ikke i sig selv evidens imod en observeret eller reproducerbar fejl.
 7. **Konflikter.** Notér hvor kilder, rapporten selv eller det, du finder under kontrollen, peger i forskellige retninger, og om rapporten skjuler det.
 8. **Dækning og omission.** Kendes den oprindelige opgave: hvilke krav er ikke besvaret? Ved discovery/comparison eller konklusioner som “bedst”, “ingen løsning” eller “ingen relevant kandidat”, lav ét bounded omission-probe — ét målrettet søgepass efter en realistisk bedre eller overset kandidat — som kunne ændre konklusionen. Søg også uden for den type kilder, rapporten gik ud fra: fx officielle, offentlige, regulatoriske eller åbne datakilder og open source, ikke kun flere kommercielle udbydere. Stop efter den kontrol, medmindre der opstår et nyt konkret signal.
@@ -35,11 +35,21 @@ Brug de søge-, browser- og filværktøjer, værten faktisk har. Uden webadgang:
 
 ## Resultat
 
-Start med en dom: **holder**, **holder med rettelser** eller **holder ikke**, og én sætning om hvorfor. Derefter:
+Start med en dom og én sætning om hvorfor. Dommen handler om det, brugeren skal bruge resultatet til:
+
+- **holder**: anbefalingen står, og ingen kontrolleret påstand vildleder læseren. Småfejl uden betydning for brugen, fx en afrunding eller en forkert udgivelsesdato, ændrer ikke dommen, men nævnes.
+- **holder med rettelser**: anbefalingen står, men mindst én påstand er forkert eller misvisende på en måde, der betyder noget for brugen, eller et krav fra opgaven er ubesvaret.
+- **holder ikke**: anbefalingen falder, eller de belæg, der er tilbage, kan ikke bære den. Er der ingen anbefaling, gælder det de bærende påstande.
+- **kan ikke afgøres**: et belæg, anbefalingen afhænger af, kunne ikke kontrolleres, og intet andet afgør sagen. Sig hvilket.
+
+Sig udtrykkeligt, om anbefalingen stadig står efter rettelserne. En sand detalje, rapporten har udeladt, er kun en rettelse, hvis den ville ændre det, læseren gør eller tror. Ellers hører den højst under "Småfejl og mulige tilføjelser", én linje hver. Lav ikke rettelser for at have noget at melde; en god rapport skal kunne få dommen holder.
+
+Derefter:
 
 - en tabel: påstand | kilde | status | citat eller evidens
 - en kort execution/provenance-status, når det lag faktisk kunne observeres eller er beslutningsrelevant
-- de konkrete rettelser, i prioriteret rækkefølge
+- de nødvendige rettelser, i prioriteret rækkefølge, eller at der ingen er
+- evt. "Småfejl og mulige tilføjelser"
 - hvad der ikke blev kontrolleret, og hvorfor
 
-Skeln mellem det, du har set i en åbnet kilde, execution-state du faktisk kunne observere, og din egen slutning. "Ikke fundet" er ikke det samme som "findes ikke". Stop når de valgte påstande, det ene relevante omission-probe og evt. sprogdækningen er kontrolleret; start ikke en ny bred researchkampagne ud over det, rettelserne kræver.
+Skeln mellem det, du har set i en åbnet kilde, execution-state du faktisk kunne observere, og din egen slutning. "Ikke fundet" er ikke det samme som "findes ikke". Stop når de valgte påstande, rettelsessøgningerne, det ene relevante omission-probe og evt. sprogdækningen er kontrolleret; start ikke en ny bred researchkampagne ud over det, rettelserne kræver.

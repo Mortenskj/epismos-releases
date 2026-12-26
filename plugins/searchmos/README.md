@@ -1,4 +1,4 @@
-# searchMOS 0.4.3
+# searchMOS 0.4.4
 
 searchMOS writes sharper research prompts, answers questions from sources, and checks finished research reports, with counter-evidence and clear uncertainty.
 

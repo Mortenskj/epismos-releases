@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "searchmos",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Skarpere researchprompts, kildebaseret research og efterprøvning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"

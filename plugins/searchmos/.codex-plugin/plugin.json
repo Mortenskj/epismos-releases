@@ -17,7 +17,7 @@
     "logo": "./assets/mos-copper-icon-512.png"
   },
   "name": "searchmos",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Skarpere researchprompts, kildebaseret research og efterpr\u00f8vning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed.",
   "author": {
     "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
