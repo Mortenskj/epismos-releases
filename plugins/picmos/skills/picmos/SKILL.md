@@ -76,6 +76,11 @@ preservation separately; a no-op is not a successful edit. Correct the smallest
 material defect. Return to the approved source if repair drifts. Stop at the useful
 result or actual limit; do not imply inspection that the host did not permit.
 
+A drawing among photos, or a photo among drawings, is a finding, in REVIEW as well as
+CREATE. Name both media in one line and recommend matching the neighbours, unless the
+user has seen and approved the contrast. An order for a drawing is not that approval.
+Say nothing when the media match or you cannot see the neighbours.
+
 Follow tool output rules first. Otherwise deliver the artifact with at most a short
 useful note. PROMPT_ONLY returns the prompt without a process report. REVIEW leads
 with the few material findings and specific corrections. Expand only when requested
