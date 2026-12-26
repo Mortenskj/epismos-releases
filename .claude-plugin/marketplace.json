@@ -25,7 +25,7 @@
     {
       "name": "skillmos",
       "source": "./plugins/skillmos",
-      "description": "Konvertér AI-Skills til ChatGPT-plugins med kildebevarelse, pakkekontrol og ændringsrapport. Brug ved “lav min skill til en plugin”, “få min skill ind i normal chat”, oprettelse, audit, hardening, projektopsætning og fejlfinding af aktivering. Use to convert a skill into a plugin, build or audit SKILL.md and plugin ZIPs, preserve source files, or diagnose missing skill loading. Ikke til at udføre mål-Skillens fagopgave, generel kodehjælp eller blot omtale af en Skill."
+      "description": "Turns AI skills into ChatGPT plugins: keeps the source, checks the package and reports what changed. Instructions in Danish."
     },
     {
       "name": "animos",
@@ -105,7 +105,7 @@
     {
       "name": "poetmos",
       "source": "./plugins/poetmos",
-      "description": "Redaktionel hjælp til dig, der mangler adgang til en redaktør eller faglæser."
+      "description": "Editorial help when you have no editor or expert reader at hand. Instructions in Danish."
     },
     {
       "name": "reversemos",
@@ -115,17 +115,17 @@
     {
       "name": "reviewmos",
       "source": "./plugins/reviewmos",
-      "description": "Målrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer undersøger ét afgrænset spørgsmål og knytter fund til det gennemgåede materiale."
+      "description": "Targeted review of HTML, text, images and instructions. Each reviewer looks into one question and ties its findings to the material. Instructions in Danish."
     },
     {
       "name": "searchmos",
       "source": "./plugins/searchmos",
-      "description": "Skarpere researchprompts, kildebaseret research og efterprøvning af researchresultater, med versionskontrol, modargumenter og tydelig usikkerhed."
+      "description": "Sharper research prompts, source-based research and checks of research results, with counter-arguments and clear uncertainty. Instructions in Danish."
     },
     {
       "name": "soundmos",
       "source": "./plugins/soundmos",
-      "description": "Platform-agnostisk musikværksted med Auto, Mormor, Producer og valgfri Studio Vault med verificeret SAVE/RESUME."
+      "description": "A music workshop for any platform, with Auto, Mormor and Producer modes and an optional vault that saves and resumes songs."
     },
     {
       "name": "uimos",
@@ -135,7 +135,7 @@
     {
       "name": "innomos",
       "source": "./plugins/innomos",
-      "description": "Leg skøre, barnlige idéer frem, eller lad en terning trække 3-5 ting, der ikke hører sammen. Gør bagefter den bedste virkelig, hvis du vil."
+      "description": "Offers silly, childish ideas, or lets chance draw 3-5 things that do not belong together. Then makes the best one real, if you want. Instructions in Danish."
     },
     {
       "name": "prismmos",
@@ -150,7 +150,7 @@
     {
       "name": "askmos",
       "source": "./plugins/askmos",
-      "description": "Finder ud af, hvad du mener, med få klik og ord, og løser så opgaven. Med templates til foto, video, prompt og møde."
+      "description": "Works out what you mean with few clicks and words, then does the task. With templates for photo, video, prompt and meeting. Instructions in Danish."
     },
     {
       "name": "petmos",
@@ -160,7 +160,7 @@
     {
       "name": "designmos",
       "source": "./plugins/designmos",
-      "description": "Planlæg rum og køkkener, bevar valgte designs, og forbedr websites med konkrete krav og kontroller. designMOS skelner mellem målt, set og antaget, og viser resultatet i chatten, hvor det kan lade sig gøre."
+      "description": "Plans rooms and kitchens, keeps chosen designs and improves websites with concrete requirements and checks. Keeps measured, seen and assumed apart."
     }
   ]
 }
