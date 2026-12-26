@@ -1,4 +1,4 @@
-# ubmaMOS 0.1.1
+# ubmaMOS 0.1.2
 
 ubmaMOS runs bounded audits of a plan, text or result in three sizes: 2-Line, Minimal and Full.
 
