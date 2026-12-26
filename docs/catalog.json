@@ -93,9 +93,9 @@
     },
     "soundmos": {
       "status": "stable",
-      "version": "0.4.6",
-      "sha256": "7567a1e5ef14a10855e6788ee51503e24ed495e38502a4e84a4b75af8c9365b0",
-      "file": "soundmos-0.4.6.zip",
+      "version": "0.4.7",
+      "sha256": "0572a15bc50337b9940a75a288d4ab393752564f0a116a7acae121b5a7e1894f",
+      "file": "soundmos-0.4.7.zip",
       "clients": "Claude Code, Codex"
     },
     "designmos": {
