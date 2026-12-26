@@ -50,6 +50,11 @@ Uden loop-anmodning bevares det almindelige enkeltforløb og kandidatbudget.
    brud på nødvendige masse-/energi-/informationsgrænser; en tilstrækkelig
    kapacitet beviser ikke leveringsrate eller effekt. Brug ASSUMED intervaller
    og følsomhed, hvis relevante målinger mangler. Ukendte priser er UNKNOWN.
+   **Handler idéen om mennesker**, er mekanismen, hvem der gør det første, og hvorfor
+   de gider. Byrden er pinlighed, pres og arbejde: sig, hvem der bærer den. Man skal
+   kunne lade være, uden at nogen ser det. Tæl, hvordan det er nu, før du prøver
+   noget, og igen når nyhedens interesse er væk. Fortæl dem, det angår, at det er en
+   prøve, og stop, hvis en af dem føler sig udstillet. Masse og energi springes over.
 4. **Bevar varianter:** Beskriv fingeraftryk med funktion, transformation,
    informations-/materialeafhængigheder, arkitektur og styring. Et bredt navn
    som »prædiktion« er utilstrækkeligt til at kassere et kort. Brug samme

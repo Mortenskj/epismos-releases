@@ -45,16 +45,16 @@ eksplicit i checkpoints med det samlede brugerbudget bevaret.
    og gives til alle arme fra næste runde. Ingen deling af andre armes
    løsningsforslag under generation. Hvis konteksten allerede indeholder dem,
    deklarér SHARED; lov ikke blindhed.
-2. **Udforsk og realisér** med det valgte greb. D skriver og fryser først
-   barnets scene ud fra problem/effekt; realiseringen får derefter krav,
-   kilder og feedback. Gem drømmen separat fra det neutrale kort. En kendt
+2. **Udforsk og realisér** med det valgte greb. D skriver først barnets scene ud
+   fra problem/effekt og fryser den med `dream`; realiseringen får derefter krav,
+   kilder og feedback. Scenen skal stå uændret i kortets `design.dream`. En kendt
    mekanisme er tilladt. Runder 2+ skal forklare hvilken faktisk observation
    der medførte revision, nyt mekanismevalg eller en bedre test.
 3. **Frys** kort og eventuel prototype før evaluering. Registrér parent-ID
-   fra egen arms seneste slot og `feedback_used`. Nye v2-ledgers kræver også
+   fra egen arms seneste slot og `feedback_used`. Nye ledgers kræver også
    `feedback_digest` fra `next.previous_feedback_digest`, uændret kopieret.
    Hashen binder referencen, ikke om feedbackens indhold er forstået.
-   I v2 stopper NOT_RUN yderligere generation/EXECUTED i denne ledger.
+   I v2 og v3 stopper NOT_RUN yderligere generation/EXECUTED i denne ledger.
    Forklar blokeringen; en manglende kandidat kan ikke forbedres.
 4. **Kontrollér** kendt teknik og ALLE faste krav. Brug relevante kilder,
    beregning, kodetest eller autoriseret fysisk test. Knyt PASS/FAIL til
@@ -80,8 +80,8 @@ Bevar pending artefakt; genoptag kontrol af den, før næste generation.
 gamle. Ved stilstand skift den begrundede test/mekanisme inden for næste slot;
 pad ikke resultatet med tomme runder. En stopgrund før N giver PARTIAL.
 
-Lever én tabel med alle 3N slots, arm/round/parent, udført/NOT_RUN, vigtigste
-måling, kendt teknik, ukendt og faktisk forbrug. Bevar alle kort; sammenlign
+Gem én tabel med alle 3N slots, arm/round/parent, udført/NOT_RUN, vigtigste
+måling, kendt teknik, ukendt og faktisk forbrug, og vis den, når den ønskes. Bevar alle kort; sammenlign
 slutpuljen efter samme mekanismegruppering. Vis bedste næste handling, også
 “drop kandidaten”. Teknisk kvalifikation og forskel fra kendt teknik opgøres
 separat. Antal loops, filchecks eller værtskorrekthed beviser ingen metodegevinst.
@@ -110,18 +110,22 @@ eksisterende runtime; installér ikke en ny uden mandat.
 ```text
 python CONTROL init RUN/state.json RUN/brief.json --rounds 5 --context SHARED
 python CONTROL next RUN/state.json
+python CONTROL dream RUN/state.json RUN/R001-D.dream.txt    # kun D, før kortet
 python CONTROL freeze RUN/state.json RUN/R001-D.card.json
 # Værten udfører først nu de aftalte tests og gemmer deres output.
 python CONTROL record RUN/state.json RUN/R001-D.receipt.json
 python CONTROL status RUN/state.json
 ```
 
-Nye ledgers er v2 med præcis feedbackreference. Eksisterende v1-ledgers kan
-genoptages med deres gamle regler og vises som `LEGACY_TEXT_ONLY`; de bliver
+Nye ledgers er v3: præcis feedbackreference, og D's drøm fryses i sit eget trin.
+Eksisterende v1- og v2-ledgers genoptages med deres gamle regler; v1 vises som
+`LEGACY_TEXT_ONLY`; de bliver
 ikke tavst opgraderet til stærkere evidens. Gamle resultater bevares.
 
 `next` angiver slot, phase, parent, `previous_feedback_digest` og egne tidligere filer. Gentag freeze og
-record for dette slot indtil `next` er null. `phase=RECORD` betyder, at kortet
+record for dette slot indtil `next` er null. `phase=DREAM` betyder, at D's scene
+skal skrives i en ren tekstfil og fryses med `dream`, før kortet laves. Den må højst
+fylde halvdelen af ordloftet. `phase=RECORD` betyder, at kortet
 allerede er frosset; fortsæt kontrol, og overskriv det ikke.
 
 Artefakt før freeze:
@@ -130,9 +134,9 @@ Artefakt før freeze:
 {"id":"R001-D","parent_id":null,"feedback_used":null,"feedback_digest":null,"decision":"EXPLORE","mechanism_delta":"Undersøg heltalsrepræsentation med al metadata","design":{"dream":"En fjollet scene"},"card":{"mechanism":"Konkret mekanisme","retained_lost":"Bevaret/tabt","test":"Aftalt test"}}
 ```
 
-`design` er metodeartefaktet; D kræver `dream`. Det neutrale `card` følger
+`design` er metodeartefaktet; D kræver `dream`, ord for ord som den frosne scene. Det neutrale `card` følger
 core-felterne. Senere runder kræver samme arms forrige ID, `feedback_used`
-og `feedback_digest`. V2 kræver `decision`: EXPLORE/REVISE med
+og `feedback_digest`. V2 og v3 kræver `decision`: EXPLORE/REVISE med
 `mechanism_delta`, eller VERIFY med `no_change_reason` og en ny `check_id`.
 VERIFY-kvitteringen bruger samme ID i `evaluation_id` og mindst én ny
 evidensreference. Det håndhæver referencer, ikke om testen er sand/relevant.
@@ -153,7 +157,7 @@ den og afgrænse dens adgang. For en udeladt arm:
 
 Ingen freeze er nødvendig for et helt udeladt slot. Brug ikke NOT_RUN til at
 skjule udført forbrug: bevar eventuel pending kandidat og ekstra runtime-log.
-En v2-ledger med NOT_RUN vises BLOCKED indtil planen lukkes som PARTIAL.
+En v2- eller v3-ledger med NOT_RUN vises BLOCKED indtil planen lukkes som PARTIAL.
 Løsning af blokeringen kræver en ny relateret ledger med det resterende
 aftalte budget; tidligere NOT_RUN omskrives aldrig. V1 bevarer gamle regler
 med tydelig legacy-status. Et afbrudt checkpoint uden blokering er IN_PROGRESS

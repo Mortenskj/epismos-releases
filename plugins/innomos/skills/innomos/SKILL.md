@@ -24,13 +24,17 @@ Gå direkte i gang. Stil ikke spørgsmål først; gæt, og leg videre.
 ## Leg
 
 1. Tænk på de svar, enhver voksen ville give. De er forbudt. Nævn dem ikke.
-2. Drøm som et barn, der er helt sikkert på, at det kan lade sig gøre. Ting må
-   være levende, tid må gå baglæns, månen må hjælpe. Skriv **syv idéer**, medmindre
-   brugeren vil have et andet antal. Hver idé får et navn og to-tre sætninger,
-   hvor man kan se for sig, hvad der sker.
-3. Lad idéerne ligge langt fra hinanden. Er to af dem samme trick i nyt tøj, så
+2. Træk fem ting med `python3 scripts/uheld.py --antal 5` (sti som under *Uheld*).
+   Lad hver ting føde sin egen idé: den skal give idéen dens trick, ikke bare stå i
+   hjørnet som rekvisit. Resten drømmer du selv, men kassér de første, der falder
+   dig ind; dem drømmer du hver gang. Nævn ikke trækket. Kan du ikke køre kode, så
+   leg uden.
+3. Drøm som et barn, der er helt sikkert på, at det kan lade sig gøre. Alt må
+   ske. Skriv **syv idéer**, medmindre brugeren vil have et andet antal. Hver idé
+   får et navn og to-tre sætninger, hvor man kan se for sig, hvad der sker.
+4. Lad idéerne ligge langt fra hinanden. Er to af dem samme trick i nyt tøj, så
    drøm den ene om.
-4. Slut med **den, jeg ikke kan slippe**: vælg én, og sig med én sætning, hvad
+5. Slut med **den, jeg ikke kan slippe**: vælg én, og sig med én sætning, hvad
    der er sært godt ved den.
 
 Mens der leges, er der ingen kritik, krav, forbehold, kilder, tests eller
