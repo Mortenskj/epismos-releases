@@ -20,12 +20,14 @@
    if(doc.schema!==1||!entry)throw Error();
    if(entry.status!=='stable')buttons.forEach(el=>el.hidden=true);
    if(entry.status==='candidate')return notice('A preview has been offered separately. No stable edition is listed here.');
-   if(entry.status==='none')return notice('There is no approved public package in this catalogue.');
+   if(entry.status==='none')return notice('Not out for download yet.');
    const v=entry.version;
    if(entry.status!=='stable'||!/^\d+\.\d+\.\d+$/.test(v)||!/^[a-f0-9]{64}$/.test(entry.sha256)||entry.file!==id+'-'+v+'.zip')throw Error();
    const tag=id+'-v'+v;
    const zip=origin+'/releases/download/'+tag+'/'+entry.file;
-   notice('Stable · '+v+' · '+entry.clients+' · SHA-256 '+entry.sha256);
+   notice('Version '+v+' · '+entry.clients);
+   const hash=document.getElementById('package-hash');
+   if(hash)hash.textContent='SHA-256 of the ZIP: '+entry.sha256;
    buttons.forEach(el=>{el.hidden=false;el.disabled=false});
    if(download)location.assign(zip)
   }catch{if(turn===seq)notice('Availability could not be checked. See GitHub for release information.')}

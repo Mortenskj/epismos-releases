@@ -1,10 +1,19 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>picMOS · episMOS</title><style>
   body{margin:0;color:#26382d;background:#f8f4e9;font:1.16rem/1.53 Georgia,serif;border-top:6px solid #925331}
   main{max-width:34rem;margin:10vh auto;padding:0 6vw}h1{font-weight:400;font-size:clamp(2rem,8vw,4.2rem);line-height:1.05;margin:.36em 0}small{font:600 .76rem system-ui;letter-spacing:.14em;color:#884521;text-transform:uppercase}
-  nav{border-top:1px solid #b6a887;margin:2em 0;padding-top:1em;display:flex;flex-wrap:wrap;gap:1em}a{color:#704323;text-underline-offset:.25em}button{background:#163d34;color:white;padding:.85rem 1.15rem;border:0;font:1rem system-ui;cursor:pointer}#package-state{overflow-wrap:anywhere;font:1rem/1.6 system-ui}</style>
+  nav{border-top:1px solid #b6a887;margin:2em 0;padding-top:1em;display:flex;flex-wrap:wrap;gap:1em}a{color:#704323;text-underline-offset:.25em}button{background:#163d34;color:white;padding:.85rem 1.15rem;border:0;font:1rem system-ui;cursor:pointer}h2{font-weight:400;font-size:1.3rem;margin:1.6em 0 .4em}pre{margin:0;padding:.8rem 1rem;background:#efe8d6;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.6 ui-monospace,Consolas,monospace}#package-hash{overflow-wrap:anywhere;font:.8rem/1.5 system-ui;opacity:.75}#package-state{overflow-wrap:anywhere;font:1rem/1.6 system-ui}</style>
   <body data-plugin="picmos"><main><small>episMOS · Release information</small><h1>picMOS</h1>
+  <p>Plans, makes and checks pictures with clear rules on what must be kept.</p>
   <p id="package-state" role="status">Check the release record on GitHub for current availability.</p>
-  <button data-get hidden>Download picMOS ZIP ↓</button><p>Before installing, check the supported host and the README inside the package. Follow the instructions for that host.</p>
+  <button data-get hidden>Download picMOS ZIP ↓</button><p>Free, under the MIT licence.</p>
+  <h2>Install in Claude Code</h2>
+  <pre>claude plugin marketplace add Mortenskj/epismos-releases
+claude plugin install picmos@epismos-releases</pre>
+  <h2>Install in Codex</h2>
+  <pre>codex plugin marketplace add Mortenskj/epismos-releases
+codex plugin add picmos@epismos-releases</pre>
+  <p>The ZIP holds the same files. What it needs is in the <a href="https://github.com/Mortenskj/epismos-releases/tree/main/plugins/picmos#readme">README</a>.</p>
+  <p id="package-hash"></p>
   <nav><a href="https://github.com/Mortenskj/epismos-releases/releases?q=picmos-v">See releases</a><a href="https://epismos.com/">episMOS</a></nav>
   <a data-back href="https://fieldguide.epismos.com/#picmos">‹ Return to the guide</a></main>
   <script src="../dispatch.js"></script></body></html>

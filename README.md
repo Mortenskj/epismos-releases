@@ -6,9 +6,9 @@
 
 Thirty-eight AI tools, drawn as copper creatures in the woods around a real Danish lake. Each has a story, its habits, its limits and, where there is one, a download.
 
-31 of the 38 are here as free plugins under the MIT licence, packaged for Claude Code and Codex. New here? Start with one:
+31 of the 38 are here as free plugins for Claude Code and Codex. They are MIT licensed, except for the bundled UBMA text in five of them (askMOS, episMOS, prismMOS, ubmaMOS and vidMOS), which stays all rights reserved. Nine have their instructions in Danish, searchMOS among them. New here? Start with one:
 
-- [searchMOS](plugins/searchmos/) follows the claims in a report back to their source.
+- [searchMOS](plugins/searchmos/) follows the main claims in a report back to their source.
 - [antiMOS](plugins/antimos/) finds the sentences that could sit on anyone's website.
 - [razorMOS](plugins/razormos/) makes code shorter without changing what it does.
 
@@ -53,7 +53,7 @@ These plugins are packaged for Claude Code and Codex. Each README holds the inst
 | [bookMOS](https://mortenskj.github.io/epismos-releases/plugins/bookmos/) | bookMOS guides a complete book: audience, story, manuscript and dummy, character and world references, illustrations, layout, repair and checked delivery. | [README](plugins/bookmos/) |
 | [conductMOS](https://mortenskj.github.io/epismos-releases/plugins/conductmos/) | conductMOS creates editable presentations with portable HTML, speaker notes, reveal steps and custom sandboxed HTML graphics. | [README](plugins/conductmos/) |
 | [expertMOS](https://mortenskj.github.io/epismos-releases/plugins/expertmos/) | expertMOS looks at a task the way an experienced practitioner would, and applies the resulting decisions with the relevant specialist. | [README](plugins/expertmos/) |
-| [guardMOS](https://mortenskj.github.io/epismos-releases/plugins/guardmos/) | guardMOS is a defensive AI-security plugin. It turns services, threats and requirements into owned, testable defences with evidence. | [README](plugins/guardmos/) |
+| [guardMOS](https://mortenskj.github.io/epismos-releases/plugins/guardmos/) | guardMOS is a defensive security plugin. It turns services, threats and requirements into owned, testable defences with evidence. | [README](plugins/guardmos/) |
 | [modelMOS](https://mortenskj.github.io/epismos-releases/plugins/modelmos/) | modelMOS recommends a model and reasoning effort for a task, and delegates only where the host offers its own agent controls. | [README](plugins/modelmos/) |
 | [promptMOS](https://mortenskj.github.io/epismos-releases/plugins/promptmos/) | promptMOS turns a request into a clear prompt, keeps its requirements and source material, and stops there. | [README](plugins/promptmos/) |
 | [statusMOS](https://mortenskj.github.io/epismos-releases/plugins/statusmos/) | statusMOS assesses whether a website, managed backend or AI system is ready to release: security, reliability, recovery and handover. An engineering manual in English is included. | [README](plugins/statusmos/) |
