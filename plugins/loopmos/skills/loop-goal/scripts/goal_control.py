@@ -34,6 +34,38 @@ def digest(obj):
     return digest_bytes(canonical(obj).encode("utf-8"))
 
 
+def parse_json(raw):
+    """Strict JSON from bytes, so files saved by Windows PowerShell (BOM, UTF-16) also work."""
+    def unique(pairs):
+        out = dict(pairs)
+        if len(out) != len(pairs):
+            raise ValueError("Duplicate JSON key")
+        return out
+    def finite(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError("Non-finite JSON number")
+        return number
+    return json.loads(raw, object_pairs_hook=unique, parse_float=finite, parse_constant=finite)
+
+
+def is_number(value):
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def brief(observed):
+    """Keep large measurements out of the ledger; the evidence file itself is sealed by its hash."""
+    size = len(canonical(observed))
+    return observed if size <= 2000 else {"omitted_characters": size, "sha256": digest(observed)}
+
+
+def candidate_path(root, name):
+    path = require_path(root, name)
+    if path.parent == root and path.name.lower() in ("goal-ledger.json", "run-context.json"):
+        raise ValueError("The run's own ledger/context changes during the run and cannot be frozen")
+    return path
+
+
 def require_path(root, name):
     if not isinstance(name, str) or not name or Path(name).is_absolute() or "\\" in name:
         raise ValueError("Path must be nonempty relative POSIX path")
@@ -117,7 +149,7 @@ def validate_config(c):
         if cr.get("operator") not in ("EQ", "GTE", "LTE"):
             raise ValueError("Unsupported comparison")
         expected = cr.get("expected")
-        if cr["operator"] in ("GTE", "LTE") and (type(expected) not in (float, int) or not math.isfinite(expected)):
+        if cr["operator"] in ("GTE", "LTE") and not is_number(expected):
             raise ValueError("Threshold must be finite numeric (not boolean)")
         if "expected" not in cr:
             raise ValueError("Missing expected value")
@@ -150,15 +182,23 @@ def atomic_write(path, obj):
             os.unlink(tmp)
 
 
-def evidence_status(root, cr, index, artifact_sha, baseline_sha=None):
+def parse_067(raw):
+    """The looser reading of 0.6.7, only to recognise what an older ledger recorded."""
+    def invalid(value):
+        raise ValueError("Non-finite JSON number")
+    return json.loads(raw, parse_constant=invalid)
+
+
+def evidence_status(root, cr, index, artifact_sha, baseline_sha=None, parse=parse_json):
     path = f"evidence/loop-{index:04d}/{cr['id']}.json"
     if baseline_sha and artifact_sha == baseline_sha:
         # Byte-identical to the frozen baseline: no change to evaluate, whatever the evidence says.
         return {"criterion_id": cr["id"], "path": path, "sha256": None, "status": "UNKNOWN", "reason": "EMPTY_DIFF"}
+    sealed = None
     try:
-        p = require_path(root, path)
-        raw = p.read_bytes()
-        obj = json.loads(raw, parse_constant=lambda x: (_ for _ in ()).throw(ValueError("Non-finite JSON number")))
+        raw = require_path(root, path).read_bytes()
+        sealed = digest_bytes(raw)
+        obj = parse(raw)
         if not isinstance(obj, dict) or obj.get("artifact_sha256") != artifact_sha or obj.get("criterion_id") != cr["id"]:
             return {"criterion_id": cr["id"], "path": path, "sha256": digest_bytes(raw), "status": "UNKNOWN", "reason": "EVIDENCE_NOT_BOUND_TO_ARTIFACT"}
         observed = ptr(obj, cr["pointer"])
@@ -166,16 +206,28 @@ def evidence_status(root, cr, index, artifact_sha, baseline_sha=None):
         if op == "EQ":
             passed = same_type_eq(observed, want)
         else:
-            if type(observed) not in (int, float) or not math.isfinite(observed):
+            if not is_number(observed):
                 return {"criterion_id": cr["id"], "path": path, "sha256": digest_bytes(raw), "status": "UNKNOWN", "reason": "NON_NUMERIC_OBSERVATION"}
             passed = observed >= want if op == "GTE" else observed <= want
-        return {"criterion_id": cr["id"], "path": path, "sha256": digest_bytes(raw), "status": "PASS" if passed else "FAIL", "observed": observed}
-    except (OSError, ValueError, KeyError, IndexError, TypeError, json.JSONDecodeError) as ex:
+        return {"criterion_id": cr["id"], "path": path, "sha256": digest_bytes(raw), "status": "PASS" if passed else "FAIL", "observed": brief(observed)}
+    except (OSError, ValueError, KeyError, IndexError, TypeError, RecursionError) as ex:
         # A missing/invalid test is UNKNOWN, never implicit success.
-        return {"criterion_id": cr["id"], "path": path, "sha256": None, "status": "UNKNOWN", "reason": "EVIDENCE_UNAVAILABLE_OR_INVALID", "detail": type(ex).__name__}
+        return {"criterion_id": cr["id"], "path": path, "sha256": sealed, "status": "UNKNOWN", "reason": "EVIDENCE_UNAVAILABLE_OR_INVALID", "detail": type(ex).__name__}
+
+
+def same_check(now, recorded):
+    """Ledgers written before 0.6.8 hold large measurements whole and no hash for unusable evidence."""
+    old = dict(recorded)
+    if "observed" in old:
+        old["observed"] = brief(old["observed"])
+    if old.get("reason") == "EVIDENCE_UNAVAILABLE_OR_INVALID" and old.get("sha256") is None and old.get("detail") == now.get("detail"):
+        old["sha256"] = now["sha256"]
+    return now == old
 
 
 def verify_state(root, state):
+    if not isinstance(state, dict):
+        raise ValueError("Ledger must be an object")
     if state.get("schema") != SCHEMA:
         raise ValueError("Schema mismatch")
     config = validate_config(state.get("config"))
@@ -202,9 +254,14 @@ def verify_state(root, state):
         if j > 1 and not str(rec.get("feedback_applied", "")).strip():
             raise ValueError("Missing feedback application")
         actual = [evidence_status(root, cr, j, rec["artifact_sha256"], state.get("baseline_sha256")) for cr in config["criteria"]]
-        if actual != rec["checks"]:
+        if len(actual) != len(rec["checks"]):
             raise ValueError("Evidence bytes/status changed")
-        if rec["all_pass"] != all(x["status"] == "PASS" for x in actual):
+        for cr, new, old in zip(config["criteria"], actual, rec["checks"]):
+            if not same_check(new, old) and not same_check(
+                    evidence_status(root, cr, j, rec["artifact_sha256"], state.get("baseline_sha256"), parse_067), old):
+                raise ValueError(f"Evidence bytes/status changed after loop {j} was recorded: {new['path']}. "
+                                 "Restore the recorded file, or move a result that arrived late out of the way")
+        if rec["all_pass"] != all(x["status"] == "PASS" for x in rec["checks"]):
             raise ValueError("Pass state inconsistent")
         if prev_receipt != rec["prev_receipt_sha256"]:
             raise ValueError("Receipt chain broken")
@@ -249,7 +306,7 @@ def verify_state(root, state):
 
 def get(root):
     root = root.resolve()
-    state = json.loads((root / "goal-ledger.json").read_text(encoding="utf-8"))
+    state = json.loads((root / "goal-ledger.json").read_bytes())
     verify_state(root, state)
     return state
 
@@ -258,9 +315,13 @@ def init(root, config_file):
     root.mkdir(parents=True, exist_ok=True)
     if (root / "goal-ledger.json").exists():
         raise ValueError("Run already exists")
-    c = validate_config(json.loads(config_file.read_text(encoding="utf-8")))
+    c = validate_config(parse_json(config_file.read_bytes()))
+    constraints = c.get("constraints", [])
+    if not isinstance(constraints, list) or not all(isinstance(x, str) and x.strip() for x in constraints):
+        raise ValueError("constraints must be a list of nonempty strings")
     s = {"schema": SCHEMA, "config": c, "config_hash": digest(c), "status": "ACTIVE", "receipts": [], "pending": None, "block": None}
     if "baseline_artifact" in c:
+        candidate_path(root.resolve(), c["baseline_artifact"])
         s["baseline_sha256"] = filehash(root.resolve(), c["baseline_artifact"])
     atomic_write(root / "goal-ledger.json", s)
     return verify_state(root.resolve(), s)
@@ -276,6 +337,7 @@ def freeze(root, artifact, feedback_used=None, applied=None, no_change_reason=No
         raise ValueError("Must supply exact previous feedback digest")
     if prev and not (applied and applied.strip()):
         raise ValueError("Must state what previous feedback changed")
+    candidate_path(root, artifact)
     sha = filehash(root, artifact)
     if prev and sha == prev["artifact_sha256"] and not (no_change_reason and no_change_reason.strip()):
         raise ValueError("Unchanged candidate requires new check/reason")
@@ -325,6 +387,8 @@ def block(root, reason):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):  # a Windows console code page cannot carry every character
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="command", required=True)
     x = sub.add_parser("init"); x.add_argument("--run-dir", type=Path, required=True); x.add_argument("--config", type=Path, required=True)
@@ -340,7 +404,7 @@ def main():
         elif args.command == "block": result = block(args.run_dir, args.reason)
         else: result = verify_state(args.run_dir.resolve(), get(args.run_dir))
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
         print(json.dumps({"error": str(exc), "integrity": "INVALID"}, ensure_ascii=False))
         return 2
     return 0

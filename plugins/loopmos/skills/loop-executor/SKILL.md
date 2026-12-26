@@ -106,7 +106,7 @@ performed. Report this path as `PROTOCOL_ONLY`.
 When a real code/file execution surface is available and mechanical count or
 integrity checks materially help, use `scripts/loop_control.py`. Freeze a brief,
 keep referenced artifacts/evidence inside a dedicated run folder, and for each
-iteration use: EXECUTE → `freeze` actual bytes → EVALUATE → FEEDBACK → `record`.
+iteration (each with a new artifact file name; a frozen file must stay as it was) use: EXECUTE → `freeze` actual bytes → EVALUATE → FEEDBACK → `record`.
 For loop 2+, the descriptor must cite the preceding feedback digest and state how
 it changed the candidate. An unchanged artifact needs `no_change_reason`. Only a
 controller run whose final integrity check passes may be reported as

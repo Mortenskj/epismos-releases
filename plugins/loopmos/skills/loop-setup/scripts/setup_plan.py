@@ -9,6 +9,7 @@ import argparse
 import json
 import importlib.util
 import math
+import sys
 from pathlib import Path
 
 
@@ -93,6 +94,8 @@ def build_plan(n: int, mode: str = 'RESEARCH', cadence: str = 'ADAPTIVE', k: int
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):  # a Windows console code page cannot carry every character
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--n', type=int, required=True)
     parser.add_argument('--mode', choices=['RESEARCH', 'BENCHMARK'], default='RESEARCH')
@@ -103,7 +106,7 @@ def main() -> int:
     parser.add_argument('--resource-config', type=Path, help='Declared caps and optional all-arm/repetition plan; creates no run')
     args = parser.parse_args()
     try:
-        resources = json.loads(args.resource_config.read_text(encoding="utf-8")) if args.resource_config else None
+        resources = json.loads(args.resource_config.read_bytes()) if args.resource_config else None
         result = build_plan(args.n, args.mode, args.cadence, args.k, args.stop_mode, resources)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.error(str(exc))

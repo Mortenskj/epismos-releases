@@ -1,4 +1,4 @@
-# Intent, continuity and resource contract (v0.6.2)
+# Intent, continuity and resource contract (v0.6.8)
 
 ## Contents
 - Recover intent and choose work
@@ -66,7 +66,10 @@ caps without starting a run. Failed/cancelled/unknown-outcome starts, retries,
 context transfer and synthesis belong in the total estimate. Estimates remain
 HEURISTIC unless measured. No cap/telemetry means UNKNOWN, not zero consumption.
 `loop_starts` is required; optional caps are `tool_calls`, `model_calls`,
-`helper_starts`, `tokens` and `elapsed_seconds`, in nonnegative integer units.
+`helper_starts`, `tokens`, `elapsed_seconds` and `weekly_percent`, in nonnegative integer units.
+With `weekly_percent` (1..100), each `start` needs `--weekly-percent <reading>`, read from the
+host just before; at or above the cap the loop does not start. The helper cannot read the figure
+itself, and usage inside a started loop is not stopped. Without a reading, stop and say so.
 Elapsed time uses the original persisted wall clock and includes downtime.
 Status and resume recompute the same remaining time and refuse to recommend
 new/unfrozen work after expiry. Capsules retain the stable ledger projection;
@@ -114,7 +117,8 @@ operation on the EXACT_N controller, inside existing local task authority:
 python skills/loop-executor/scripts/loop_control.py recover RUN/state.json --iteration 2
 ```
 
-This checks the run ID, pending artifact/descriptor, feedback digest, complete
+It also closes an iteration whose `NOT_RUN` receipt was written before an interruption;
+`status` then shows `recoverable_iteration`. For an EXECUTED receipt this checks the run ID, pending artifact/descriptor, feedback digest, complete
 criterion/evidence references, chronology, source-bound context and existing
 start accounting before atomically attaching the already-written receipt.
 It does not run an oracle, start a loop, refund usage, or alter receipt bytes.

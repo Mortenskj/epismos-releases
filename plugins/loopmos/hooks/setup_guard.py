@@ -15,7 +15,7 @@ import sys
 # quote/reference deep inside pasted data as a setup request.
 _SETUP = re.compile(
     r"^\s*(?:/\s*)?(?:@)?loopmos\s*(?:[:\-]\s*)?"
-    r"(?:setup\b|lav\s+(?:et\s+)?setup\b|plan(?:læg|laeg)\b)", re.I
+    r"(?:setup\b|lav\s+(?:et\s+(?:\w+\s+){0,2})?setup\b|plan(?:læg|laeg)\b)", re.I
 )
 _SETUP_ALTERNATE = re.compile(
     r"^\s*(?:lav\s+et\s+setup|planlæg\s+et\s+setup)\s+"

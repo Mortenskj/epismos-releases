@@ -85,10 +85,13 @@ def get_active_ticket(data_root: Path, session_id) -> Path | None:
     ap = active_path(data_root, session_id)
     if not ap.is_file():
         return None
-    obj = json.loads(ap.read_text(encoding="utf-8"))
-    if obj.get("kind") != "loopmos-active-ticket":
-        return None
-    ticket = Path(obj.get("ticket_path", "")).resolve()
+    try:
+        obj = json.loads(ap.read_text(encoding="utf-8"))
+        if obj.get("kind") != "loopmos-active-ticket":
+            return None
+        ticket = Path(obj["ticket_path"]).resolve()
+    except (ValueError, OSError, TypeError, KeyError, AttributeError):
+        return None  # a damaged pointer must not break every later prompt in the session
     root = data_root.resolve()
     if not ticket.is_relative_to(root) or not ticket.is_file():
         return None
@@ -120,12 +123,14 @@ def handle_submit(payload):
                 old = json.loads(previous.read_text(encoding="utf-8"))
                 if old.get("status") not in {"COMPLETE", "PARTIAL", "INTERRUPTED", "SUPERSEDED"}:
                     mark_ticket(previous, "SUPERSEDED", superseded_by_turn_id=payload.get("turn_id"))
-        except (ValueError, OSError):
+        except (ValueError, OSError, AttributeError):
             pass
-        finally:
-            # A new user submission is a task boundary, even without Interrupt.
-            # Retire only the guard; keep tickets and ledgers for explicit resume.
+        # A new user submission is a task boundary, even without Interrupt.
+        # Retire only the guard; keep tickets and ledgers for explicit resume.
+        try:
             retire_active(data_root, payload.get("session_id"))
+        except OSError:
+            pass
     prompt = payload.get("prompt") or ""
     found = controller_module().extract_directives(prompt)
     if not found:
@@ -145,14 +150,17 @@ def handle_submit(payload):
     if data:
         data_root = Path(data)
         ticket = ticket_path(data_root, payload.get("session_id"), payload.get("turn_id"))
-        write_json(ticket, {
-            "kind": "loopmos-ticket", "version": "0.2", "status": "DETECTED",
-            "requested_loops": n, "matched": raw, "created_utc": now(),
-            "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
-            "session_id": payload.get("session_id"), "origin_turn_id": payload.get("turn_id"),
-            "guard_continuations": 0,
-        })
-        set_active(data_root, payload.get("session_id"), ticket)
+        try:
+            write_json(ticket, {
+                "kind": "loopmos-ticket", "version": "0.2", "status": "DETECTED",
+                "requested_loops": n, "matched": raw, "created_utc": now(),
+                "prompt_sha256": hashlib.sha256(prompt.encode("utf-8", "replace")).hexdigest(),
+                "session_id": payload.get("session_id"), "origin_turn_id": payload.get("turn_id"),
+                "guard_continuations": 0,
+            })
+            set_active(data_root, payload.get("session_id"), ticket)
+        except OSError:
+            ticket = None  # the order still stands; only the ticket is missing
     try:
         ctrl = controller_path()
     except Exception:
@@ -202,10 +210,14 @@ def handle_stop(payload):
     data_root = Path(data)
     path = get_active_ticket(data_root, payload.get("session_id"))
     if path is None:
-        return None
+        if not active_path(data_root, payload.get("session_id")).is_file():
+            return None
+        retire_active(data_root, payload.get("session_id"))
+        return {"systemMessage": "loopMOS active ticket could not be read; do not claim hook-verified completion."}
     try:
         ticket = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
+        retire_active(data_root, payload.get("session_id"))
         return {"systemMessage": "loopMOS active ticket could not be read; do not claim hook-verified completion."}
     status = ticket.get("status")
     if status in {"INTERRUPTED", "SUPERSEDED"}:

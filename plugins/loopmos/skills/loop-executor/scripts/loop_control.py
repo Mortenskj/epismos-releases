@@ -56,7 +56,10 @@ def read_json(path: Path):
             require(key not in out, f"duplicate JSON key: {key}")
             out[key] = value
         return out
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    # Bytes, not text: Windows PowerShell saves UTF-8 with a BOM or UTF-16, and json detects both.
+    value = json.loads(path.read_bytes(), object_pairs_hook=unique)
+    require(isinstance(value, dict), f"expected a JSON object: {path.name}")
+    return value
 
 
 def write_json(path: Path, data):
@@ -100,6 +103,13 @@ def file_ref(state_path: Path, path_value) -> dict:
     return {"path": resolved.relative_to(root).as_posix(), "sha256": sha_bytes(resolved.read_bytes())}
 
 
+def new_ref(state_path: Path, path_value) -> dict:
+    """A file frozen now. Older ledgers may already hold what is refused here, so loading does not check it."""
+    ref = file_ref(state_path, path_value)
+    require(ref["path"].lower() != "run-context.json", "run-context.json changes on every start and cannot be artifact/evidence")
+    return ref
+
+
 def verify_ref(state_path: Path, ref: dict):
     require(isinstance(ref, dict) and text(ref.get("path")) and text(ref.get("sha256")), "invalid file reference")
     require(file_ref(state_path, ref["path"]) == ref, f"frozen file changed: {ref.get('path')}")
@@ -123,6 +133,7 @@ def sync_ticket(state_path: Path, state: dict):
     raw = state.get("ticket_path")
     if not raw:
         return
+    had_error = state.pop("ticket_sync_error", False)
     try:
         p = ticket_file(raw)
         ticket = read_json(p)
@@ -140,35 +151,79 @@ def sync_ticket(state_path: Path, state: dict):
     except (ValueError, OSError, json.JSONDecodeError):
         # The ledger remains authoritative even if the optional host ticket vanishes.
         state["ticket_sync_error"] = True
+    if state.get("ticket_sync_error", False) != had_error:
+        write_json(state_path, state)
 
 
 def clean_prompt(value: str) -> str:
-    value = re.sub(r"```.*?```", " ", value, flags=re.S)
-    value = re.sub(r"`[^`\n]*`", " ", value)
-    value = re.sub(r'["“][^"”\n]*["”]', " ", value)
-    value = re.sub(r"'[^'\n]*'", " ", value)
-    lines = []
-    for line in value.splitlines():
-        lines.append("" if line.lstrip().startswith(">") else line)
-    return "\n".join(lines)
+    """Remove quoted and code text. No pattern can rescan the same text, so huge pastes stay linear."""
+    value = re.sub(r"```.*?(?:```|\Z)", "\n", value, flags=re.S)
+    value = re.sub(r"^[ \t]*~~~.*?(?:^[ \t]*~~~|\Z)", "\n", value, flags=re.S | re.M)
+    for pattern in (r"`[^`\n]*`", r'["“„”][^"”“„\n]*["”“]', r"»[^«»\n]*«", r"«[^«»\n]*»",
+                    r"(?<!\w)['‘][^'‘’\n]*['’](?!\w)"):  # not the apostrophe in "don't"
+        value = re.sub(pattern, " ", value)
+    return "\n".join("" if line.lstrip().startswith(">") else line for line in value.splitlines())
+
+
+NUMBERS = {word: n for n, words in enumerate((
+    "one", "two to", "three tre", "four fire", "five fem", "six seks", "seven syv", "eight otte", "nine ni", "ten ti"), 1)
+    for word in words.split()}
+_N = r"(?<![\w.,–-])(\d{1,4}|" + "|".join(NUMBERS) + r")(?![.,–-]?\d)"
+_KIND = (r"(?:(?:\w{1,20}-\w{1,20}|more|extra|full|additional|separate|iterative|feedback|hardening|adversarial|review|improvement"
+         r"|ekstra|fulde|hårde|nye|hele)[ \t]+){0,2}")
+_LOOPS = _N + r"[ \t]+" + _KIND + r"loops?\b"
+_ORDER = r"(?:loop|run|harden|refine|improve|iterate|audit|review|polish|kør|hærd|forbedr|gennemgå|finpuds|optimer)"
+_DIRECTIVES = [re.compile(p, re.I) for p in (
+    r"\bloops?[ \t]*[x×][ \t]*(\d{1,4})\b(?![.,–-]\d)",
+    r"\b(?:run|do|køre?|kører(?:[ \t]+vi)?)[ \t]+(?:(?:exactly|now|then|præcis|nu|så|lige)[ \t]+)?" + _LOOPS,
+    r"\bloop[ \t]+" + _N + r"[ \t]+gange\b",
+    r"^[ \t]*" + _LOOPS + r"(?=[ \t]*[.!]?[ \t]*$)",
+    r"^[ \t]*(?:please[ \t]+)?" + _ORDER + r"\b[^\n]{0,200}?\b(?:through|over|gennem)[ \t]+" + _LOOPS,
+)]
+# "run" is an order at the start of a clause or after these; "the script will run" and "a function to do 2 loops" are not.
+_BEFORE_DO = r"(?:^|[,:;(—–-]|\b(?:please|then|now|just|and|you(?:[ \t]+(?:should|must))?|let['’]?s|us|go|loopmos|simply|also)"
+_BEFORE = {"do": re.compile(_BEFORE_DO + r")[ \t]*$", re.I),
+           "run": re.compile(_BEFORE_DO + r"|\bto|\b(?:can|could|would)[ \t]+(?!it\b|this\b|that\b|they\b)\w+)[ \t]*$", re.I)}
+_CLAUSE = re.compile(r"[,:;—]|[ \t][–-][ \t]|\b(?:and|og|then|så|but|men)[ \t]+(?=\S*$)", re.I)
+_LEAD = r"^\W*(?:(?:so|and|but|ok|hey|hi|så|og|men|hej)\W+)*"
+_ASKS = re.compile(_LEAD + r"(?:what|how|why|hvad|hvordan|hvorfor|hvor)\b", re.I)
+_ASKS_IF_MARKED = re.compile(_LEAD + r"(?:does|do|did|is|are|was|when|which|should|virker|er|var|har"
+                             r"|hvornår|hvilken|betyder|skal|bør|gør|tæller)\b", re.I)
+_TALK_BEFORE = re.compile(r"\b(?:don['’]?t|do not|never|not|without|no need|no reason|avoid|instead of|ikke|aldrig|uden|lad være|undlad|ingen grund"
+                          r"|if|hvis|says?|said|states?|mentions?|skriver|siger|stod|står|compare|sammenlign|translate|oversæt|explain|forklar"
+                          r"|describe|beskriv|command|kommandoen|phrase|syntax|syntaks|syntaksen|means?|betyder|called|kaldet)\b"
+                          r"|(?:\b(?:have|has|had|har|havde|ran|kørte)|['’]ve)(?:[ \t]+\w+)?[ \t]*$", re.I)
+_TALK_AFTER = re.compile(r"[ \t]*(?:\w+[ \t]+)?(?:syntax|syntaks|syntaksen|means?|betyder|yesterday|i går)\b", re.I)
+_CALLED_OFF = re.compile(r"\b(?:(?:do not|don['’]?t) (?:execute|run|start)(?: (?:it|them|that|yet)\b|[ \t]*[.!]?$)"
+                         r"|(?:kør (?:det|den|dem) ikke|ikke (?:køres|startes)|start (?:det |den |dem )?ikke)\b)", re.I)
+
+
+def is_order(sentence: str, start: int, end: int, question: bool) -> bool:
+    """False for questions, negations and talk about loops. When in doubt, no run is started."""
+    before = sentence[:start]
+    verb = re.match(r"(?:run|do)\b", sentence[start:end], re.I)
+    if verb and not _BEFORE[verb.group(0).lower()].search(before):
+        return False
+    clause = before[max([m.end() for m in _CLAUSE.finditer(before)], default=0):]
+    return not (_ASKS.search(sentence) or (question and _ASKS_IF_MARKED.search(clause + sentence[start:]))
+                or _TALK_BEFORE.search(clause) or _TALK_AFTER.match(sentence, end) or _CALLED_OFF.search(sentence, end))
 
 
 def extract_directives(value: str):
     s = clean_prompt(value)
-    found = []
-    for pattern in (
-        r"\b(?:loop|loops)\s*(?:x|×)\s*(\d{1,4})\b",
-        r"\b(?:run|kør)\s+(\d{1,4})\s+loops?\b",
-        r"\bloop\s+(\d{1,4})\s+gange\b",
-    ):
-        for m in re.finditer(pattern, s, flags=re.I):
-            found.append({"start": m.start(), "count": int(m.group(1)), "raw": m.group(0)})
-    for m in re.finditer(r"(?im)^\s*(\d{1,4})\s+loops?\s*[.!]?\s*$", s):
-        found.append({"start": m.start(), "count": int(m.group(1)), "raw": m.group(0).strip()})
-    dedup = {}
-    for item in found:
-        dedup[(item["start"], item["count"])] = item
-    return sorted(dedup.values(), key=lambda x: x["start"])
+    found = {}
+    position = 0
+    for sentence in re.split(r"((?<=[.!?])[ \t]+|\n)", s):
+        # An order is short; a longer "sentence" is pasted data and is read in its first part only.
+        text_part, question = sentence[:2000], sentence.rstrip().endswith("?")
+        for pattern in _DIRECTIVES:
+            for m in pattern.finditer(text_part):
+                word = m.group(1).lower()
+                if is_order(text_part, m.start(), m.end(), question):
+                    found.setdefault(position + m.start(1), {"start": position + m.start(), "count": NUMBERS.get(word) or int(word),
+                                                             "raw": m.group(0).strip()})
+        position += len(sentence)
+    return [found[key] for key in sorted(found)]
 
 
 def init(state_path: Path, brief_path: Path, loops: int, ticket_path: str | None = None):
@@ -217,8 +272,6 @@ def init(state_path: Path, brief_path: Path, loops: int, ticket_path: str | None
     state_path.parent.mkdir(parents=True, exist_ok=True)
     write_json(state_path, state)
     sync_ticket(state_path, state)
-    if state.get("ticket_sync_error"):
-        write_json(state_path, state)
     return status(state_path)
 
 
@@ -308,7 +361,7 @@ def freeze(state_path: Path, descriptor_path: Path):
     descriptor = read_json(base_dir(state_path) / dref["path"])
     require(descriptor.get("iteration") == nxt["iteration"], "descriptor iteration mismatch")
     require(text(descriptor.get("artifact")), "descriptor.artifact required")
-    aref = file_ref(state_path, descriptor["artifact"])
+    aref = new_ref(state_path, descriptor["artifact"])
     if nxt["iteration"] > 1:
         require(descriptor.get("feedback_used") == nxt["previous_feedback_digest"], "must cite preceding feedback digest")
         require(text(descriptor.get("feedback_application")), "feedback_application required after loop 1")
@@ -323,8 +376,6 @@ def freeze(state_path: Path, descriptor_path: Path):
     }
     write_json(state_path, state)
     sync_ticket(state_path, state)
-    if state.get("ticket_sync_error"):
-        write_json(state_path, state)
     return {"status": "FROZEN", **state["pending"]}
 
 
@@ -338,7 +389,7 @@ def normalize_checks(state_path: Path, frozen_criteria: dict, supplied):
         require(text(check.get("detail")), f"criterion {cid} needs detail")
         item = {"status": check["status"], "detail": check["detail"]}
         if check.get("evidence"):
-            item["evidence"] = file_ref(state_path, check["evidence"])
+            item["evidence"] = new_ref(state_path, check["evidence"])
         out[cid] = item
     return out
 
@@ -381,7 +432,8 @@ def record(state_path: Path, receipt_path: Path):
         }
     else:
         require(text(raw.get("reason")), "NOT_RUN requires reason")
-        normalized = {"iteration": nxt["iteration"], "status": "NOT_RUN", "reason": raw["reason"], "recorded_utc": now()}
+        normalized = {"iteration": nxt["iteration"], "status": "NOT_RUN", "run_id": state["frozen"]["run_id"],
+                      "reason": raw["reason"], "recorded_utc": now()}
         write_json(target, normalized)
         row = {"iteration": nxt["iteration"], "status": "NOT_RUN", "receipt": file_ref(state_path, target)}
         if state.get("pending"):
@@ -390,8 +442,6 @@ def record(state_path: Path, receipt_path: Path):
     state["pending"] = None
     write_json(state_path, state)
     sync_ticket(state_path, state)
-    if state.get("ticket_sync_error"):
-        write_json(state_path, state)
     return status(state_path)
 
 
@@ -401,38 +451,44 @@ def recover(state_path: Path, iteration: int):
     require(type(iteration) is int and 1 <= iteration <= state["frozen"]["requested_loops"],
             "recover requires an explicit valid --iteration")
     if iteration <= len(state["rows"]):
-        require(state["rows"][iteration - 1]["status"] == "EXECUTED", "Cannot recover a NOT_RUN row")
-        context_guard(state_path, "inspect")
+        if state["rows"][iteration - 1]["status"] == "EXECUTED":
+            context_guard(state_path, "inspect")
         return {"recovery": "ALREADY_RECORDED", "iteration": iteration, **status_data(state_path, state)}
     pending = state.get("pending")
-    require(pending is not None and iteration == len(state["rows"]) + 1 and pending["iteration"] == iteration,
-            "Only the current frozen iteration can be recovered")
+    require(iteration == len(state["rows"]) + 1, "Only the current iteration can be recovered")
     target = base_dir(state_path) / "receipts" / f"R{iteration:03d}.receipt.json"
     require(not target.is_symlink(), "Recovery receipt cannot be a symlink")
     receipt_ref = file_ref(state_path, target)
     receipt = read_json(target)
-    require(isinstance(receipt, dict) and receipt.get("iteration") == iteration and receipt.get("status") == "EXECUTED",
-            "Recovery needs the current EXECUTED canonical receipt")
+    require(receipt.get("iteration") == iteration and receipt.get("status") in {"EXECUTED", "NOT_RUN"},
+            "Recovery needs the current canonical receipt")
     require(receipt.get("run_id") == state["frozen"]["run_id"],
             "Recovery receipt run identity missing or mismatched; legacy orphan needs explicit reconciliation")
-    require(receipt.get("artifact_sha256") == pending["artifact"]["sha256"], "Recovery artifact binding mismatch")
-    require(receipt.get("descriptor_sha256") == pending["descriptor"]["sha256"], "Recovery descriptor binding mismatch")
+    executed = receipt["status"] == "EXECUTED"
+    if executed:
+        require(pending is not None, "Only the current frozen iteration can be recovered")
+        require(receipt.get("artifact_sha256") == pending["artifact"]["sha256"], "Recovery artifact binding mismatch")
+        require(receipt.get("descriptor_sha256") == pending["descriptor"]["sha256"], "Recovery descriptor binding mismatch")
     require(text(receipt.get("recorded_utc")), "Recovery receipt timestamp missing")
     recorded = datetime.fromisoformat(receipt["recorded_utc"])
-    frozen = datetime.fromisoformat(pending["frozen_utc"])
-    require(recorded.tzinfo is not None and frozen.tzinfo is not None and recorded >= frozen,
-            "Recovery receipt predates candidate freeze")
-    row = {"iteration": iteration, "status": "EXECUTED", "descriptor": pending["descriptor"],
-           "artifact": pending["artifact"], "receipt": receipt_ref,
-           "feedback_digest": receipt.get("feedback_digest")}
+    require(recorded.tzinfo is not None, "Recovery receipt timestamp has no time zone")
+    row = {"iteration": iteration, "status": receipt["status"], "receipt": receipt_ref}
+    if pending is not None:
+        frozen = datetime.fromisoformat(pending["frozen_utc"])
+        require(frozen.tzinfo is not None and recorded >= frozen, "Recovery receipt predates candidate freeze")
+        row.update(descriptor=pending["descriptor"], artifact=pending["artifact"])
+    if executed:
+        row["feedback_digest"] = receipt.get("feedback_digest")
     proposed = {**state, "rows": [*state["rows"], row], "pending": None}
     validate_loaded(state_path, proposed)
-    context_guard(state_path, "recover", target)
+    if executed:  # record() does not need an accounted start to close a loop as NOT_RUN either
+        context_guard(state_path, "recover", target)
+    else:
+        later = [p.name for p in target.parent.glob("R*.receipt.json") if p.name > target.name]
+        require(not later, "Later receipts exist; reconcile them first")
     # All sources, evidence and bindings were checked before this single commit.
     write_json(state_path, proposed)
     sync_ticket(state_path, proposed)
-    if proposed.get("ticket_sync_error"):
-        write_json(state_path, proposed)
     return {"recovery": "RECORDED_FROM_EXISTING_RECEIPT", "iteration": iteration, **status(state_path)}
 
 
@@ -446,7 +502,9 @@ def status_data(state_path: Path, state: dict):
         run_status = "PARTIAL"
     else:
         run_status = "IN_PROGRESS"
+    orphan = base_dir(state_path) / "receipts" / f"R{closed + 1:03d}.receipt.json"
     return {
+        **({"recoverable_iteration": closed + 1} if closed < requested and orphan.exists() else {}),
         "run_id": state["frozen"]["run_id"],
         "requested_loops": requested,
         "closed": closed,
@@ -461,12 +519,8 @@ def status_data(state_path: Path, state: dict):
 
 def status(state_path: Path):
     state = load(state_path)
-    result = status_data(state_path, state)
     sync_ticket(state_path, state)
-    if state.get("ticket_sync_error"):
-        write_json(state_path, state)
-        result["ticket_sync"] = "ERROR"
-    return result
+    return status_data(state_path, state)
 
 
 def audit(state_path: Path):
@@ -477,6 +531,9 @@ def audit(state_path: Path):
 
 
 def main():
+    for stream in (sys.stdin, sys.stdout):  # a Windows console code page cannot carry every character
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("operation", choices=["init", "next", "freeze", "record", "recover", "status", "audit", "parse"])
     p.add_argument("state", type=Path, nargs="?")
@@ -514,7 +571,7 @@ def main():
                 require(a.document is None, "status takes no document")
                 result = status(a.state)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (ValueError, KeyError, TypeError, OSError, json.JSONDecodeError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
         print(json.dumps({"status": "ERROR", "reason": str(exc)}, ensure_ascii=False))
         return 1
     return 0

@@ -80,8 +80,10 @@ that field changes afterwards.
 - If loop `max_loops` closes without full PASS: `BUDGET_EXHAUSTED`. It is a
   terminal budget status **not an accepted solution**.
 - Missing test, wrong candidate hash, malformed result, missing JSON pointer,
-  or unsupported type -> UNKNOWN. The origin of a JSON file cannot be verified
+  duplicate key or unsupported type -> UNKNOWN. The origin of a JSON file cannot be verified
   by its content or by a hash alone.
+- Finish all tests of a loop before `record`: a result that arrives later makes the ledger INVALID,
+  and the error names the file. A measurement over 2000 characters is kept as a hash in the ledger.
 - Single writer per run; limit candidate/evidence files to 16 MiB. External
   writes/publication are out of scope; no commands are executed by controller.
 

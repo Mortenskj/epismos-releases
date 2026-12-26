@@ -17,8 +17,10 @@ import tempfile
 import time
 
 SCHEMA = "loopMOS.context.v1"
-CAPS = {"loop_starts", "tool_calls", "model_calls", "helper_starts", "tokens", "elapsed_seconds"}
+CAPS = {"loop_starts", "tool_calls", "model_calls", "helper_starts", "tokens", "elapsed_seconds", "weekly_percent"}
+NOT_COUNTED = {"elapsed_seconds", "weekly_percent"}
 MAX_BYTES = 4 * 1024 * 1024
+MAX_LEDGER_BYTES = 64 * 1024 * 1024
 HERE = Path(__file__).resolve().parent
 
 
@@ -35,9 +37,9 @@ def digest(obj):
     return hashlib.sha256(canonical(obj).encode()).hexdigest()
 
 
-def read(path):
-    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_BYTES,
-            "Expected regular context/input file <=4MiB")
+def read(path, limit=MAX_BYTES):
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= limit,
+            f"Expected regular context/input file <={limit // 1024 ** 2}MiB")
     def unique(pairs):
         out = {}
         for key, value in pairs:
@@ -46,7 +48,7 @@ def read(path):
         return out
     def invalid(value):
         raise ValueError("Non-finite JSON value")
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique, parse_constant=invalid)
+    return json.loads(path.read_bytes(), object_pairs_hook=unique, parse_constant=invalid)
 
 
 def write(path, obj):
@@ -83,9 +85,11 @@ def module(path, name):
 
 def ledger_view(state, recovery_receipt=None):
     """Validate using the owning controller. Do not call mutating status hooks."""
-    raw = read(state)
+    raw = read(state, MAX_LEDGER_BYTES)
     require(isinstance(raw, dict), "Ledger must be an object")
     if raw.get("schema") == "loopMOS.goal.v1":
+        # Windows opens other spellings too, but the controller's guard only knows this one.
+        require(state.name == "goal-ledger.json", "Write the state file name exactly as goal-ledger.json")
         ctl = module(HERE.parents[1] / "loop-goal/scripts/goal_control.py", "context_goal")
         s = ctl.get(state.parent); c = s["config"]; rows = s["receipts"]
         feedback = rows[-1]["feedback"] if rows else None
@@ -158,6 +162,8 @@ def check_budget(limits, loop_limit, plan=None):
     require(limits["loop_starts"] >= loop_limit, "Start cap cannot underfund frozen loop limit")
     if "elapsed_seconds" in limits:
         require(limits["elapsed_seconds"] > 0, "Elapsed cap must be positive")
+    if "weekly_percent" in limits:
+        require(1 <= limits["weekly_percent"] <= 100, "Weekly cap must be 1..100")
     estimate = plan_usage(plan) if plan is not None else None
     if estimate is not None:
         for kind, amount in estimate.items():
@@ -173,6 +179,8 @@ def init(state, intent, limits, sources, plan=None):
     validate_intent(intent, view)
     check_budget(limits, view["limit"], plan)
     require(isinstance(sources, list) and sources and len(sources) == len(set(sources)), "Need unique source files")
+    require(not any(contained(state.parent, name).resolve() in (state.resolve(), path.resolve()) for name in sources),
+            "The run's own ledger/context changes during the run and cannot be a source")
     refs = [{"path": name, "sha256": hashlib.sha256(contained(state.parent, name).read_bytes()).hexdigest()} for name in sources]
     config = {"binding": binding(state, view), "intent": intent, "limits": limits, "sources": refs,
               "plan": plan, "created_unix": int(time.time())}
@@ -190,7 +198,7 @@ def load(state, recovery_receipt=None):
     for ref in c["sources"]:
         require(hashlib.sha256(contained(state.parent, ref["path"]).read_bytes()).hexdigest() == ref["sha256"],
                 "Authoritative source changed: " + ref["path"])
-    usage = {k: 0 for k in c["limits"] if k != "elapsed_seconds"}
+    usage = {k: 0 for k in c["limits"] if k not in NOT_COUNTED}
     previous = None; starts = {}; abandoned = set()
     require(isinstance(data["events"], list) and len(data["events"]) <= 100000, "Invalid event count")
     for i, event in enumerate(data["events"], 1):
@@ -205,7 +213,7 @@ def load(state, recovery_receipt=None):
             start = starts.get(event["start"])
             require(start is not None and event["start"] not in abandoned, "Invalid abandonment")
             abandoned.add(event["start"])
-        elif kind in CAPS - {"loop_starts", "elapsed_seconds"}:
+        elif kind in CAPS - {"loop_starts"} - NOT_COUNTED:
             require(kind in usage and type(event["amount"]) is int and event["amount"] > 0, "Invalid resource charge")
             usage[kind] += event["amount"]
         else:
@@ -224,7 +232,7 @@ def snapshot(state, *, live_budget=True):
     data, view, used, active = load(state); c = data["config"]
     terminal = view["status"] not in {"IN_PROGRESS", "ACTIVE"}
     action = "NONE" if terminal else "EVALUATE_FROZEN" if view["pending"] else "CONTINUE_STARTED" if active else "START_NEXT"
-    remaining = {k: cap - used[k] for k, cap in c["limits"].items() if k != "elapsed_seconds"}
+    remaining = {k: cap - used[k] for k, cap in c["limits"].items() if k not in NOT_COUNTED}
     if action == "START_NEXT" and remaining["loop_starts"] == 0:
         action = "BUDGET_EXHAUSTED"
     result = {"binding": c["binding"], "intent": c["intent"], "sources": c["sources"],
@@ -234,6 +242,9 @@ def snapshot(state, *, live_budget=True):
             "remaining": remaining, "pending_frozen": view["pending"], "active_start": active,
             "latest_feedback": view["feedback"], "latest_feedback_sha256": view["feedback_sha256"],
             "next_action": action, "verification_level": "LOCAL_LEDGER_AND_DECLARED_RESOURCES_ONLY"}
+    if "weekly_percent" in c["limits"]:
+        readings = [e["weekly_percent"] for e in data["events"] if "weekly_percent" in e]
+        result["weekly_percent"] = {"cap": c["limits"]["weekly_percent"], "last_reading": readings[-1] if readings else None}
     return apply_elapsed_budget(data, result) if live_budget else result
 
 
@@ -267,18 +278,25 @@ def append_event(state, data, event):
     return snapshot(state)
 
 
-def start(state, reason):
+def start(state, reason, weekly_percent=None):
     data, view, used, active = load(state); time_guard(data)
     require(view["status"] in {"IN_PROGRESS", "ACTIVE"} and not view["pending"], "Run cannot start work")
     require(active is None, "Work already started; resume it, do not recount")
     require(used["loop_starts"] < data["config"]["limits"]["loop_starts"], "Loop start budget exhausted")
     require(isinstance(reason, str) and reason.strip(), "Start reason required")
-    return append_event(state, data, {"kind": "START", "iteration": view["closed"] + 1, "reason": reason})
+    event = {"kind": "START", "iteration": view["closed"] + 1, "reason": reason}
+    cap = data["config"]["limits"].get("weekly_percent")
+    if cap is not None:
+        require(type(weekly_percent) in (int, float) and 0 <= weekly_percent <= 100,
+                "This run has a weekly cap: read the host's weekly usage now and give it as --weekly-percent")
+        require(weekly_percent < cap, f"Weekly usage {weekly_percent} % has reached the cap of {cap} %")
+        event["weekly_percent"] = weekly_percent
+    return append_event(state, data, event)
 
 
 def charge(state, kind, amount, reason):
     data, _, used, _ = load(state); time_guard(data)
-    require(kind in CAPS - {"loop_starts", "elapsed_seconds"} and kind in used, "No declared cap for resource")
+    require(kind in CAPS - {"loop_starts"} - NOT_COUNTED and kind in used, "No declared cap for resource")
     require(type(amount) is int and amount > 0 and used[kind] + amount <= data["config"]["limits"][kind], "Resource cap would be exceeded")
     require(isinstance(reason, str) and reason.strip(), "Charge reason required")
     return append_event(state, data, {"kind": kind, "amount": amount, "reason": reason})
@@ -327,18 +345,21 @@ def resume(state, capsule_file):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):  # a Windows console code page cannot carry every character
+        sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("operation", choices=["init", "start", "charge", "abandon", "status", "capsule", "resume"])
     p.add_argument("--state", type=Path, required=True)
     p.add_argument("--config", type=Path); p.add_argument("--capsule", type=Path)
     p.add_argument("--kind"); p.add_argument("--amount", type=int); p.add_argument("--reason")
+    p.add_argument("--weekly-percent", type=float, help="Weekly usage of the host read just now; needed when the run has that cap")
     a = p.parse_args()
     try:
         state = a.state.absolute()
         if a.operation == "init":
             require(a.config is not None, "Config required"); c = read(a.config)
             out = init(state, c["intent"], c["limits"], c["sources"], c.get("plan"))
-        elif a.operation == "start": out = start(state, a.reason)
+        elif a.operation == "start": out = start(state, a.reason, a.weekly_percent)
         elif a.operation == "charge": out = charge(state, a.kind, a.amount, a.reason)
         elif a.operation == "abandon": out = abandon(state, a.reason)
         elif a.operation == "capsule":
@@ -347,7 +368,7 @@ def main():
             require(a.capsule is not None, "Capsule path required"); out = resume(state, a.capsule)
         else: out = snapshot(state)
         print(json.dumps(out, ensure_ascii=False, indent=2, allow_nan=False))
-    except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError) as exc:
         print(json.dumps({"status": "BLOCKED", "reason": str(exc)})); return 2
     return 0
 
