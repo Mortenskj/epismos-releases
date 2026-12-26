@@ -1,4 +1,4 @@
-# uiMOS 0.2.0
+# uiMOS 0.2.1
 
 uiMOS turns user intent into a working web or app interface: visual design, layout, accessibility, interaction states and checks of the result.
 

@@ -16,7 +16,7 @@ Bevar formålet, tekstens særlige stemme og det, brugeren har låst. Ved et ree
 
 ## Lokal kontrol
 
-[verify_revision.py](../scripts/verify_revision.py) tager UTF-8 JSON på standard input og returnerer resultat på standard output. Det skriver ingen filer. Vælg `snapshot` for at validere original og scope og få en hash. Vælg `apply` for at få den reviderede tekst som preview. Kør fx `python3 -B scripts/verify_revision.py snapshot < snapshot.json` fra poetMOS-skillens mappe.
+[verify_revision.py](../scripts/verify_revision.py) tager UTF-8 JSON på standard input og returnerer resultat på standard output. Det skriver ingen filer. Vælg `snapshot` for at validere original og scope og få en hash. Vælg `apply` for at få den reviderede tekst som preview. Kør fx `python3 -B scripts/verify_revision.py snapshot < snapshot.json` fra poetMOS-skillens mappe. PowerShell understøtter ikke `<`, og en pipe kan ødelægge æ, ø og å. Brug `cmd /c "python -B scripts/verify_revision.py snapshot < snapshot.json > resultat.json"`, med begge pile inden for anførselstegnene.
 
 ```json
 {
@@ -37,7 +37,7 @@ Send `apply` et objekt med det **oprindelige** objekt under `snapshot`, den retu
 ]
 ```
 
-Kopier hash fra værktøjet. Den dækker også blokrækkefølgen og de erklærede grænser. Hvert `before` og hver låst frase skal findes præcis én gang i sin blok. Brug et længere, entydigt anker ved gentagelser. Hvis en ændring skaber endnu en forekomst af en låst frase i samme blok, afvises hele forslaget, så den oprindelige lås kan bruges i næste revision. En indsættelse bruger eksisterende ord som anker. En sletning bruger tom `after`. Ved modstridende forslag vælger redaktøren, før forslagene anvendes. Tom ændringsliste giver originalen. Værktøjet afviser hele sættet, hvis et indgreb bryder scope, overlapper et andet eller rammer en lås.
+Kopier hash fra værktøjet. Den dækker også blokrækkefølgen og de erklærede grænser. Hvert `before` og hver låst frase skal findes præcis én gang i sin blok. Brug et længere, entydigt anker ved gentagelser. Hvis en ændring skaber endnu en forekomst af en låst frase i samme blok, afvises hele forslaget, så den oprindelige lås kan bruges i næste revision. Det samme sker, hvis nye tegn vokser sammen med låsen, fx når `40 kr.` bliver til `140 kr.` Kontrollen ser på ciffer, fortegn, valutategn og bogstaver lige op ad låsen. Den forstår ikke betydning: et tilføjet "ikke" foran låsen skal redaktøren selv opdage. En indsættelse bruger eksisterende ord som anker. En sletning bruger tom `after`. Ved modstridende forslag vælger redaktøren, før forslagene anvendes. Tom ændringsliste giver originalen. Værktøjet afviser hele sættet, hvis et indgreb bryder scope, overlapper et andet eller rammer en lås.
 
 En snapshot må indeholde højst 64 blokke og 64 låse. Hver blok må fylde op til 16.000 tegn. Send højst 64 ændringer og 1 MiB JSON ad gangen. Del store værker i relevante udsnit.
 

@@ -28,7 +28,9 @@ def inspect_file(path,*,expected_dimensions=None,expected_format=None,transparen
         orientation=im.getexif().get(274,1)
         orientation_valid=type(orientation) is int and 1<=orientation<=8
         display_dimensions=([im.height,im.width] if orientation in (5,6,7,8) else [im.width,im.height]) if orientation_valid else None
-        fields={'width':im.width,'height':im.height,'format':im.format,'mode':im.mode,
+        # Phone photos are often multi-picture JPEGs: one still picture plus an embedded extra.
+        multi_picture=im.format=='MPO'
+        fields={'width':im.width,'height':im.height,'format':'JPEG' if multi_picture else im.format,'mode':im.mode,
                 'frames':frames,'icc_present':bool(im.info.get('icc_profile')),
                 'orientation':orientation,'orientation_metadata_valid':orientation_valid,
                 'display_dimensions_from_exif':display_dimensions,'implicit_transform_applied':False,'alpha_channel_present':alpha_channel,
@@ -37,11 +39,11 @@ def inspect_file(path,*,expected_dimensions=None,expected_format=None,transparen
                 'opaque_pixels':opaque,'meaningful_transparency':meaningful,
                 'fully_transparent_image':hidden==im.width*im.height}
     checks={'orientation_metadata':'PASS' if fields['orientation_metadata_valid'] else 'FAIL'}
-    if expected_dimensions is not None:checks['dimensions']='PASS' if [fields['width'],fields['height']]==list(expected_dimensions) else 'FAIL'
-    if expected_format is not None:checks['format']='PASS' if fields['format']==expected_format.upper() else 'FAIL'
+    if expected_dimensions is not None:checks['dimensions']='PASS' if [fields['width'],fields['height']]==list(expected_dimensions)==display_dimensions else 'FAIL'
+    if expected_format is not None:checks['format']='PASS' if fields['format']=={'JPG':'JPEG','TIF':'TIFF'}.get(expected_format.upper(),expected_format.upper()) else 'FAIL'
     if transparency=='required':checks['transparency']='PASS' if meaningful else 'FAIL'
     if transparency=='forbidden':checks['transparency']='PASS' if hidden+partial==0 else 'FAIL'
-    checks['static_image']='PASS' if frames==1 else 'FAIL'
+    checks['static_image']='PASS' if frames==1 or multi_picture else 'FAIL'
     return {'status':'FAIL' if 'FAIL' in checks.values() else 'PASS','checks':checks,'measured':fields,
             'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'path':str(p),
             'validation':'MEASURED_FILE_PROPERTIES_ONLY','visual_quality':'NOT_REVIEWED',

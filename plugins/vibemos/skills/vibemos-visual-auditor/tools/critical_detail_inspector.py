@@ -53,9 +53,14 @@ def sha256(path: Path) -> str:
 
 
 def has_alpha(image: Image.Image) -> bool:
-    if image.mode in {"RGBA", "LA"}:
-        return True
-    return image.mode == "P" and "transparency" in image.info
+    # PNG can carry transparency in any mode through a tRNS chunk.
+    return image.mode in {"RGBA", "LA", "PA"} or "transparency" in image.info
+
+
+def has_transparent_pixels(image: Image.Image) -> bool:
+    if not has_alpha(image):
+        return False
+    return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
 
 
 def to_pixel_box(
@@ -121,6 +126,9 @@ def make_grid(image: Image.Image, divisions: int, output: Path) -> None:
     canvas.save(output, "PNG")
 
 
+FORMAT_ALIASES = {"JPG": "JPEG", "TIF": "TIFF"}
+
+
 def image_format(image: Image.Image, path: Path) -> str:
     return (image.format or path.suffix.lstrip(".") or "UNKNOWN").upper()
 
@@ -167,8 +175,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--expected-format", type=str)
     alpha = parser.add_mutually_exclusive_group()
-    alpha.add_argument("--require-alpha", action="store_true")
-    alpha.add_argument("--forbid-alpha", action="store_true")
+    alpha.add_argument(
+        "--require-alpha",
+        action="store_true",
+        help="Require at least one pixel that is not fully opaque, in any frame",
+    )
+    alpha.add_argument(
+        "--forbid-alpha",
+        action="store_true",
+        help="Fail if an alpha channel or transparency key exists, even if opaque",
+    )
     parser.add_argument(
         "--report", type=Path, help="JSON report path; defaults inside out-dir"
     )
@@ -187,6 +203,9 @@ def main() -> int:
     if args.grid < 0:
         print("ERROR: grid divisions must be >= 0", file=sys.stderr)
         return 1
+    if args.aspect is not None and args.aspect <= 0:
+        print("ERROR: aspect must be > 0", file=sys.stderr)
+        return 1
 
     # Output names must also be distinct on case-insensitive filesystems.
     seen_stems: dict[str, str] = {}
@@ -204,14 +223,26 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     report_path = args.report or args.out_dir / "critical-detail-report.json"
 
-    with Image.open(source) as raw:
-        frames = int(getattr(raw, "n_frames", 1))
-        decoded_format = image_format(raw, source)
-        image = ImageOps.exif_transpose(raw).copy()
+    try:
+        with Image.open(source) as raw:
+            frames = int(getattr(raw, "n_frames", 1))
+            decoded_format = image_format(raw, source)
+            image = ImageOps.exif_transpose(raw).copy()
+            alpha_present = has_alpha(image)
+            transparent_pixels = has_transparent_pixels(image)
+            for index in range(1, frames):
+                raw.seek(index)
+                alpha_present = alpha_present or has_alpha(raw)
+                transparent_pixels = transparent_pixels or has_transparent_pixels(raw)
+    except (OSError, SyntaxError) as exc:
+        print(f"ERROR: cannot decode image: {exc}", file=sys.stderr)
+        return 1
 
     width, height = image.size
     ratio = width / height
-    alpha_present = has_alpha(image)
+    source_mode = image.mode
+    if source_mode == "CMYK":  # PNG crops cannot store CMYK.
+        image = image.convert("RGB")
 
     gates: dict[str, Any] = {}
     if args.min_long_edge is not None:
@@ -231,6 +262,7 @@ def main() -> int:
         }
     if args.expected_format:
         expected = args.expected_format.upper().lstrip(".")
+        expected = FORMAT_ALIASES.get(expected, expected)
         gates["format"] = {
             "expected": expected,
             "observed": decoded_format,
@@ -240,7 +272,8 @@ def main() -> int:
         gates["alpha"] = {
             "expected": True,
             "observed": alpha_present,
-            "pass": alpha_present,
+            "transparent_pixels": transparent_pixels,
+            "pass": transparent_pixels,
         }
     if args.forbid_alpha:
         gates["alpha"] = {
@@ -268,6 +301,11 @@ def main() -> int:
         native_path = args.out_dir / f"{stem}-native.png"
         crop.save(native_path, "PNG")
 
+        # Pillow silently uses nearest for palette and 1-bit images.
+        zoom_source = crop
+        if crop.mode in {"P", "1"}:
+            zoom_source = crop.convert("RGBA" if alpha_present else "RGB")
+
         zoom_outputs: list[dict[str, Any]] = []
         methods = (
             [args.resampling]
@@ -280,7 +318,7 @@ def main() -> int:
         }
         for factor in sorted(set(args.zoom)):
             for method in methods:
-                zoomed = crop.resize(
+                zoomed = zoom_source.resize(
                     (crop.width * factor, crop.height * factor),
                     resample=resample_map[method],
                 )
@@ -316,8 +354,10 @@ def main() -> int:
             "decoded_format": decoded_format,
             "dimensions": [width, height],
             "aspect_ratio": round(ratio, 8),
-            "mode": image.mode,
+            "mode": source_mode,
+            "crop_mode": image.mode,
             "alpha": alpha_present,
+            "transparent_pixels": transparent_pixels,
             "frames": frames,
         },
         "grid": grid_path,
@@ -325,7 +365,8 @@ def main() -> int:
         "gates": gates,
         "all_requested_gates_pass": all_gates_pass,
         "epistemic_note": (
-            "Crops preserve source pixels. Zoom outputs are inspection aids and "
+            "Crops preserve source pixels, except that CMYK is converted to RGB "
+            "(mode versus crop_mode). Zoom outputs are inspection aids and "
             "must not be reported as native resolution or recovered detail."
         ),
     }

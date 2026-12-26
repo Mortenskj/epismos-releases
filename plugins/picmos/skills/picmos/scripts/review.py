@@ -14,12 +14,12 @@ def bound_review(candidate_path, review, requirements, *, source_path=None):
     for name in ('candidate_sha256',):
         if not isinstance(review.get(name),str) or not re.fullmatch('[0-9a-f]{64}', review[name]):raise ValueError('HASH_REQUIRED:'+name)
     if not isinstance(review.get('reviewer'),str) or not review['reviewer'].strip():raise ValueError('REVIEWER_DECLARATION_REQUIRED')
-    _, actual=read_png(candidate_path)
+    _, actual=read_png(candidate_path,pixel_exact=False)
     issues=[]
     if actual!=review['candidate_sha256']:issues.append('STALE_CANDIDATE')
     source_hash=None
     if source_path is not None:
-        _,source_hash=read_png(source_path)
+        _,source_hash=read_png(source_path,pixel_exact=False)
         if source_hash!=review.get('source_sha256'):issues.append('STALE_OR_UNBOUND_SOURCE')
     elif review.get('source_sha256') is not None:issues.append('SOURCE_FILE_NOT_SUPPLIED')
     coverage=assess_checks(review.get('checks'),requirements)

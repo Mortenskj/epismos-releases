@@ -108,7 +108,7 @@ Whole-image inspection is insufficient for these regions.
 
 ### Deterministic tool
 
-Use `tools/critical_detail_inspector.py` or the strongest equivalent crop/metadata tool available.
+Use `tools/critical_detail_inspector.py` or the strongest equivalent crop/metadata tool available. The path is relative to this skill's folder, not the project.
 
 The tool:
 
@@ -265,7 +265,7 @@ Before approval, inspect the actual returned file and record:
 - width × height;
 - actual aspect ratio and tolerance result;
 - native long edge and minimum result;
-- alpha present/absent as required;
+- alpha present/absent as required; when required, actual transparent pixels, not only an alpha channel;
 - frame count;
 - file hash;
 - whether it is one standalone asset;

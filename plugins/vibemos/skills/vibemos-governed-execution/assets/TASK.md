@@ -36,6 +36,5 @@ VERIFIED: [exact executed checks]
 UNVERIFIED: [material gaps]
 DECISIONS: [none / durable decision]
 CANONICAL: [promoted + re-read / awaiting manual promotion / blocked]
-STATUS: [DONE / BLOCKED]
 
-Closure rule: after writing DONE, re-fetch canonical TASK. No DONE without a canonical TASK re-read.
+Closure rule: change the single top-level STATUS only after updating RESULT. After writing DONE, re-fetch canonical TASK. No DONE without a canonical TASK re-read.

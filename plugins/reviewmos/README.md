@@ -1,4 +1,4 @@
-# reviewMOS 0.1.1
+# reviewMOS 0.1.2
 
 reviewMOS reviews HTML, text, images and instructions. Each reviewer looks at one question and ties its findings to the material.
 

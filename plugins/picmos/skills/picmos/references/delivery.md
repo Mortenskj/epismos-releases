@@ -68,7 +68,7 @@ operation supports bounded static PNGs and writes a new derivative without resam
 source SHA binding can prevent a stale-source application. Its read-back proves the
 chosen stored-pixel crop, not aesthetic framing or copy-safe image content.
 
-Inspect stored dimensions and EXIF-derived display dimensions separately. These helpers
+The dimensions check passes only when stored and EXIF-derived display dimensions both match. These helpers
 never silently rotate or remove a material orientation mismatch to make a crop pass.
 Use actual receiving requirements; no crop, scale, reformat or asset placement follows
 merely from a slot plan.

@@ -57,8 +57,8 @@ def crop_file(source_path,output_path,ratio,keep_boxes=None,*,focal_point=None,
     plan=plan_crop(source.size,ratio,keep_boxes,focal_point=focal_point)
     if plan['status']!='FEASIBLE':raise ValueError(plan['reason'])
     result=source.crop(plan['crop_box'])
-    # Preserve profile, but don't copy stale EXIF/provenance into a derivative.
-    result.info={k:v for k,v in source.info.items() if k=='icc_profile'}
+    # Preserve profile and transparency key, but don't copy stale EXIF/provenance into a derivative.
+    result.info={k:v for k,v in source.info.items() if k in ('icc_profile','transparency')}
     receipt=write_png_new(result,output_path)
     return {**plan,**receipt,'source_sha256':sh,'operation':'DETERMINISTIC_CROP',
             'source_hash_binding':'MATCHED' if expected_source_sha256 else 'NOT_REQUESTED',

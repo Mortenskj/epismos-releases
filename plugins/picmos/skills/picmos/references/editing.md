@@ -46,7 +46,8 @@ image. A style reference does not authorize copying its objects, text or composi
 `scripts/preserve.py` supplies `composite_exact` when Pillow is already available.
 Use it only for a real same-grid source/patch and an explicitly approved binary mask.
 It is not segmentation, inpainting, harmonization, face recognition or an image model.
-It rejects an empty or feathered mask rather than silently broadening the edit. The
+It rejects an empty or feathered mask rather than silently broadening the edit. It also rejects 16-bit colour and a PNG
+transparency key; convert to 8-bit RGBA first when that is authorized. The
 protected-pixel count matters: a full-frame mask protects nothing. Unchanged output is
 reported as a no-op, not a successful requested edit. Visual integration remains a
 separate review. Never synthesize a mask and describe it as user-approved.

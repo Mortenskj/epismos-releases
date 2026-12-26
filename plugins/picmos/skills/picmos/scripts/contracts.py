@@ -68,7 +68,7 @@ def main() -> None:
     from pathlib import Path
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('order',type=Path);parser.add_argument('--source-id',action='append',default=[])
     args=parser.parse_args()
-    try: report=work_order_report(json.loads(args.order.read_text()),args.source_id)
+    try: report=work_order_report(json.loads(args.order.read_text(encoding='utf-8-sig')),args.source_id)
     except (ValueError,OSError) as exc:parser.exit(2,f'Input error: {exc}\n')
     print(json.dumps(report,ensure_ascii=False,indent=2));raise SystemExit(0 if report['status']=='PASS' else 1)
 

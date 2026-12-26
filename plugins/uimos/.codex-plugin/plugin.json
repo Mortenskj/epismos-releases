@@ -15,7 +15,7 @@
     "composerIcon": "./assets/mos-copper-icon-128.png"
   },
   "name": "uimos",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Evidence-informed UI/UX design, implementation and review with an October 2026 research snapshot and an AI-facing handbook.",
   "author": {
     "name": "Morten Oxholm Skj\u00e6rb\u00e6k"

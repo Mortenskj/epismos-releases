@@ -78,7 +78,7 @@ def series_file_coverage(plan,outputs,*,allow_content_reuse=False):
         if not isinstance(paths,list):continue
         for path in paths:
             if not isinstance(path,str) or not path.strip():continue
-            try:im,rawhash=read_png(path)
+            try:im,rawhash=read_png(path,pixel_exact=False)
             except (OSError,ValueError) as exc:
                 issues.append(row['id']+':FILE_UNREADABLE_OR_UNSUPPORTED');continue
             # Indexed bytes alone omit the colours, and PNG tRNS changes decoded

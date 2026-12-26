@@ -13,7 +13,7 @@
     "shortDescription": "Expert judgment, applied"
   },
   "name": "expertmos",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Reframe a task through expert practice and apply the resulting decisions with the relevant specialist.",
   "author": {
     "name": "Morten Skjaerbaek"

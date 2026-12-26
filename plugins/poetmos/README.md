@@ -1,4 +1,4 @@
-# poetMOS 0.1.0
+# poetMOS 0.1.1
 
 poetMOS is an editor for people who have no editor: it finds what a text and its sources can carry, and what still has to be settled.
 

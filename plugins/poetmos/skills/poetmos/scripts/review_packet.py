@@ -98,7 +98,7 @@ def main():
         parser.error("Input exceeds 256 KiB")
     try:
         packet = prepare_packet(args.role, json.loads(raw, object_pairs_hook=unique_object))
-    except (ValueError, UnicodeError) as error:
+    except (ValueError, RecursionError) as error:
         parser.error(str(error))
     sys.stdout.buffer.write((json.dumps(packet, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 

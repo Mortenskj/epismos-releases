@@ -1,4 +1,4 @@
-# picMOS 0.4.1
+# picMOS 0.4.2
 
 picMOS helps you create, edit and review images with concise art direction, and keeps the details you have locked.
 

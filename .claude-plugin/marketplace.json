@@ -105,7 +105,7 @@
     {
       "name": "poetmos",
       "source": "./plugins/poetmos",
-      "description": "Editorial help when you have no editor or expert reader at hand. Instructions in Danish."
+      "description": "Redaktionel hjælp til dig, der mangler adgang til en redaktør eller faglæser."
     },
     {
       "name": "reversemos",
@@ -115,7 +115,7 @@
     {
       "name": "reviewmos",
       "source": "./plugins/reviewmos",
-      "description": "Targeted review of HTML, text, images and instructions. Each reviewer looks into one question and ties its findings to the material. Instructions in Danish."
+      "description": "Målrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer undersøger ét afgrænset spørgsmål og knytter fund til det gennemgåede materiale."
     },
     {
       "name": "searchmos",

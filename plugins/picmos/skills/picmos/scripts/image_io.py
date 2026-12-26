@@ -20,6 +20,7 @@ def write_png_new(image,output_path):
     observed,digest=read_png(out)
     if observed.size!=image.size or observed.mode!=image.mode or observed.tobytes()!=image.tobytes():raise RuntimeError('OUTPUT_PIXEL_READBACK_FAILED')
     if observed.info.get('icc_profile')!=image.info.get('icc_profile'):raise RuntimeError('OUTPUT_ICC_READBACK_FAILED')
+    if observed.info.get('transparency')!=image.info.get('transparency'):raise RuntimeError('OUTPUT_TRANSPARENCY_READBACK_FAILED')
     return {'output_path':str(out),'output_sha256':digest,'output_bytes':len(raw),
             'file_readback':'PASS','metadata':'ICC_ONLY; other ancillary metadata is not promised preserved',
             'provenance':'NOT_ATTESTED'}

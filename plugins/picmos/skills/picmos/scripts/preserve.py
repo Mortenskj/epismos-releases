@@ -15,6 +15,7 @@ def _compatible(source: Image.Image, candidate: Image.Image, mask: Image.Image) 
     hist=mask.histogram()
     if any(hist[1:255]):raise ValueError('BINARY_MASK_REQUIRED')
     if source.info.get('icc_profile')!=candidate.info.get('icc_profile'):raise ValueError('ICC_BINDING_MISMATCH')
+    if any('transparency' in im.info for im in (source,candidate)):raise ValueError('TRANSPARENCY_KEY_UNSUPPORTED: convert to RGBA first')
     if any(im.getexif().get(274,1)!=1 for im in (source,candidate,mask)):raise ValueError('ORIENTATION_REQUIRES_EXPLICIT_NORMALIZATION')
     return hist
 
@@ -52,8 +53,11 @@ MAX_BYTES=25*1024*1024
 MAX_PIXELS=16_000_000
 
 
-def read_png(path):
-    """Load a bounded static PNG without implicit mode/profile/orientation conversion."""
+def read_png(path,*,pixel_exact=True):
+    """Load a bounded static PNG without implicit mode/profile/orientation conversion.
+
+    Pillow reduces 16-bit colour to 8 bits; only callers that need no exact pixels may accept that.
+    """
     from pathlib import Path
     from io import BytesIO
     import hashlib
@@ -65,6 +69,8 @@ def read_png(path):
         if im.format!='PNG':raise ValueError('PNG_REQUIRED')
         if getattr(im,'n_frames',1)!=1:raise ValueError('STATIC_PNG_REQUIRED')
         if im.width*im.height>MAX_PIXELS:raise ValueError('PIXEL_LIMIT')
+        if pixel_exact and data[24]==16 and not im.mode.startswith('I'):raise ValueError('16_BIT_COLOUR_UNSUPPORTED')
+        if pixel_exact and im.mode=='L' and data[24]<8 and 'transparency' in im.info:raise ValueError('LOW_BIT_GREY_TRANSPARENCY_KEY_UNSUPPORTED')
         im.load();result=im.copy()
         result.info=dict(im.info)
         if im.getexif():result.info['exif']=im.getexif().tobytes()

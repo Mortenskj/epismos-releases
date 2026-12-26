@@ -45,6 +45,28 @@ def unique_span(text, quote, label):
     return start, start + len(quote)
 
 
+def attached(text, start, end):
+    """What a passage has grown together with: the 1 in "140 kr." around "40 kr."."""
+    before = after = ""
+    if text[start].isdigit():
+        signs = r"[-\u2212\u2013+$\u20ac\u00a3]"
+        window = text[max(0, start - 32):start]
+        before = re.search(rf"(?:{signs}|\w[.,:/]?)*$", window).group()
+        if not re.search(rf"{signs}|\d", before):
+            before = ""
+        # A space only groups thousands: "1 500", not "1 40" or "2026 500".
+        if not before and re.match(r"\d{3}(?!\d)", text[start:end]):
+            grouped = re.search(rf"{signs}?(?<!\w)\d{{1,3}}(?:[ \u00a0\u202f]\d{{3}})*[ \u00a0\u202f]$", window)
+            before = grouped.group() if grouped else ""
+    elif re.match(r"\w", text[start]):
+        before = re.search(r"\w*$", text[max(0, start - 32):start]).group()
+    if re.search(r"\d[.,]?$", text[start:end]):
+        after = re.match(r"(?:[.,:/]?\d|[ \u00a0\u202f]\d{3}(?!\d))*\w*", text[end:end + 32]).group()
+    elif re.match(r"\w", text[end - 1]):
+        after = re.match(r"\w*", text[end:end + 32]).group()
+    return before, after
+
+
 def inspect_snapshot(snapshot):
     fields(snapshot, {"blocks", "editable", "protected"}, "Snapshot")
     blocks = {}
@@ -110,7 +132,9 @@ def preview(request):
         if len(text) > MAX_TEXT:
             raise ValueError("Revised block exceeds 16000 characters")
         for start, end in protected[identifier]:
-            unique_span(text, original[start:end], f"Revised protected passage in {identifier}")
+            span = unique_span(text, original[start:end], f"Revised protected passage in {identifier}")
+            if any(now and now != was for now, was in zip(attached(text, *span), attached(original, start, end))):
+                raise ValueError(f"Edit joins text onto protected passage in {identifier}")
         revised.append({"id": identifier, "text": text})
 
     return {
@@ -130,7 +154,7 @@ def main():
     if len(raw) > MAX_INPUT_BYTES:
         parser.error("Input exceeds 1 MiB")
     try:
-        data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+        data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object)
         if args.operation == "snapshot":
             inspect_snapshot(data)
             result = {"snapshot_sha256": digest(data)}

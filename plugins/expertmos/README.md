@@ -1,4 +1,4 @@
-# expertMOS 0.2.2
+# expertMOS 0.2.3
 
 expertMOS looks at a task the way an experienced practitioner would, and applies the resulting decisions with the relevant specialist.
 

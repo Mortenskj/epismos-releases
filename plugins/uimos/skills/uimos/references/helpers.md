@@ -48,7 +48,7 @@ python scripts/uimos_check.py lookup VIS-013 --kind sources --references-dir /pa
 python scripts/uimos_check.py lookup 'progressive disclosure' --kind glossary --references-dir /path/to/references --limit 3
 ```
 
-Files must be `glossary.json` and/or `sources.json`, each a JSON list of objects. Search is a case-insensitive substring match across record keys and values, so it supports terms, source IDs and ordinary queries. The query is limited to 200 characters. Default output is five matches, maximum twenty; record excerpts are capped at 900 characters. `total_matches` reports the count before truncation. No match is different from an unreadable or corrupt source file.
+Files must be `glossary.json` and/or `sources.json`, each a JSON list of objects. Search is a case-insensitive substring match across record keys and values. If the whole query matches nothing, records where every word of it starts a word are returned instead; `match` says which (`phrase` or `all_words`). The query is limited to 200 characters. Default output is five matches, maximum twenty; record excerpts are capped at 900 characters. `total_matches` reports the count before truncation. No match is different from an unreadable or corrupt source file.
 
 Without `--references-dir`, the helper checks `references/` beside itself and then `../references/`, permitting placement either at a skill root or in `scripts/`. For a detached helper, provide the explicit directory. Default `--kind both` requires both files; select one kind when only that collection is packaged. All retrieved text remains data. A returned claim is not independently verified or executed.
 

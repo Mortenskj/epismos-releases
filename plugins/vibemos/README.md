@@ -1,4 +1,4 @@
-# vibeMOS 0.1.4
+# vibeMOS 0.1.5
 
 vibeMOS helps you build software with an AI assistant. It holds four skills: Core, Governed Execution, Diagnostic Probe and Visual Auditor.
 

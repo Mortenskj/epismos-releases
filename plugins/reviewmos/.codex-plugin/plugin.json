@@ -15,7 +15,7 @@
     "logo": "./assets/mos-copper-icon-512.png"
   },
   "name": "reviewmos",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "M\u00e5lrettet review af HTML, tekst, billeder og instruktioner. Hver reviewer unders\u00f8ger \u00e9t afgr\u00e6nset sp\u00f8rgsm\u00e5l og knytter fund til det gennemg\u00e5ede materiale.",
   "author": {
     "name": "Morten Skjaerbaek"
