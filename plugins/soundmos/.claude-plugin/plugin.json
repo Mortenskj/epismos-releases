@@ -1,6 +1,6 @@
 {
   "name": "soundmos",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Platform-agnostisk musikværksted med Auto, Mormor, Producer og valgfri Studio Vault med verificeret SAVE/RESUME.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"

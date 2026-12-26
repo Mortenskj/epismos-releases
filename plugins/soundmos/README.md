@@ -1,4 +1,4 @@
-# soundMOS 0.4.6
+# soundMOS 0.4.7
 
 soundMOS takes a song from idea and lyrics to composition, vocals, arrangement and a clear brief for music-AI tools, and repairs only the weakest layer.
 

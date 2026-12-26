@@ -24,7 +24,7 @@
   },
   "apps": "./.app.json",
   "name": "soundmos",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Platform-agnostisk musikv\u00e6rksted med Auto, Mormor, Producer og valgfri Studio Vault med verificeret SAVE/RESUME.",
   "author": {
     "name": "Morten Oxholm Skj\u00e6rb\u00e6k"
