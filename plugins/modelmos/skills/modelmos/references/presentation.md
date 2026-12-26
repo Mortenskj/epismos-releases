@@ -28,7 +28,7 @@ For strict JSON/code-only tasks, omit the cue altogether rather than corrupting 
 
 Known target, unknown running model:
 `◈ modelMOS · ANBEFALET | MODEL: demo-model | EFFORT: medium`
-`Direkte arbejde — afgrænset tekstkontrol. BASIS: HEURISTIC; aktuel model ikke observeret.`
+`Direkte arbejde — afgrænset tekstkontrol. GRUNDLAG: vurdering; aktuel model ikke observeret.`
 
 No target catalog:
 `◈ modelMOS · MODELVALG UAFKLARET`

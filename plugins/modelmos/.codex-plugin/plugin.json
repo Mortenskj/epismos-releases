@@ -18,7 +18,7 @@
     "shortDescription": "Modelvalg og forbrugsdisciplin"
   },
   "name": "modelmos",
-  "version": "0.1.12",
+  "version": "0.2.0",
   "description": "Economical model and reasoning advice with capability-gated native delegation.",
   "author": {
     "name": "Morten Oxholm Skj\u00e6rb\u00e6k"

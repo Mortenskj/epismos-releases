@@ -1,7 +1,7 @@
 {
   "name": "modelmos",
   "displayName": "modelMOS",
-  "version": "0.1.12",
+  "version": "0.2.0",
   "description": "Economical model and reasoning advice with capability-gated native delegation.",
   "author": {
     "name": "Morten Oxholm Skjærbæk"

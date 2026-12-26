@@ -109,5 +109,6 @@ single missing host/control only when it changes the outcome. No ranking can rep
 
 One policy, different read/dispatch adapters. “Supported in documentation”, “local parser PASS”,
 “plugin stored”, “skill loaded”, “native config observed” and “measured savings” remain separate.
-No model ladder or universal effort vocabulary is frozen here. Economic benefit needs the
+No model ladder or universal effort vocabulary is frozen here; dated names, prices and defaults
+are in [current models](current-models.md). Economic benefit needs the
 [calibration protocol](calibration.md), not a newer model name or a success badge.

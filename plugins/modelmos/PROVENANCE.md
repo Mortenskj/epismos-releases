@@ -59,3 +59,7 @@ Version 0.1.7 (2026-10-11) incorporates the owner-supplied Claude Advisor refere
 corrected against the official provider documentation for the direction of thinking removal
 and benchmark-scoped output counts. Executable scripts and worker-method policy are unchanged.
 This documentation patch adds no provider calls, services or evidence of quality or savings.
+
+Version 0.2.0 (2026-12-26) adds `references/current-models.md`, newly written from the public
+Anthropic and OpenAI pages linked in that file. No text was copied from them beyond names,
+figures and setting values. Scripts are unchanged.
