@@ -52,9 +52,9 @@
     },
     "loopmos": {
       "status": "stable",
-      "version": "0.6.7",
-      "sha256": "f9d5ca2bacc27d5f7308c471eb6c9771aac65bee0d0b4a2c8e9c5fee968f3ce9",
-      "file": "loopmos-0.6.7.zip",
+      "version": "0.6.8",
+      "sha256": "44dec78586c2f6e5d52fe15d935a10896c4719d12aeb7d91f26451f8f094c22d",
+      "file": "loopmos-0.6.8.zip",
       "clients": "Claude Code, Codex"
     },
     "workmos": {
@@ -128,9 +128,9 @@
     },
     "antimos": {
       "status": "stable",
-      "version": "0.1.4",
-      "sha256": "01a8b61bbcb89c0f71029dfcadd0ee546dace89890979a42a05345060f8b6cfb",
-      "file": "antimos-0.1.4.zip",
+      "version": "0.1.5",
+      "sha256": "e564a4f5daffb9251f63fa62a5af12c69de8c95e8b59cf91528bbf4934009c1f",
+      "file": "antimos-0.1.5.zip",
       "clients": "Claude Code, Codex"
     },
     "conductmos": {
