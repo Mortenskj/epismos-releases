@@ -52,9 +52,9 @@
     },
     "loopmos": {
       "status": "stable",
-      "version": "0.6.8",
-      "sha256": "44dec78586c2f6e5d52fe15d935a10896c4719d12aeb7d91f26451f8f094c22d",
-      "file": "loopmos-0.6.8.zip",
+      "version": "0.6.9",
+      "sha256": "02739c2c7570d811f369e2a05b09d52eb91878634b0afd92fcf02e4daae48d97",
+      "file": "loopmos-0.6.9.zip",
       "clients": "Claude Code, Codex"
     },
     "workmos": {
