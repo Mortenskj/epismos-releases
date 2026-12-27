@@ -113,6 +113,32 @@ def mark_ticket(path: Path, status: str, **extra):
     return ticket
 
 
+def sandbox_state_path(payload, ticket: Path) -> Path | None:
+    """Where a sandboxed controller must keep its state so that Stop can find it.
+
+    Codex' sandbox cannot write PLUGIN_DATA, so the controller cannot put
+    state_path in the ticket there. Claude Code has no PLUGIN_DATA of that name
+    and its tickets stay writable, so nothing changes for it.
+    """
+    cwd = payload.get("cwd")
+    if not os.environ.get("PLUGIN_DATA") or not isinstance(cwd, str) or not Path(cwd).is_absolute():
+        return None
+    return Path(cwd) / ".loopmos" / ticket.stem / "state.json"
+
+
+def attach_sandbox_state(ticket: dict, path: Path):
+    """Attach the agreed state file when the ticket itself could not be updated."""
+    expected = ticket.get("expected_state_path")
+    if ticket.get("state_path") or not expected:
+        return
+    try:
+        owner = json.loads(Path(expected).read_text(encoding="utf-8")).get("ticket_path")
+        if owner and Path(owner).resolve() == path.resolve():
+            ticket["state_path"] = str(Path(expected).resolve())
+    except (ValueError, OSError, TypeError, AttributeError):
+        pass  # no run there, or not this ticket's run: the ordinary guard decides
+
+
 def handle_submit(payload):
     data = env("PLUGIN_DATA")
     if data:
@@ -146,10 +172,11 @@ def handle_submit(payload):
     if n > MAX_AUTO_LOOPS:
         return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext":
             f"loopMOS detected {n} requested loops, above the {MAX_AUTO_LOOPS}-loop per-ledger cap. Use loop-executor and explicit <=20-loop chunks while preserving the total requested budget."}}
-    ticket = None
+    ticket = state = None
     if data:
         data_root = Path(data)
         ticket = ticket_path(data_root, payload.get("session_id"), payload.get("turn_id"))
+        state = sandbox_state_path(payload, ticket)
         try:
             write_json(ticket, {
                 "kind": "loopmos-ticket", "version": "0.2", "status": "DETECTED",
@@ -157,6 +184,7 @@ def handle_submit(payload):
                 "prompt_sha256": hashlib.sha256(prompt.encode("utf-8", "replace")).hexdigest(),
                 "session_id": payload.get("session_id"), "origin_turn_id": payload.get("turn_id"),
                 "guard_continuations": 0,
+                **({"expected_state_path": str(state)} if state else {}),
             })
             set_active(data_root, payload.get("session_id"), ticket)
         except OSError:
@@ -166,7 +194,8 @@ def handle_submit(payload):
     except Exception:
         ctrl = None
     if ticket and ctrl:
-        suffix = (f" Ticket: {ticket}. Controller: {ctrl}. Create a dedicated run folder, initialize with "
+        where = f"Keep the controller state in exactly {state} (create that run folder)" if state else "Create a dedicated run folder"
+        suffix = (f" Ticket: {ticket}. Controller: {ctrl}. {where}, initialize with "
                   f"--loops {n} --ticket {ticket}, then freeze and record every iteration.")
     elif ticket:
         suffix = f" Ticket: {ticket}. Initialize the bundled controller with --loops {n} --ticket {ticket}."
@@ -223,6 +252,7 @@ def handle_stop(payload):
     if status in {"INTERRUPTED", "SUPERSEDED"}:
         retire_active(data_root, payload.get("session_id"))
         return None
+    attach_sandbox_state(ticket, path)
     try:
         ledger = validated_controller_status(ticket)
     except Exception:

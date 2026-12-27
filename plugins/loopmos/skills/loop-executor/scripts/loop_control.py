@@ -270,6 +270,9 @@ def init(state_path: Path, brief_path: Path, loops: int, ticket_path: str | None
         "ticket_path": str(ticket) if ticket else None,
     }
     state_path.parent.mkdir(parents=True, exist_ok=True)
+    runs = state_path.resolve().parent.parent
+    if runs.name == ".loopmos" and not (runs / ".gitignore").exists():
+        (runs / ".gitignore").write_text("*\n", encoding="utf-8")  # runs in a project are not its source
     write_json(state_path, state)
     sync_ticket(state_path, state)
     return status(state_path)
